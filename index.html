@@ -227,6 +227,8 @@ body.tool-text .tbox,body.tool-lasso .tbox{pointer-events:auto;cursor:move;touch
 #gallery.selecting .gtile .gm{display:none}
 #gSelect.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .g-clear{flex:none}
+.g-del{flex:none;width:40px;height:40px;color:#b3261e;border:1px solid rgba(179,38,30,.35);border-radius:10px;background:var(--paper)}.g-del svg{width:20px;height:20px}
+#gallery.selecting #gAdd{display:none}
 .gghost.stack{box-shadow:6px 6px 0 -1px #fff,6px 6px 0 0 var(--line),12px 12px 0 -1px #fff,12px 12px 0 0 var(--line),0 18px 40px -12px rgba(20,24,46,.45)}
 body.gdrag,body.gdrag *{cursor:grabbing!important}
 @media (max-width:900px){#gAdd .gal-lbl{display:none}#gAdd{padding:8px 12px}}
@@ -570,7 +572,7 @@ body.viewer .viewer-only{display:inline-flex}
       <p class="tagline">Write your notation, record the lesson, and let every mark sing back.</p>
     </div>
     <div class="lib-actions">
-      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.53</button>
+      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.54</button>
       <button class="btn drivechip" id="driveChip" title="Google Drive sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg><span>Google Drive</span></button>
       <button class="btn" id="btnLib" title="Notation templates and covers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="12" y="4" width="4" height="16" rx="1"/><path d="M18 5.5l3 .8-3.6 13.4-3-.8"/></svg>Templates</button>
       <button class="btn" id="btnImport" title="Open a shared .html note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Open shared note</button>
@@ -622,7 +624,9 @@ body.viewer .viewer-only{display:inline-flex}
     <div class="g-head">
       <button class="ibtn" id="gClose" title="Close the gallery" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="g-t"><b id="gTitle">Pages</b><span id="gCap"></span></div>
+      <button class="btn ghost edit-only g-clear hidden" id="gAll" title="Select every page">All</button>
       <button class="btn ghost edit-only g-clear hidden" id="gClear">Clear</button>
+      <button class="ibtn edit-only g-del hidden" id="gDel" title="Delete the selected pages (they wait in Trash for 30 days)" aria-label="Delete the selected pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
       <button class="btn edit-only" id="gSelect" title="Select several pages to move them together">Select</button>
       <span class="seg g-size"><button id="gSmaller" title="Smaller pages" aria-label="Smaller pages">−</button><button id="gBigger" title="Larger pages" aria-label="Larger pages">+</button></span>
       <button class="btn primary edit-only" id="gAdd" title="Add pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="gal-lbl">Add pages</span></button>
@@ -3684,7 +3688,7 @@ const Gallery = (() => {
   const SIZES = [140, 200, 280];
   let size = clamp(LS.get('gallery.size', 1), 0, SIZES.length - 1), io3 = null, tiles = [], shown = new Set(), refreshT = 0, drag = null, curAtOpen = 0, dragEnd = 0, downAt = 0;
   // selection (0.50): a set of page objects, so it survives re-renders and moves; `selecting` = Select mode
-  let picked = new Set(), selecting = false, anchor = -1;
+  let picked = new Set(), selecting = false, anchor = -1, lastDown = '';
   const isOpen = () => !el.classList.contains('hidden');
   const fine = () => matchMedia('(pointer:fine)').matches;
   const label = (pg, i) => pg.name || (pg.cover ? (i === 0 ? 'Cover' : 'Divider') : '');
@@ -3696,6 +3700,8 @@ const Gallery = (() => {
       : `${n} page${n === 1 ? '' : 's'}` + (viewer || n < 2 ? '' : fine() ? ' · drag to rearrange' : ' · hold and drag to rearrange');
     const sb = $('#gSelect'); sb.textContent = selecting ? 'Done' : 'Select'; sb.classList.toggle('on', selecting);
     $('#gClear').classList.toggle('hidden', !selecting || !k);
+    $('#gAll').classList.toggle('hidden', viewer || !selecting || k === n || n < 2);
+    $('#gDel').classList.toggle('hidden', viewer || !selecting || !k);
     el.classList.toggle('selecting', selecting);
   }
   function setSelecting(on) {
@@ -3852,6 +3858,7 @@ const Gallery = (() => {
   }
   function onCancel(e) { if (drag && e.pointerId === drag.id) { if (drag.lifted) dragEnd = Date.now(); endDrag(true); } }
   grid.addEventListener('pointerdown', e => {
+    lastDown = e.pointerType;
     if (drag || e.button > 0) return;
     const tile = e.target.closest('.gtile'); if (!tile) return;
     if (e.target.closest('.gm')) return;
@@ -3865,7 +3872,14 @@ const Gallery = (() => {
   });
   // a held finger must move the page, not scroll the gallery
   grid.addEventListener('touchmove', e => { if (drag && drag.lifted) e.preventDefault(); }, { passive: false });
-  grid.addEventListener('contextmenu', e => { if (e.target.closest('.gtile')) e.preventDefault(); });
+  // right-click (Mac): on a selected page, actions for the whole selection; on any other page, that page's menu.
+  // Only for a mouse or trackpad: on the iPad a held finger lifts the page to drag it.
+  grid.addEventListener('contextmenu', e => {
+    const t = e.target.closest('.gtile'); if (!t) return; e.preventDefault();
+    if (viewer || lastDown !== 'mouse' || (drag && drag.lifted)) return;
+    endDrag(true); const i = +t.dataset.i;
+    if (picked.has(note.pages[i])) selMenu(); else pageMenu(i);
+  });
   grid.addEventListener('click', e => {
     const m = e.target.closest('.gm'); if (m) { e.stopPropagation(); pageMenu(+m.closest('.gtile').dataset.i); return; }
     const t = e.target.closest('.gtile'); if (!t) return;
@@ -3888,6 +3902,25 @@ const Gallery = (() => {
   $('#gClose').onclick = () => close();
   $('#gAdd').onclick = () => addPagesMenu(note.pages.length - 1);
   $('#gSelect').onclick = () => setSelecting(!selecting);
+  $('#gAll').onclick = () => { note.pages.forEach(pg => picked.add(pg)); setSelecting(true); };
+  $('#gDel').onclick = () => delPicked();
+  async function selMenu() {
+    const k = picked.size, n = note.pages.length;
+    const v = await dialog({ title: `${k} page${k === 1 ? '' : 's'} selected`, html: `<p class="tline">${esc(pageList(pickedIdx()))}</p>`, x: true,
+      actions: [].concat(k < n ? [{ label: 'Select all', value: 'all' }] : [], [{ label: 'Clear selection', value: 'clear' }, { label: `Delete ${k === 1 ? 'page' : k + ' pages'}`, value: 'del', danger: true }]) });
+    if (v === 'all') { note.pages.forEach(pg => picked.add(pg)); setSelecting(true); }
+    else if (v === 'clear') { picked.clear(); anchor = -1; setSelecting(true); }
+    else if (v === 'del') delPicked();
+  }
+  async function delPicked() {
+    const idx = pickedIdx(); if (!idx.length) return;
+    const cur = note.pages[curAtOpen], first = idx[0];
+    if (!(await confirmDeletePages(idx))) return;
+    picked.clear(); anchor = -1;
+    curAtOpen = note.pages.includes(cur) ? note.pages.indexOf(cur) : Math.min(first, note.pages.length - 1);
+    setSelecting(false); render(true);
+    const t = tiles[Math.min(first, tiles.length - 1)]; if (t) { t.el.scrollIntoView({ block: 'nearest' }); t.el.focus({ preventScroll: true }); }
+  }
   $('#gClear').onclick = () => { picked.clear(); anchor = -1; setSelecting(true); };
   $('#gSmaller').onclick = () => { sizeTo(size - 1); render(true); };
   $('#gBigger').onclick = () => { sizeTo(size + 1); render(true); };
@@ -3915,10 +3948,7 @@ async function pageMenu(i) {
     const ok = await dialog({ title: `Clear page ${i + 1}?`, html: '<p>Everything you wrote, drew or typed on this page will be removed. The page itself (its template or imported background) stays.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Clear page', value: true, danger: true }] });
     if (ok) clearPage(i);
   }
-  else if (v === 'del') {
-    const ok = await dialog({ title: `Delete page ${i + 1}?`, html: `<p>${marks ? 'The page and everything written or typed on it will be removed.' : 'This page will be removed.'} This cannot be undone.</p>`, actions: [{ label: 'Cancel', value: false }, { label: 'Delete', value: true, danger: true }] });
-    if (ok) deletePage(i);
-  }
+  else if (v === 'del') { if (await confirmDeletePages([i])) goToPage(Math.min(i, note.pages.length - 1), false); }
 }
 async function addPagesMenu(after) {
   const box = document.createElement('div');
@@ -3984,11 +4014,86 @@ async function movePagesTo(group, gap) {
   await afterPageChange();
   return pos;
 }
-async function deletePage(i) {
-  Texts.commit(); note.strokes = note.strokes.filter(s => s.page !== i); note.texts = (note.texts || []).filter(t => t.page !== i);
-  [...note.strokes, ...note.texts].forEach(s => { if (s.page > i) s.page -= 1; });
-  note.pages.splice(i, 1);
-  await afterPageChange(); goToPage(Math.min(i, note.pages.length - 1), false);
+async function deletePage(i) { if (await deletePages([i])) goToPage(Math.min(i, note.pages.length - 1), false); }
+// "pages 3–10, 14" (1-based, ranges joined)
+function pageList(idx) {
+  const r = []; [...idx].sort((a, b) => a - b).forEach(i => { const l = r[r.length - 1]; if (l && l[1] === i - 1) l[1] = i; else r.push([i, i]); });
+  return (idx.length === 1 ? 'Page ' : 'Pages ') + r.map(([a, b]) => a === b ? a + 1 : `${a + 1}–${b + 1}`).join(', ');
+}
+/* Delete pages (0.54): one page from its menu, or every selected page in the gallery. The pages, with what is
+   written, typed and bookmarked on them, wait in Trash for 30 days and can be put back where they were.
+   Recordings belong to the notebook, not to pages: they are never touched. */
+async function confirmDeletePages(idx) {
+  const n = note.pages.length, k = idx.length, set = new Set(idx);
+  if (k >= n) { await dialog({ title: 'Keep at least one page', html: `<p>A notebook needs at least one page. To swap in a new version of a document, add its pages first (<b>Add pages → Pages from files</b>), then delete the old ones.</p>` }); return false; }
+  const bm = groups.filter(g => set.has(g.page)).length, recs = (note.takes || []).length;
+  const ok = await dialog({ title: `Delete ${k === 1 ? 'page ' + (idx[0] + 1) : k + ' pages'}?`,
+    html: `<p>${esc(pageList(idx))}, with everything written or typed on ${k === 1 ? 'it' : 'them'}${bm ? ` and ${bm} bookmark${bm === 1 ? '' : 's'}` : ''}, will wait in Trash for ${TRASH_DAYS} days. You can put ${k === 1 ? 'it' : 'them'} back from there.</p>${recs ? `<p>Your ${recs === 1 ? 'recording stays' : recs + ' recordings stay'} just as ${recs === 1 ? 'it is' : 'they are'}.</p>` : ''}`,
+    actions: [{ label: 'Cancel', value: false }, { label: k === 1 ? 'Delete page' : `Delete ${k} pages`, value: true, danger: true }] });
+  if (!ok) return false;
+  if (!(await deletePages(idx))) return false;
+  toast(`${k === 1 ? 'Page' : k + ' pages'} moved to Trash.${recs ? ' Recordings untouched.' : ''}`, 3200);
+  return true;
+}
+// remove pages (indices); a copy of them goes to Trash first. Returns false if nothing was deleted.
+async function deletePages(idx) {
+  const n = note.pages.length, set = new Set(idx.filter(i => i >= 0 && i < n)), del = [...set].sort((a, b) => a - b);
+  if (!del.length || del.length >= n || viewer) return false;
+  Texts.commit(); await flushSave();
+  await trashPages(del);
+  // a note of what was knowingly cut, so the other device's sync safety net doesn't keep a second copy of it
+  note.cut = [...(note.cut || []), { at: Date.now(), p: del.length, s: note.strokes.filter(s => set.has(s.page)).map(s => s.id), x: (note.texts || []).filter(t => set.has(t.page)).map(t => t.id) }].slice(-20);
+  note.strokes = note.strokes.filter(s => !set.has(s.page)); note.texts = (note.texts || []).filter(t => !set.has(t.page));
+  const map = []; let k = 0; for (let i = 0; i < n; i++) if (!set.has(i)) map[i] = k++;
+  [...note.strokes, ...note.texts].forEach(s => { s.page = map[s.page]; });
+  note.pages.splice(0, n, ...note.pages.filter((_, i) => !set.has(i)));
+  await afterPageChange(); Drive.schedule(3000);
+  return true;
+}
+// A Trash item holding just these pages: their images, ink, typed text and bookmarks, never the recordings.
+// gone: { why: 'pages', from: <the notebook's id>, idx: <where they were> }
+async function trashPages(del) {
+  const id = uid(), now = Date.now(), pos = new Map(del.map((i, j) => [i, j])), from = note.id;
+  const pages = [];
+  for (const i of del) {
+    const p = pageRec(note.pages[i]);
+    if (p.key && p.key.startsWith(from + ':')) { const nk = id + p.key.slice(from.length), im = await DB.get('imgs', p.key); if (im) await DB.put('imgs', nk, im); p.key = nk; }
+    pages.push(p);
+  }
+  const strokes = note.strokes.filter(s => pos.has(s.page)).map(s => ({ ...JSON.parse(JSON.stringify(s)), page: pos.get(s.page) }));
+  const texts = (note.texts || []).filter(t => pos.has(t.page)).map(t => ({ ...JSON.parse(JSON.stringify(t)), page: pos.get(t.page) }));
+  await DB.put('pages', id, { v: 2, pages });
+  const t = { id, folder: note.folder || null, title: note.title || 'Untitled', created: now, updated: now, strokes, texts, takes: [], duration: 0, mime: '', hasAudio: false,
+    pageCount: pages.length, bm: groups.filter(g => pos.has(g.page)).length, thumb: await makeThumb(del[0]), trashed: now, gone: { why: 'pages', from, idx: del, at: now } };
+  await DB.put('notes', id, t); return t;
+}
+// Put trashed pages back where they were in their notebook (or, if it's gone, as a notebook of their own).
+// A bookmark whose recording no longer exists comes back as plain ink.
+async function restorePages(t) {
+  const g = t.gone, main = await DB.get('notes', g.from), pr = await DB.get('pages', t.id), back = (pr && pr.pages) || [];
+  const plain = s => { const o = { ...s }; delete o.t; delete o.take; return o; };
+  if (!isLive(main)) {
+    const m = unTrash(t); m.updated = Date.now(); m.strokes = (m.strokes || []).map(plain); m.bm = 0; m.title = (t.title || 'Untitled') + ' (pages)';
+    if (m.folder && !folderById(m.folder)) m.folder = null;
+    await DB.put('notes', t.id, m); return { id: t.id, own: true };
+  }
+  const mp = await DB.get('pages', main.id), pages = ((mp && mp.pages) || []).slice();
+  let strokes = (main.strokes || []).slice(), texts = (main.texts || []).slice();
+  const takes = new Set((main.takes || []).map(x => x.id)), ids = new Set(strokes.map(s => s.id));
+  const idx = g.idx || [];
+  for (let j = 0; j < back.length; j++) {   // in their old order, each to its old place (or the end, if the notebook is now shorter)
+    const p = Math.min(idx[j] != null ? idx[j] : pages.length, pages.length);
+    [...strokes, ...texts].forEach(s => { if (s.page >= p) s.page += 1; });
+    const pg = { ...back[j] };
+    if (pg.key && pg.key.startsWith(t.id + ':')) { const nk = main.id + pg.key.slice(t.id.length); if (!(await DB.get('imgs', nk))) await DB.put('imgs', nk, await DB.get('imgs', pg.key)); pg.key = nk; }
+    pages.splice(p, 0, pg);
+    strokes.push(...(t.strokes || []).filter(s => s.page === j && !ids.has(s.id)).map(s => ({ ...(s.take && !takes.has(s.take) ? plain(s) : s), page: p })));
+    texts.push(...(t.texts || []).filter(x => x.page === j).map(x => ({ ...x, page: p })));
+  }
+  await DB.put('pages', main.id, { v: 2, pages: pages.map(pageRec) });
+  await DB.put('notes', main.id, { ...main, strokes, texts, pageCount: pages.length, updated: Date.now() });
+  await forgetNote(t.id);
+  return { id: main.id, own: false, k: back.length };
 }
 async function afterPageChange() {
   sel = null; $('#selbar').classList.add('hidden');
@@ -4005,20 +4110,20 @@ function scheduleSave() { if (viewer || !note) return; Side.refreshSoon(); Galle
 async function flushSave() {
   clearTimeout(saveTimer); if (viewer || !note || !dirty) return; dirty = false;
   note.updated = Date.now();
-  const meta = { id: note.id, folder: note.folder || null, title: note.title, created: note.created, updated: note.updated, strokes: note.strokes, texts: note.texts || [], takes: note.takes || [], duration: (note.takes || []).reduce((a, t) => a + (t.duration || 0), 0), mime: '', hasAudio: hasAudio(), pageCount: note.pages.length, bm: groups.length, thumb: await makeThumb(), ...(note.share ? { share: note.share } : {}), ...(note.lastSlug && !note.share ? { lastSlug: note.lastSlug } : {}) };
+  const meta = { id: note.id, folder: note.folder || null, title: note.title, created: note.created, updated: note.updated, strokes: note.strokes, texts: note.texts || [], takes: note.takes || [], duration: (note.takes || []).reduce((a, t) => a + (t.duration || 0), 0), mime: '', hasAudio: hasAudio(), pageCount: note.pages.length, bm: groups.length, thumb: await makeThumb(), ...(note.share ? { share: note.share } : {}), ...(note.lastSlug && !note.share ? { lastSlug: note.lastSlug } : {}), ...(note.cut ? { cut: note.cut } : {}) };
   await DB.put('notes', note.id, meta);
   Drive.schedule();
 }
 const pageRec = ({ key, w, h, cover, name, star, pid, links }) => ({ key, w, h, ...(cover ? { cover } : {}), ...(name ? { name } : {}), ...(star ? { star } : {}), ...(pid ? { pid } : {}), ...(links && links.length ? { links } : {}) });
 async function savePages() { if (!viewer) await DB.put('pages', note.id, { v: 2, pages: note.pages.map(pageRec) }); }
 async function saveAllTakes() { for (const t of note.takes) await saveTake(t, takeBlobs.get(t.id)); }
-async function makeThumb() {
+async function makeThumb(i = 0) {
   try {
-    const pg = note.pages[0]; const img = await loadImg(await imgURL(pg.key));
+    const pg = note.pages[i]; const img = await loadImg(await imgURL(pg.key));
     const W = 480, k = W / pg.w, c = document.createElement('canvas'); c.width = W; c.height = Math.round(pg.h * k);
     const x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height); x.scale(k, k); x.globalCompositeOperation = 'multiply';
-    paintInk(x, note.strokes.filter(s => s.page === 0));
-    const tx = (note.texts || []).filter(t => t.page === 0); if (tx.length) { await loadFonts(tx); x.globalCompositeOperation = 'source-over'; tx.forEach(t => drawTextBox(x, t, pg)); }
+    paintInk(x, note.strokes.filter(s => s.page === i));
+    const tx = (note.texts || []).filter(t => t.page === i); if (tx.length) { await loadFonts(tx); x.globalCompositeOperation = 'source-over'; tx.forEach(t => drawTextBox(x, t, pg)); }
     return c.toDataURL('image/jpeg', 0.8);
   } catch (e) { return ''; }
 }
@@ -4231,6 +4336,7 @@ async function swapIn(main, src, mainDev) {
 }
 // returns the id of the note it brought back
 async function restoreFromTrash(t) {
+  if (t.gone && t.gone.why === 'pages') return (await restorePages(t)).id;
   const g = t.gone || {}, main = g.why === 'ver' ? await DB.get('notes', g.of) : null;
   if (isLive(main)) { await swapIn(main, t, g.vs || ''); return main.id; }
   const m = unTrash(t); m.updated = Date.now(); if (m.folder && !folderById(m.folder)) m.folder = null;
@@ -4276,6 +4382,7 @@ async function purgeTrash() {   // after 30 days, gone for good
 const ICON_TRASH = '<svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
 function trashWhy(t) {
   const g = t.gone || {}, d = new Date(g.at || t.trashed).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  if (g.why === 'pages') { const k = t.pageCount || 0; return `${k} page${k === 1 ? '' : 's'} deleted ${d}`; }
   if (g.why !== 'ver') return `Deleted ${d}`;
   return `${g.dev ? g.dev + ' version' : 'Earlier version'} · ${g.pending ? 'not chosen yet' : g.auto ? 'replaced by a sync ' + d : g.restore ? 'replaced by a restore ' + d : 'let go ' + d}`;
 }
@@ -4305,9 +4412,16 @@ function renderTrash() {
 }
 async function trashMenu(t) {
   const g = t.gone || {}, main = g.why === 'ver' ? LIB_METAS.find(m => m.id === g.of) : null;
-  const v = await dialog({ title: t.title || 'Untitled', html: `<p class="tline">${esc(trashWhy(t))}${main ? '. Restoring brings this version back; the one in your library now goes to Trash.' : ''}</p>`, x: true,
+  const book = g.why === 'pages' ? LIB_METAS.find(m => m.id === g.from) : null;
+  const more = main ? '. Restoring brings this version back; the one in your library now goes to Trash.'
+    : g.why === 'pages' ? (book ? `. Restoring puts ${t.pageCount === 1 ? 'it' : 'them'} back in “${book.title || 'Untitled'}”, where ${t.pageCount === 1 ? 'it was' : 'they were'}.` : '. Their notebook is no longer in your library, so restoring brings them back as a notebook of their own.') : '';
+  const v = await dialog({ title: t.title || 'Untitled', html: `<p class="tline">${esc(trashWhy(t) + more)}</p>`, x: true,
     actions: [{ label: 'Delete forever', value: 'del', danger: true }, { label: 'Restore', value: 'res', primary: true }] });
-  if (v === 'res') {
+  if (v === 'res' && g.why === 'pages') {
+    const r = await restorePages(t); Drive.schedule(1500);
+    toast(r.own ? 'Restored as a notebook of its own.' : `${r.k === 1 ? 'Page' : r.k + ' pages'} put back in “${book ? book.title || 'Untitled' : ''}”.`, 3200);
+    showLibrary(true);
+  } else if (v === 'res') {
     const id = await restoreFromTrash(t); Drive.schedule(1500);
     const m = await DB.get('notes', id);
     toast(main ? 'Restored. The version it replaced is in Trash.' : `Restored${m && m.folder && folderById(m.folder) ? ' to ' + folderPath(m.folder) : ''}.`);
@@ -5332,7 +5446,7 @@ const Drive = (() => {
   /* Sync record (0.47): the last 400 things sync did to notes, on this device only, so anything that ever
      looks wrong can be traced. Settings → Google Drive → Save sync record. */
   function jlog(act, m, x = {}) {
-    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.53', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
+    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.54', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
   }
   // a copy holding everything this note has is already in Trash (put there by the other device)
   async function alreadyKept(cur) {
@@ -5342,8 +5456,10 @@ const Drive = (() => {
   // what a note on this device would lose if `data` replaced it ('' if nothing)
   function losses(cur, pr, data) {
     const ids = o => new Set((o || []).map(x => x.id)), inS = ids(data.strokes), inT = ids(data.texts), inA = ids(data.takes);
-    const s = (cur.strokes || []).filter(x => !inS.has(x.id)).length, t = (cur.texts || []).filter(x => !inT.has(x.id)).length, a = (cur.takes || []).filter(x => !inA.has(x.id)).length;
-    const p = Math.max(0, ((pr.pages || []).length || cur.pageCount || 0) - (data.pages || []).length);
+    // pages deleted on the other device since this copy was saved went to Trash there (0.54): not a loss
+    const cuts = (data.cut || []).filter(c => c.at > (cur.updated || 0)), cutS = new Set(cuts.flatMap(c => c.s || [])), cutX = new Set(cuts.flatMap(c => c.x || [])), cutP = cuts.reduce((a, c) => a + (c.p || 0), 0);
+    const s = (cur.strokes || []).filter(x => !inS.has(x.id) && !cutS.has(x.id)).length, t = (cur.texts || []).filter(x => !inT.has(x.id) && !cutX.has(x.id)).length, a = (cur.takes || []).filter(x => !inA.has(x.id)).length;
+    const p = Math.max(0, ((pr.pages || []).length || cur.pageCount || 0) - (data.pages || []).length - cutP);
     return [p && p + ' page(s)', s && s + ' stroke(s)', t && t + ' text box(es)', a && a + ' recording(s)'].filter(Boolean).join(', ');
   }
   function tombstone(kind, id) { const t = LS.get('drive.deleted', { notes: [], folders: [] }); if (!t[kind].includes(id)) t[kind].push(id); LS.set('drive.deleted', t); }
@@ -5505,7 +5621,7 @@ const Drive = (() => {
     }
     for (const k of remoteA) if (!keep.has(k.id)) await trash(k.id);
     // ---- ink, bookmarks and details (small; always current)
-    const data = { v: 3, id: m.id, title: m.title, folder: m.folder || null, created: m.created, updated: m.updated, pages, strokes: m.strokes || [], texts: m.texts || [], takes: m.takes || [], duration: m.duration || 0, bm: m.bm || 0, thumb: m.thumb || '', pdf: index, pdfAt, share: m.share || null, device: Versions.device(), ...(m.trashed ? { trashed: m.trashed, gone: m.gone || { why: 'del' } } : {}) };
+    const data = { v: 3, id: m.id, title: m.title, folder: m.folder || null, created: m.created, updated: m.updated, pages, strokes: m.strokes || [], texts: m.texts || [], takes: m.takes || [], duration: m.duration || 0, bm: m.bm || 0, thumb: m.thumb || '', pdf: index, pdfAt, share: m.share || null, device: Versions.device(), ...(m.cut ? { cut: m.cut } : {}), ...(m.trashed ? { trashed: m.trashed, gone: m.gone || { why: 'del' } } : {}) };
     const jb = new Blob([JSON.stringify(data)], { type: 'application/json' }), jf = kids.find(k => props(k).kind === 'json');
     if (jf) await upload(jb, {}, jf.id); else remember({ ...(await upload(jb, { name: 'note.json', parents: [folder.id], appProperties: { notation: '1', kind: 'json', nid: m.id } })), appProperties: { kind: 'json', nid: m.id } });
     await patch(folder.id, { appProperties: { updated: String(m.updated), tr: m.trashed ? '1' : '0' } });   // written last: marks the note as complete
@@ -5559,7 +5675,7 @@ const Drive = (() => {
     for (const k of await DB.keysPrefix('audio', id + ':')) if (!have.has(k.slice(id.length + 1))) await DB.del('audio', k);
     await DB.del('audio', id);
     await DB.put('pages', id, { v: 2, pages });
-    const meta = { id, folder: data.folder || null, title: data.title, created: data.created, updated: asCopy ? Date.now() : data.updated, strokes: data.strokes || [], texts: data.texts || [], takes, duration: takes.reduce((a, t) => a + (t.duration || 0), 0), mime: '', hasAudio: takes.length > 0, pageCount: pages.length, bm: data.bm || 0, thumb: data.thumb || '', ...(data.share && !asCopy ? { share: data.share } : {}), ...(data.trashed && !asCopy ? { trashed: data.trashed, gone: data.gone || { why: 'del' } } : {}) };
+    const meta = { id, folder: data.folder || null, title: data.title, created: data.created, updated: asCopy ? Date.now() : data.updated, strokes: data.strokes || [], texts: data.texts || [], takes, duration: takes.reduce((a, t) => a + (t.duration || 0), 0), mime: '', hasAudio: takes.length > 0, pageCount: pages.length, bm: data.bm || 0, thumb: data.thumb || '', ...(data.cut && !asCopy ? { cut: data.cut } : {}), ...(data.share && !asCopy ? { share: data.share } : {}), ...(data.trashed && !asCopy ? { trashed: data.trashed, gone: data.gone || { why: 'del' } } : {}) };
     await DB.put('notes', id, meta);
     if (!asCopy) await DB.put('sync', 'n:' + id, { synced: data.updated, pdfSig: data.pages.map(p => p.key).join(','), pdfAt: data.pdfAt, pdfIndex: data.pdf || null });
     return data;
@@ -5587,7 +5703,7 @@ const Drive = (() => {
     acts.push(tokenValid() ? { label: 'Sync now', value: 'sync', primary: true } : { label: 'Reconnect', value: 'again', primary: true });
     const v = await dialog({ title: 'Google Drive', node: box, actions: acts });
     if (v === 'sync') sync();
-    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.53', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.54', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     else if (v === 'again') { await flushSave(); signIn('again'); }
     else if (v === 'off') {
       const ok = await dialog({ title: 'Disconnect Google Drive?', html: '<p>Syncing stops. Your notes stay on this device and in your Drive; nothing is deleted.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Disconnect', value: true, danger: true }] });
@@ -5741,7 +5857,7 @@ const Versions = (() => {
    version.json on GitHub names the newest build. When it differs from this one, the
    version chip offers "Update to …". Updating clears only Notation's stored app files
    and reloads; notes, recordings, folders and the Drive connection are untouched. */
-const APP_VERSION = '0.53', APP_BUILD = 'a2288b4d37';
+const APP_VERSION = '0.54', APP_BUILD = '845ac80fad';
 const Updates = (() => {
   let latest = null, last = 0;
   const chip = () => $('#verChip');
