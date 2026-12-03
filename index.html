@@ -572,7 +572,7 @@ body.viewer .viewer-only{display:inline-flex}
       <p class="tagline">Write your notation, record the lesson, and let every mark sing back.</p>
     </div>
     <div class="lib-actions">
-      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.54</button>
+      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.55</button>
       <button class="btn drivechip" id="driveChip" title="Google Drive sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg><span>Google Drive</span></button>
       <button class="btn" id="btnLib" title="Notation templates and covers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="12" y="4" width="4" height="16" rx="1"/><path d="M18 5.5l3 .8-3.6 13.4-3-.8"/></svg>Templates</button>
       <button class="btn" id="btnImport" title="Open a shared .html note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Open shared note</button>
@@ -1076,6 +1076,12 @@ function scrollToGroup(g) {
 }
 
 /* ---------------- audio ---------------- */
+// Playback speed (0.55): set as the element's default too, because loading the next recording (one after
+// another, or picked by hand) resets playbackRate to defaultPlaybackRate. So 2× stays 2× until she changes it.
+function setSpeed(r) {
+  audioEl.defaultPlaybackRate = r; audioEl.playbackRate = r; audioEl.preservesPitch = true;
+  $('#pSpeed').textContent = r + '×'; $('#pSpeed').classList.toggle('on', r !== 1);
+}
 function audioDur() { const d = audioEl.duration; if (isFinite(d) && d > 0) return d; const t = note && note.takes && takeOf(curTake); return (t && t.duration) || 0; }
 function setAudio(blob) {
   if (audioURL) URL.revokeObjectURL(audioURL);
@@ -3236,7 +3242,7 @@ $('#pRec').onclick = () => rec ? stopRecording() : startRecording();
 $('#pSpeed').onclick = e => {
   e.stopPropagation(); const cur = audioEl.playbackRate || 1;
   showPopover($('#pSpeed'), `<h5>Playback speed</h5><div class="speeds">${[0.5, 0.75, 1, 1.25, 2].map(r => `<button data-r="${r}" class="${r === cur ? 'on' : ''}">${r}×</button>`).join('')}</div>`, p => {
-    p.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const r = +b.dataset.r; audioEl.playbackRate = r; audioEl.preservesPitch = true; $('#pSpeed').textContent = r + '×'; $('#pSpeed').classList.toggle('on', r !== 1); closePopover(); });
+    p.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { setSpeed(+b.dataset.r); closePopover(); });
   });
   const pop = $('#popover'), r = $('#pSpeed').getBoundingClientRect();   // open upwards, above the player bar
   pop.style.top = Math.max(8, r.top - pop.offsetHeight - 10) + 'px';
@@ -4672,7 +4678,7 @@ function showEditor() {
   $('#tTitle').value = note.title || ''; $('#vTitle').textContent = note.title || 'Untitled';
   sel = null; $('#selbar').classList.add('hidden'); stopPicking();
   undoStack = []; redoStack = []; updUndo(); activeGroup = -1; loop = false; loopRange = null; $('#pLoop').classList.remove('on');
-  audioEl.playbackRate = 1; $('#pSpeed').textContent = '1×'; $('#pSpeed').classList.remove('on');
+  setSpeed(1);   // a newly opened notebook starts at 1×; within it the chosen speed carries from recording to recording (0.55)
   setTool(viewer ? 'play' : (tool === 'eraser' ? 'pen' : tool));
   Gallery.hide(); Side.restore(); computeGroups(); View.load(); buildPages(); curTake = null; selectTake(note.takes[0] ? note.takes[0].id : null); $('#pages').scrollTop = 0; Zoom.restore();
 }
@@ -5446,7 +5452,7 @@ const Drive = (() => {
   /* Sync record (0.47): the last 400 things sync did to notes, on this device only, so anything that ever
      looks wrong can be traced. Settings → Google Drive → Save sync record. */
   function jlog(act, m, x = {}) {
-    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.54', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
+    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.55', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
   }
   // a copy holding everything this note has is already in Trash (put there by the other device)
   async function alreadyKept(cur) {
@@ -5703,7 +5709,7 @@ const Drive = (() => {
     acts.push(tokenValid() ? { label: 'Sync now', value: 'sync', primary: true } : { label: 'Reconnect', value: 'again', primary: true });
     const v = await dialog({ title: 'Google Drive', node: box, actions: acts });
     if (v === 'sync') sync();
-    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.54', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.55', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     else if (v === 'again') { await flushSave(); signIn('again'); }
     else if (v === 'off') {
       const ok = await dialog({ title: 'Disconnect Google Drive?', html: '<p>Syncing stops. Your notes stay on this device and in your Drive; nothing is deleted.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Disconnect', value: true, danger: true }] });
@@ -5857,7 +5863,7 @@ const Versions = (() => {
    version.json on GitHub names the newest build. When it differs from this one, the
    version chip offers "Update to …". Updating clears only Notation's stored app files
    and reloads; notes, recordings, folders and the Drive connection are untouched. */
-const APP_VERSION = '0.54', APP_BUILD = '845ac80fad';
+const APP_VERSION = '0.55', APP_BUILD = '2612dc8f9b';
 const Updates = (() => {
   let latest = null, last = 0;
   const chip = () => $('#verChip');
