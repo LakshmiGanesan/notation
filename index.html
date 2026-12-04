@@ -523,6 +523,40 @@ body.viewer .viewer-only{display:inline-flex}
   .hide-sm{display:none!important}
   .wordmark{font-size:34px}
 }
+/* ---------- Abhyāsa: practice tracker (0.56) ---------- */
+.abhbtn svg{width:18px;height:18px}.abhbtn small{font-size:12px;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.dlg.abhdlg{--a0:#ebedf0;--a1:#b4ecc0;--a2:#5fd17e;--a3:#22a447;--a4:#0b6b2b;--at1:#0b4a1e;--at3:#fff;--abg:var(--paper);--afg:var(--ink);--amu:var(--muted);--aln:var(--line);--asel:#e8efe8;max-width:900px;background:var(--abg);color:var(--afg)}
+@media (prefers-color-scheme:dark){.dlg.abhdlg{--a0:#1c222b;--a1:#0e4429;--a2:#13843b;--a3:#26c94f;--a4:#5cff8a;--at1:#c9d1d9;--at3:#04260f;--abg:#0d1117;--afg:#e6edf3;--amu:#8b949e;--aln:#30363d;--asel:#21262d}}
+.abh-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.dlg .abh-title{font-family:var(--serif);font-weight:500;font-size:30px;margin:0;color:var(--afg)!important;padding:0!important}
+.abh-sk{font-family:'Noto Sans Devanagari',var(--ui);font-size:17px;margin:6px 0 0;color:var(--afg)!important;line-height:1.5}
+.abh-iast{font-family:'EB Garamond',var(--serif);font-style:italic;font-size:17px;margin:1px 0 0;color:var(--amu)!important;line-height:1.4}
+.abh-cite{font-size:12px;margin:3px 0 0;color:var(--amu)!important;letter-spacing:.02em}
+.abh-ctl{display:flex;gap:8px;align-items:center}
+.abhdlg .seg{border-color:var(--aln)}.abhdlg .seg button{background:transparent;color:var(--amu)}.abhdlg .seg button.on{background:var(--asel);color:var(--afg)}
+.abh-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--aln);background:transparent;color:var(--afg);display:grid;place-items:center;font-size:15px}
+.abh-nav{display:flex;align-items:center;gap:6px;margin:18px 0 2px}
+.abh-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--aln);background:transparent;color:var(--afg);font-size:18px;line-height:1}.abh-nav button:disabled{opacity:.3;cursor:default}
+.abh-label{font-weight:600;font-size:16px;min-width:140px;text-align:center}
+.abh-sum{margin:2px 0 14px!important;font-size:14px;color:var(--amu)!important}.abh-sum b{color:var(--afg);font-weight:600}
+.abh-yr{display:grid;gap:3px;align-items:center}
+.abh-yr .ml{font-size:11px;color:var(--amu);white-space:nowrap;align-self:end}
+.abh-yr .wl{font-size:11px;color:var(--amu);line-height:1}
+.abh-c{aspect-ratio:1;border-radius:2px;background:var(--a0);border:none;padding:0;min-width:0}
+.abh-c.out{background:transparent}.abh-c.fut{opacity:.35}
+.abh-c[data-b="1"]{background:var(--a1)}.abh-c[data-b="2"]{background:var(--a2)}.abh-c[data-b="3"]{background:var(--a3)}.abh-c[data-b="4"]{background:var(--a4)}
+.abh-c.today{outline:2px solid var(--amu);outline-offset:1px}.abh-c.picked{outline:2px solid var(--afg);outline-offset:1px}
+.abh-mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px}
+.abh-mo .wd{font-size:12px;color:var(--amu);text-align:center}
+.abh-mo .abh-c{aspect-ratio:auto;height:58px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--amu);font-size:12px;font-variant-numeric:tabular-nums}
+.abh-mo .abh-c b{font-size:14px;font-weight:600;color:var(--afg)}
+.abh-mo .abh-c[data-b="1"],.abh-mo .abh-c[data-b="2"]{color:var(--at1)}.abh-mo .abh-c[data-b="1"] b,.abh-mo .abh-c[data-b="2"] b{color:var(--at1)}
+.abh-mo .abh-c[data-b="3"],.abh-mo .abh-c[data-b="4"]{color:var(--at3)}.abh-mo .abh-c[data-b="3"] b,.abh-mo .abh-c[data-b="4"] b{color:var(--at3)}
+.abh-mo .abh-c.out{visibility:hidden}
+.abh-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.abh-read{margin:0!important;font-size:13px;color:var(--amu)!important;min-height:18px}.abh-read b{color:var(--afg);font-weight:600}
+.abh-key{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--amu)}.abh-key span{display:inline-flex;align-items:center;gap:5px}.abh-key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.abh-note{margin:12px 0 0!important;font-size:12px;color:var(--amu)!important}
 @font-face { font-family: 'EB Garamond'; font-style: italic; font-display: swap; font-weight: 400; src:url(fonts/eb-garamond-latin-ext-400-italic.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: 'EB Garamond'; font-style: italic; font-display: swap; font-weight: 400; src:url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: 'EB Garamond'; font-style: normal; font-display: swap; font-weight: 400; src:url(fonts/eb-garamond-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
@@ -572,7 +606,8 @@ body.viewer .viewer-only{display:inline-flex}
       <p class="tagline">Write your notation, record the lesson, and let every mark sing back.</p>
     </div>
     <div class="lib-actions">
-      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.55</button>
+      <button class="btn abhbtn" id="btnAbh" title="Abhyāsa: your practice, day by day"><svg viewBox="0 0 24 24" fill="none" stroke="none"><rect x="3" y="3" width="5" height="5" rx="1.2" fill="#b4ecc0"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="16" y="3" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="3" y="16" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="16" y="16" width="5" height="5" rx="1.2" fill="#b4ecc0"/></svg>Abhyāsa<small id="abhToday"></small></button>
+      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.56</button>
       <button class="btn drivechip" id="driveChip" title="Google Drive sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg><span>Google Drive</span></button>
       <button class="btn" id="btnLib" title="Notation templates and covers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="12" y="4" width="4" height="16" rx="1"/><path d="M18 5.5l3 .8-3.6 13.4-3-.8"/></svg>Templates</button>
       <button class="btn" id="btnImport" title="Open a shared .html note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Open shared note</button>
@@ -5371,7 +5406,7 @@ const Drive = (() => {
   const FIELDS = 'id,name,mimeType,parents,appProperties,trashed,createdTime,modifiedTime';
   /* Drive's search can lag a few seconds behind a fresh upload. Notation remembers the ID of every
      file it has made or seen, and asks for any missing one directly, so it never makes a second copy. */
-  const memKey = f => { const p = props(f); return p.kind === 'root' ? 'root' : p.kind === 'library' ? 'lib' : p.kind === 'trashdir' ? 'trash' : p.kind === 'folder' ? 'f:' + p.fid : p.kind === 'note' ? 'n:' + p.nid : p.kind === 'json' ? 'j:' + p.nid : p.kind === 'pdf' ? 'p:' + p.nid : p.kind === 'audio' && p.take ? 'a:' + p.nid + ':' + p.take : null; };
+  const memKey = f => { const p = props(f); return p.kind === 'root' ? 'root' : p.kind === 'library' ? 'lib' : p.kind === 'practice' ? 'prac' : p.kind === 'trashdir' ? 'trash' : p.kind === 'folder' ? 'f:' + p.fid : p.kind === 'note' ? 'n:' + p.nid : p.kind === 'json' ? 'j:' + p.nid : p.kind === 'pdf' ? 'p:' + p.nid : p.kind === 'audio' && p.take ? 'a:' + p.nid + ':' + p.take : null; };
   async function listKnown() {
     const files = await listAll(), seen = new Set(files.map(f => f.id)), mem = LS.get('drive.ids', {}), next = {};
     for (const [k, id] of Object.entries(mem)) {
@@ -5452,7 +5487,7 @@ const Drive = (() => {
   /* Sync record (0.47): the last 400 things sync did to notes, on this device only, so anything that ever
      looks wrong can be traced. Settings → Google Drive → Save sync record. */
   function jlog(act, m, x = {}) {
-    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.55', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
+    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.56', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
   }
   // a copy holding everything this note has is already in Trash (put there by the other device)
   async function alreadyKept(cur) {
@@ -5488,6 +5523,7 @@ const Drive = (() => {
       if (!root) root = await createFolder('Notation', null, { kind: 'root' });
       changed = (await syncFolders(root, live)) || changed;
       changed = (await syncNotes(root, files, live)) || changed;
+      try { await syncPractice(root, live); } catch (e) { if (e.auth) throw e; console.warn('practice', e); }
       for (const d of staleFolders) await trash(d.id);
       lastSync = Date.now(); LS.set('drive.last', lastSync); setState('ok');
       if (!cfg().email) json(`${API}/about?fields=user(emailAddress)`).then(a => LS.set('drive', { ...cfg(), email: a.user.emailAddress })).catch(() => { });
@@ -5532,6 +5568,13 @@ const Drive = (() => {
     }
     folderDrive = did;
     return changed;
+  }
+  // Abhyāsa's practice log: union of every device's minutes (0.56)
+  async function syncPractice(root, live) {
+    const f = live.find(x => props(x).kind === 'practice');
+    let remote = null; if (f) { try { remote = JSON.parse(await (await download(f.id)).text()); } catch (e) { remote = null; } }
+    const r = Abhyasa.merge(remote);
+    if (r.changedRemote) remember({ ...(await upload(new Blob([JSON.stringify(r.merged)], { type: 'application/json' }), f ? {} : { name: 'practice.json', parents: [root.id], appProperties: { notation: '1', kind: 'practice' } }, f && f.id)), appProperties: { kind: 'practice' } });
   }
   const safe = t => (t || 'Untitled').replace(/[\/\\]/g, '–').slice(0, 90);
   const audioName = (m, i, ext) => `${safe(takeName(m, i))}.${ext}`;   // Sāmi ninne kōri_01.m4a, _02 … or the name you gave it in Notation
@@ -5709,7 +5752,7 @@ const Drive = (() => {
     acts.push(tokenValid() ? { label: 'Sync now', value: 'sync', primary: true } : { label: 'Reconnect', value: 'again', primary: true });
     const v = await dialog({ title: 'Google Drive', node: box, actions: acts });
     if (v === 'sync') sync();
-    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.55', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.56', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     else if (v === 'again') { await flushSave(); signIn('again'); }
     else if (v === 'off') {
       const ok = await dialog({ title: 'Disconnect Google Drive?', html: '<p>Syncing stops. Your notes stay on this device and in your Drive; nothing is deleted.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Disconnect', value: true, danger: true }] });
@@ -5863,7 +5906,7 @@ const Versions = (() => {
    version.json on GitHub names the newest build. When it differs from this one, the
    version chip offers "Update to …". Updating clears only Notation's stored app files
    and reloads; notes, recordings, folders and the Drive connection are untouched. */
-const APP_VERSION = '0.55', APP_BUILD = '2612dc8f9b';
+const APP_VERSION = '0.56', APP_BUILD = 'f12a6f36ce';
 const Updates = (() => {
   let latest = null, last = 0;
   const chip = () => $('#verChip');
@@ -5901,6 +5944,175 @@ const Updates = (() => {
   return { check, apply, render };
 })();
 $('#verChip').onclick = () => Updates.check(true);
+
+/* ================= Abhyāsa: the practice tracker (0.56) =================
+   Practice can't be automated; the logging can. Every minute in which Notation is in use counts:
+   writing, typing, turning or scrolling pages, recording, playing or listening, Śruti or Tāḷam
+   sounding. Inside a notebook, a quiet stretch of up to 10 minutes between two signs of use is
+   counted too (chanting or singing from an open page without touching it). Each day is kept as a
+   list of minute ranges [start, end) in local time, so two devices merge by union and an evening
+   on the iPad and the Mac together is never counted twice. Mirrored to Drive as practice.json.
+   Personal: never part of a shared player. */
+const Abhyasa = (() => {
+  const KEY = 'practice', MIN = 60000, IDLE_NB = 10 * MIN, IDLE_LIB = 2 * MIN, TICK = 15000;
+  const LABELS = ['None', '1–14 min', '15–29 min', '30–59 min', '60 min +'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  let lastSig = 0, lastSigNb = false, open = false, syncedAt = 0, dirty = false;
+  const pad = n => String(n).padStart(2, '0');
+  const dk = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const bucket = m => m <= 0 ? 0 : m < 15 ? 1 : m < 30 ? 2 : m < 60 ? 3 : 4;
+  const fmt = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}` : `${m} min`;
+  const short = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ' ' + (m % 60) + 'm' : ''}` : `${m}m`;
+  function data() { const o = LS.get(KEY, null); return o && o.days ? o : { v: 1, days: {} }; }
+  function norm(r) {
+    const a = (r || []).filter(x => Array.isArray(x) && x[1] > x[0]).map(x => [x[0], x[1]]).sort((p, q) => p[0] - q[0]), out = [];
+    for (const [s, e] of a) { const l = out[out.length - 1]; if (l && s <= l[1]) l[1] = Math.max(l[1], e); else out.push([s, e]); }
+    return out;
+  }
+  const minutes = (k, o) => ((o || data()).days[k] || []).reduce((a, [s, e]) => a + e - s, 0);
+  // add every minute from a to b (ms, inclusive) to the log, in one write
+  function addRange(a, b) {
+    const o = data(); let changed = false;
+    for (let t = Math.floor(a / MIN) * MIN; t <= b; t += MIN) {
+      const d = new Date(t), k = dk(d), m = d.getHours() * 60 + d.getMinutes(), r = o.days[k] || [];
+      if (r.some(([s, e]) => m >= s && m < e)) continue;
+      o.days[k] = norm([...r, [m, m + 1]]); changed = true;
+    }
+    if (changed) { LS.set(KEY, o); dirty = true; renderBtn(); }
+  }
+  function sounding() { try { return !!rec || (!audioEl.paused && !!audioEl.getAttribute('src')) || Shruti.isPlaying() || Talam.isPlaying(); } catch (e) { return false; } }
+  const inNotebook = () => !!note && !$('#editor').classList.contains('hidden');
+  function signal(force) {
+    if (viewer || (open && !force)) return;
+    const t = Date.now(), nb = inNotebook();
+    if (lastSig && t >= lastSig && t - lastSig < 4000) return;   // plenty: this minute is already counted
+    const gap = nb || lastSigNb ? IDLE_NB : IDLE_LIB;
+    if (lastSig && t > lastSig && t - lastSig <= gap) addRange(lastSig, t); else addRange(t, t);
+    lastSig = t; lastSigNb = nb;
+  }
+  function brk() { lastSig = 0; }   // the app was left: a quiet stretch after this isn't practice
+  function init() {
+    if (viewer) return;
+    const on = () => signal();
+    for (const ev of ['pointerdown', 'keydown', 'wheel']) document.addEventListener(ev, on, { capture: true, passive: true });
+    document.addEventListener('scroll', on, { capture: true, passive: true });
+    setInterval(() => { if (sounding()) signal(true); renderBtn(); }, TICK);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') { signal(true); brk(); if (dirty) try { Drive.sync(); } catch (e) { } }
+      else renderBtn();
+    });
+    renderBtn();
+  }
+  function renderBtn() {
+    const el = $('#abhToday'); if (!el) return;
+    const m = minutes(dk(new Date(Date.now())));
+    el.textContent = m ? '· ' + fmt(m) : '';
+  }
+  // Drive: union of this device's log and the mirrored one
+  function merge(remote) {
+    const local = data(), rd = (remote && remote.days) || {}, days = {};
+    for (const k of new Set([...Object.keys(local.days), ...Object.keys(rd)])) {
+      if (!/^\d{4}-\d\d-\d\d$/.test(k)) continue;
+      days[k] = norm([...(local.days[k] || []), ...(rd[k] || [])]);
+    }
+    const merged = { v: 1, days }, canon = o => JSON.stringify(Object.keys(o.days || {}).sort().map(k => [k, norm(o.days[k])]));
+    const changedLocal = canon(merged) !== canon(local), changedRemote = !remote || canon(merged) !== canon(remote);
+    LS.set(KEY, merged); dirty = false; syncedAt = Date.now(); renderBtn();
+    return { merged, changedLocal, changedRemote };
+  }
+
+  /* ---- the panel ---- */
+  function openPanel() {
+    if (viewer) return;
+    signal(); open = true; brk();
+    const today = new Date(Date.now());
+    let view = LS.get('abh.view', 'month') === 'year' ? 'year' : 'month', y = today.getFullYear(), m = today.getMonth(), picked = null;
+    const box = document.createElement('div');
+    box.innerHTML = `<div class="abh-head"><div>
+        <h2 class="abh-title">Abhyāsa</h2>
+        <p class="abh-sk" lang="sa">स तु दीर्घकालनैरन्तर्यसत्कारासेवितो दृढभूमिः</p>
+        <p class="abh-iast" lang="sa-Latn">sa tu dīrghakāla-nairantarya-satkārāsevito dṛḍhabhūmiḥ</p>
+        <p class="abh-cite">Yoga Sūtra 1.14</p></div>
+      <div class="abh-ctl"><span class="seg" id="abhView"><button data-v="month">Month</button><button data-v="year">Year</button></span><button class="abh-x" id="abhX" title="Close" aria-label="Close">✕</button></div></div>
+      <div class="abh-nav"><button id="abhPrev" aria-label="Earlier">‹</button><span class="abh-label" id="abhLabel"></span><button id="abhNext" aria-label="Later">›</button></div>
+      <p class="abh-sum" id="abhSum"></p>
+      <div id="abhBody"></div>
+      <div class="abh-foot"><p class="abh-read" id="abhRead"></p><div class="abh-key" id="abhKey">${LABELS.map((l, i) => `<span><i style="background:var(--a${i})"></i>${l}</span>`).join('')}</div></div>
+      <p class="abh-note" id="abhNote"></p>`;
+    const q = s => box.querySelector(s);
+    const earliest = () => { const ks = Object.keys(data().days).filter(k => minutes(k) > 0).sort(); return ks.length ? new Date(+ks[0].slice(0, 4), +ks[0].slice(5, 7) - 1, 1) : new Date(today.getFullYear(), today.getMonth(), 1); };
+    function cell(d, o, cls = '') {
+      const k = dk(d), mins = minutes(k, o), fut = d > today && k !== dk(today);
+      const b = document.createElement('button'); b.className = 'abh-c' + cls + (fut ? ' fut' : '') + (k === dk(today) ? ' today' : '') + (k === picked ? ' picked' : '');
+      b.dataset.b = fut ? 0 : bucket(mins); b.dataset.k = k; b.dataset.m = mins;
+      const label = `${WD[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}: ${mins ? fmt(mins) : 'no practice'}`;
+      b.title = label; b.setAttribute('aria-label', label);
+      return b;
+    }
+    function render() {
+      const o = data(), body = q('#abhBody'); body.innerHTML = '';
+      $$('#abhView button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+      const first = earliest(); let total = 0, days = 0;
+      if (view === 'month') {
+        q('#abhLabel').textContent = `${MONTHS[m]} ${y}`;
+        q('#abhPrev').disabled = new Date(y, m, 1) <= first;
+        q('#abhNext').disabled = y > today.getFullYear() || (y === today.getFullYear() && m >= today.getMonth());
+        const g = document.createElement('div'); g.className = 'abh-mo';
+        for (const w of WD) { const h = document.createElement('div'); h.className = 'wd'; h.textContent = w; g.appendChild(h); }
+        const start = new Date(y, m, 1), n = new Date(y, m + 1, 0).getDate();
+        for (let i = 0; i < start.getDay(); i++) { const e = document.createElement('div'); e.className = 'abh-c out'; g.appendChild(e); }
+        for (let dd = 1; dd <= n; dd++) {
+          const d = new Date(y, m, dd), c = cell(d, o), mins = +c.dataset.m;
+          c.innerHTML = `<b>${dd}</b><span>${mins ? short(mins) : ''}</span>`;
+          g.appendChild(c); total += mins; if (mins) days++;
+        }
+        body.appendChild(g);
+        q('#abhSum').innerHTML = days ? `<b>${fmt(total)}</b> · ${days} day${days === 1 ? '' : 's'} practised` : 'No practice counted in this month.';
+      } else {
+        q('#abhLabel').textContent = String(y);
+        q('#abhPrev').disabled = y <= first.getFullYear();
+        q('#abhNext').disabled = y >= today.getFullYear();
+        const jan1 = new Date(y, 0, 1), dec31 = new Date(y, 11, 31), s0 = new Date(y, 0, 1 - jan1.getDay());
+        const weeks = Math.ceil((((dec31 - s0) / 86400000) + 1) / 7);
+        const g = document.createElement('div'); g.className = 'abh-yr';
+        g.style.gridTemplateColumns = `30px repeat(${weeks}, minmax(0,1fr))`;
+        for (let mm = 0; mm < 12; mm++) {
+          const ml = document.createElement('span');
+          ml.className = 'ml'; ml.textContent = MONTHS[mm].slice(0, 3); ml.style.gridColumn = `${Math.floor((new Date(y, mm, 1) - s0) / 86400000 / 7) + 2} / span 4`; ml.style.gridRow = '1'; g.appendChild(ml);
+        }
+        for (let w = 0; w < weeks; w++) for (let r = 0; r < 7; r++) {
+          const d = new Date(y, 0, 1 - jan1.getDay() + w * 7 + r);
+          let c;
+          if (d.getFullYear() !== y) { c = document.createElement('div'); c.className = 'abh-c out'; }
+          else { c = cell(d, o); const mins = +c.dataset.m; total += mins; if (mins) days++; }
+          c.style.gridColumn = String(w + 2); c.style.gridRow = String(r + 2); g.appendChild(c);
+        }
+        for (const [r, t] of [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']]) { const wl = document.createElement('span'); wl.className = 'wl'; wl.textContent = t; wl.style.gridColumn = '1'; wl.style.gridRow = String(r + 2); g.appendChild(wl); }
+        body.appendChild(g);
+        q('#abhSum').innerHTML = days ? `<b>${fmt(total)}</b> · ${days} day${days === 1 ? '' : 's'} practised in ${y}` : `No practice counted in ${y}.`;
+      }
+      read();
+      q('#abhNote').textContent = Object.keys(o.days).length ? '' : 'Abhyāsa counts the minutes you spend in Notation (writing, recording, listening, Śruti or Tāḷam) from today on.';
+    }
+    function read() {
+      const r = q('#abhRead');
+      if (!picked) { r.textContent = 'Tap a day to see its minutes.'; return; }
+      const d = new Date(+picked.slice(0, 4), +picked.slice(5, 7) - 1, +picked.slice(8, 10)), mins = minutes(picked);
+      r.innerHTML = `${WD[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()} · <b>${mins ? fmt(mins) : 'no practice'}</b>`;
+    }
+    q('#abhView').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.v === view) return; view = b.dataset.v; LS.set('abh.view', view); render(); };
+    q('#abhPrev').onclick = () => { if (view === 'month') { m--; if (m < 0) { m = 11; y--; } } else y--; render(); };
+    q('#abhNext').onclick = () => { if (view === 'month') { m++; if (m > 11) { m = 0; y++; } } else y++; render(); };
+    q('#abhBody').onclick = e => { const c = e.target.closest('.abh-c[data-k]'); if (!c) return; picked = c.dataset.k; box.querySelectorAll('.abh-c.picked').forEach(x => x.classList.remove('picked')); c.classList.add('picked'); read(); };
+    q('#abhX').onclick = () => closeDialog(null);
+    dialog({ title: '', node: box, actions: [] }).then(() => { open = false; brk(); });
+    const dl = $('#scrim .dlg'); if (dl) dl.classList.add('abhdlg', 'wide');
+    render();
+    if (Drive.connected() && Date.now() - syncedAt > 20000) Drive.syncNow().then(() => { if (box.isConnected) render(); }).catch(() => { });
+  }
+  return { init, openPanel, merge, renderBtn, minutes, data, signal, _dk: dk };
+})();
 
 /* ---------------- settings & help ---------------- */
 function openSettings() {
@@ -5949,6 +6161,7 @@ function openSettings() {
 $('#btnNew').onclick = () => newNote();
 $('#driveChip').onclick = () => Drive.openPanel();
 $('#btnLib').onclick = openTemplateLibrary;
+$('#btnAbh').onclick = () => Abhyasa.openPanel();
 (async () => {
   renderSwatches(); updUndo();
   const shared = ($('#shared-note').textContent || '').trim();
@@ -5960,6 +6173,7 @@ $('#btnLib').onclick = openTemplateLibrary;
     catch (e) { document.body.innerHTML = '<p style="padding:40px;font-family:sans-serif">This shared note could not be read.</p>'; }
     return;
   }
+  Abhyasa.init();
   // Library-first; first visit opens straight onto a fresh Ādi page so the app is never blank.
   await loadMine(); await loadFolders();
   if (Drive.init() === 'redirecting') return;

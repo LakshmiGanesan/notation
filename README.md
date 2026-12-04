@@ -59,8 +59,9 @@ The same approach works for chants and ślokas: bring in the script as a PDF, re
 - **Notation books:** import a PDF of any length, or a set of photos and scans, then add, move or remove pages.
 - **Folders:** Music and Chants come built in, with one level of subfolders. **Arrange** (beside the Folders heading) lets you drag folders and subfolders into any order with a finger, the Pencil or a mouse; each folder's ⋯ menu can give it a colour (red, yellow, blue, green or purple). Order and colours sync through Google Drive.
 - **Share links:** publish a note as a view-only player at its own web address, with one tap. Listeners see your pages and ink, hear every recording and tap a mark to hear that passage, in any browser and without the app. You can also share a PDF of the pages, or download the player as a single file.
-- **Offline:** once opened online, Notation works without Wi-Fi.
-
+- **Abhyāsa (from 0.56):** a practice tracker that keeps itself. The **Abhyāsa** button in the library header shows today's minutes and opens a calendar of your practice, headed by Yoga Sūtra 1.14 (*sa tu dīrghakāla-nairantarya-satkārāsevito dṛḍhabhūmiḥ*). Every minute you spend in Notation counts, whatever you are doing: writing, typing, turning pages, recording, listening, or playing the Śruti or Tāḷam. Inside a notebook, a quiet stretch of up to 10 minutes between two touches counts too, so chanting or singing from an open page is included; time away from the app is not, nor is time spent looking at Abhyāsa itself. **Month** (the default) shows each day with its minutes; **Year** shows the whole year as a grid of days, like GitHub's. Each shade of green stands for a fixed range, 1–14, 15–29, 30–59 or 60 minutes and more, named in the key, so a colour means the same in every year; tap a day for its exact minutes. Greens deepen on a light screen and glow on a dark one, following the device's setting. Your iPad and Mac merge their minutes through Google Drive (practice.json), and an evening on both is never counted twice. The log is yours alone: it is never part of a shared player.
+ once opened online, Notation works without Wi-Fi.
+- **Offline:**
 Pages are sized for the iPad Pro 11" screen (2388 × 1668).
 
 ## Using it
