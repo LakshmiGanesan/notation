@@ -280,6 +280,17 @@ body.ended{display:flex;align-items:center;justify-content:center;min-height:100
 .endpage p{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}
 .endpage .endt{color:var(--muted);font-size:14px;margin-bottom:4px}.endpage .endn{margin-top:26px;color:var(--saffron-2);font-family:var(--serif);font-size:15px;letter-spacing:.02em}
 .dlfmt label:has(input:checked){border-color:var(--saffron);box-shadow:0 0 0 3px var(--saffron-soft)}.dlfmt input{margin-top:3px;accent-color:var(--saffron-2)}
+.sharepick{display:flex;flex-direction:column;gap:8px;margin:2px 0 4px}
+.sharepick button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;line-height:1.35;font:inherit;color:inherit;cursor:pointer}
+.sharepick button:hover,.sharepick button:focus-visible{border-color:var(--saffron);box-shadow:0 0 0 3px var(--saffron-soft);outline:none}
+.sharepick svg{width:22px;height:22px;flex:none;color:var(--saffron-2);margin-top:1px}.sharepick b{font-weight:600;display:block}.sharepick small{color:var(--muted);font-size:13px}
+.kitbar{display:flex;gap:14px;align-items:center;margin:0 0 6px;font-size:14px}.kitbar button{border:none;background:none;padding:4px 0;color:var(--saffron-2);font-weight:600;cursor:pointer}.kitbar span{margin-left:auto;color:var(--muted);font-size:12.5px}
+.kitlist{max-height:min(46vh,420px);overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);-webkit-overflow-scrolling:touch}
+.kitlist label{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #efe8db;font-size:14.5px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.kitlist label:last-child{border-bottom:none}.kitlist input{width:18px;height:18px;flex:none;accent-color:var(--saffron-2);margin:0}
+.kitlist .kn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kitlist .kd{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.kitx{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font-size:14px}.kitx .tinput{flex:1;font-size:14px;margin:0}
+.kitsum{color:var(--muted);font-size:13px;margin:8px 0 0;border-top:1px solid var(--line);padding-top:8px}.kitsum.err{color:var(--rec)}
 .nudge{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);font-size:14.5px;max-width:calc(100vw - 24px)}
 .nudge span{flex:1}
 .takeopts .tbtns{display:flex;gap:8px;margin-left:auto}
@@ -607,7 +618,7 @@ body.viewer .viewer-only{display:inline-flex}
     </div>
     <div class="lib-actions">
       <button class="btn abhbtn" id="btnAbh" title="Abhyāsa: your practice, day by day"><svg viewBox="0 0 24 24" fill="none" stroke="none"><rect x="3" y="3" width="5" height="5" rx="1.2" fill="#b4ecc0"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="16" y="3" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="3" y="16" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="16" y="16" width="5" height="5" rx="1.2" fill="#b4ecc0"/></svg>Abhyāsa<small id="abhToday"></small></button>
-      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.58</button>
+      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.59</button>
       <button class="btn drivechip" id="driveChip" title="Google Drive sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg><span>Google Drive</span></button>
       <button class="btn" id="btnLib" title="Notation templates and covers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="12" y="4" width="4" height="16" rx="1"/><path d="M18 5.5l3 .8-3.6 13.4-3-.8"/></svg>Templates</button>
       <button class="btn" id="btnImport" title="Open a shared .html note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Open shared note</button>
@@ -5082,9 +5093,16 @@ async function copyLink(url) {
 async function shareNote() {
   if (rec) { toast('Stop recording before sharing.'); return; }
   await flushSave();
-  const how = await dialog({ title: 'Share this note', html: '<p style="margin-top:0">Choose what to share.</p>', actions: [{ label: 'Cancel', value: null }, { label: 'PDF of the pages', value: 'pdf' }, { label: 'Interactive player', value: 'player', primary: true }] });
+  const box = document.createElement('div'); box.className = 'sharepick';
+  const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  box.innerHTML = `<button data-v="player">${ico('<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>')}<span><b>Interactive player</b><small>A link anyone can open and play</small></span></button>
+    <button data-v="pdf">${ico('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>')}<span><b>PDF of the pages</b><small>Pages with your ink, to print or send</small></span></button>
+    <button data-v="kit">${ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>')}<span><b>Export for video</b><small>Pages, recordings and bookmarks in one .zip, ready to edit into a video</small></span></button>`;
+  box.onclick = e => { const b = e.target.closest('button[data-v]'); if (b) closeDialog(b.dataset.v); };
+  const how = await dialog({ title: 'Share this note', node: box, actions: [{ label: 'Cancel', value: null }] });
   if (how === 'pdf') return savePdf();
   if (how === 'player') return sharePlayer();
+  if (how === 'kit') return Kit.open();
 }
 async function sharePlayer() {
   if (note.share && !shareOpen(note.share)) {   // its time is up: tidy it away, then offer to share again
@@ -5190,6 +5208,194 @@ async function savePdf() {
     else if (v === 'dl') download(file);
   } catch (e) { $('#toast').classList.remove('show'); dialog({ title: 'Could not make the PDF', html: `<p>${esc(e.message || e)}</p>` }); }
 }
+/* ================= Export for video: an edit kit =================
+   One .zip that a separate editing session (a chat, or video software) can work from: the pages it needs as images
+   with the ink and typed text drawn on (bookmark marks left off: they are timing, listed in the manifest), the chosen
+   recordings exactly as recorded, and manifest.json saying which bookmark turns to which page when.
+   Notation does the choosing; making the video happens elsewhere. The ticks are remembered for each note. */
+const Kit = (() => {
+  const fmtDur = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
+  const safe = t => (t || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+  // "21-30" or "3, 7-9": page or verse numbers written the way people write them
+  function parseRanges(str, max) {
+    const out = new Set(); let bad = false;
+    for (const part of (str || '').split(/[,;\s]+/).filter(Boolean)) {
+      const m = part.match(/^(\d+)(?:[-–—](\d+))?$/); if (!m) { bad = true; continue; }
+      let a = +m[1], b = m[2] ? +m[2] : a; if (a > b) [a, b] = [b, a];
+      if (a < 1 || b > max) { bad = true; continue; }
+      for (let i = a; i <= b; i++) out.add(i);
+    }
+    return { pages: [...out].sort((x, y) => x - y), bad };
+  }
+  // what a recording's number is, if its name starts with one ("21 Hindolam" → 21)
+  const leadNo = s => { const m = (s || '').match(/^\s*(\d{1,4})\b/); return m ? +m[1] : null; };
+  function runs(nums) {   // [21,22,23,25] → "21-23, 25"
+    const out = []; for (let i = 0; i < nums.length;) { let j = i; while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++; out.push(i === j ? `${nums[i]}` : `${nums[i]}-${nums[j]}`); i = j + 1; }
+    return out.join(', ');
+  }
+  function kitName(m, chosen) {
+    const all = chosen.length === m.takes.length;
+    const nums = [...new Set(chosen.map(i => leadNo(takeName(m, i))).filter(n => n != null))].sort((a, b) => a - b);
+    const part = nums.length ? runs(nums).replace(/, /g, ' ') : all ? 'video kit' : chosen.length === 1 ? safe(takeName(m, chosen[0])) : `${chosen.length} recordings`;
+    return `${safe(m.title) || 'Notation'} - ${part}.zip`;
+  }
+  // the pages a choice brings: the cover (page 1), every page a chosen recording's bookmarks point to, and any extras
+  function pagesFor(m, chosen, extra) {
+    const ids = new Set(chosen.map(i => m.takes[i].id)), set = new Set([0]);
+    for (const s of m.strokes) if (s.t != null && ids.has(s.take) && s.page < m.pages.length) set.add(s.page);
+    for (const p of extra) set.add(p - 1);
+    return [...set].sort((a, b) => a - b);
+  }
+  async function render(m, i) {   // page i at full size, with ink and typed text, without bookmark marks
+    const pg = m.pages[i], blob = await getBlob(pg.key); if (!blob) throw new Error(`Page ${i + 1}'s image is missing on this device.`);
+    const ink = m.strokes.filter(s => s.page === i && s.t == null), tx = (m.texts || []).filter(t => t.page === i);
+    if (!ink.length && !tx.length && /jpe?g|png/.test(blob.type)) return blob;   // nothing drawn on it: the page as it is
+    const bmp = await createImageBitmap(blob), c = document.createElement('canvas'); c.width = pg.w; c.height = pg.h;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height); bmp.close && bmp.close();
+    x.save(); x.globalCompositeOperation = 'multiply'; paintInk(x, ink);
+    if (tx.length) { await loadFonts(tx); x.globalCompositeOperation = 'source-over'; tx.forEach(t => drawTextBox(x, t, pg)); }
+    x.restore();
+    const out = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92)); c.width = c.height = 0;
+    if (!out) throw new Error('This device ran out of memory drawing a page. Try fewer recordings at a time.');
+    return out;
+  }
+  // ---- a plain .zip (stored, not compressed: pictures and recordings are compressed already) ----
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u) { let c = ~0; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return ~c >>> 0; }
+  async function zip(files, onFile) {   // files: [{ name, blob }] → Blob
+    const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+    const d = new Date(), dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xffff, dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xffff;
+    for (let k = 0; k < files.length; k++) {
+      const f = files[k], name = enc.encode(f.name), u = new Uint8Array(await f.blob.arrayBuffer()), crc = crc32(u), n = u.length;
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, dt, true); h.setUint16(12, dd, true);
+      h.setUint32(14, crc, true); h.setUint32(18, n, true); h.setUint32(22, n, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+      parts.push(h.buffer, name, f.blob);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, dt, true); c.setUint16(14, dd, true);
+      c.setUint32(16, crc, true); c.setUint32(20, n, true); c.setUint32(24, n, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      central.push(c.buffer, name);
+      off += 30 + name.length + n; if (off > 0xfffffff0) throw new Error('The kit would be over 4 GB. Choose fewer recordings.');
+      onFile && onFile(k + 1, files.length);
+    }
+    const cs = central.reduce((a, b) => a + b.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...central, e.buffer], { type: 'application/zip' });
+  }
+  function readme(m, man) {
+    const L = [`${man.title}: export for video`, `Made by Notation ${man.app} on ${new Date(man.exported).toLocaleString()}.`, '',
+      'What is here', '- pages/: the pages this kit needs, as images, with your ink and typed text drawn on. Page 1 (the cover) is always here. Bookmark marks are left off the pictures: they are timing, listed in manifest.json.',
+      '- recordings/: the chosen recordings, exactly as recorded.', '- manifest.json: the running order. For each recording, its bookmarks: the moment (in seconds from the start of that recording) and the notebook page to show from then on.', '',
+      'Running order'];
+    for (const r of man.recordings) { L.push(`${r.number}. ${r.label} (${fmtDur(r.duration)})`); for (const b of r.bookmarks) L.push(`   ${fmtDur(b.time)}  page ${b.page}${b.pageName ? ' (' + b.pageName + ')' : ''}`); }
+    if (man.extraPages.length) L.push('', `Also included: page${man.extraPages.length === 1 ? '' : 's'} ${runs(man.extraPages)}.`);
+    L.push('', '© ' + new Date().getFullYear() + ' ' + (SHARER || 'the author') + '. For editing only.');
+    return L.join('\n') + '\n';
+  }
+  async function build(m, chosen, extra, prog) {
+    computeGroups();
+    const chosenIds = new Set(chosen.map(i => m.takes[i].id));
+    const pageIdx = pagesFor(m, chosen, extra), w = String(m.pages.length).length < 3 ? 3 : String(m.pages.length).length;
+    const pageFile = i => `pages/page-${String(i + 1).padStart(w, '0')}.jpg`;
+    const files = [], pagesOut = [];
+    for (let k = 0; k < pageIdx.length; k++) {
+      const i = pageIdx[k], pg = m.pages[i]; prog(`Drawing page ${i + 1} (${k + 1} of ${pageIdx.length})…`, k / pageIdx.length * 0.6);
+      const b = await render(m, i), name = /png/.test(b.type) ? pageFile(i).replace(/jpg$/, 'png') : pageFile(i);
+      files.push({ name, blob: b });
+      pagesOut.push({ page: i + 1, file: name, w: pg.w, h: pg.h, ...(pg.name ? { name: pg.name } : {}), ...(i === 0 ? { cover: true } : pg.cover ? { divider: true } : {}) });
+    }
+    const recs = [];
+    chosen.forEach((ti, k) => {
+      const t = m.takes[ti], blob = takeBlobs.get(t.id); if (!blob) return;
+      const label = takeName(m, ti), ext = (/webm/.test(blob.type || t.mime) ? 'webm' : /ogg/.test(blob.type || t.mime) ? 'ogg' : /mpeg|mp3/.test(blob.type || t.mime) ? 'mp3' : /wav/.test(blob.type || t.mime) ? 'wav' : 'm4a');
+      const file = `recordings/${takeNo(ti)} - ${safe(label) || 'recording'}.${ext}`;
+      files.push({ name: file, blob });
+      const marks = groups.filter(g => g.take === t.id).sort((a, b) => a.t - b.t)
+        .map(g => ({ time: +g.t.toFixed(2), page: g.page + 1, ...(m.pages[g.page] && m.pages[g.page].name ? { pageName: m.pages[g.page].name } : {}) }));
+      const q = t.q || {};
+      recs.push({ number: ti + 1, label, file, duration: +(t.duration || 0).toFixed(2), recorded: new Date(t.created || Date.now()).toISOString(),
+        ...(q.mode ? { mode: q.mode } : {}), ...(q.shruti ? { shruti: true } : {}), ...(q.talam ? { talam: q.talam } : {}), ...(q.mic ? { mic: q.mic } : {}), bookmarks: marks });
+    });
+    if (!recs.length) throw new Error('Those recordings are not on this device yet. Open the note again once Drive has brought them in.');
+    const man = { kind: 'notation-video-kit', v: 1, title: m.title || 'Untitled', app: APP_VERSION, exported: new Date().toISOString(), notebookPages: m.pages.length,
+      note: 'Times are seconds from the start of each recording. A bookmark shows its page from that moment until the next bookmark. Pages are numbered as in the notebook.',
+      pages: pagesOut, recordings: recs, extraPages: extra };
+    files.unshift({ name: 'manifest.json', blob: new Blob([JSON.stringify(man, null, 1)], { type: 'application/json' }) }, { name: 'README.txt', blob: new Blob([readme(m, man)], { type: 'text/plain' }) });
+    const z = await zip(files, (k, n) => prog('Packing…', 0.6 + 0.4 * k / n));
+    return { blob: z, man };
+  }
+  async function open() {
+    const m = note; if (!m) return;
+    const N = m.takes.length;
+    if (!N) { await dialog({ title: 'Export for video', html: '<p style="margin-top:0">This note has no recordings yet. Record one, add bookmarks on the pages, and export it here.</p>' }); return; }
+    const mem = LS.get('kit.' + m.id, null), ids = m.takes.map(t => t.id);
+    const was = mem ? new Set(mem.takes || []) : null;
+    const on = ids.map(id => was ? was.has(id) : true);
+    if (on.every(x => !x)) on.fill(true);
+    const box = document.createElement('div');
+    box.innerHTML = `<p style="margin-top:0;color:var(--muted);font-size:14px">Tick the recordings to include. The cover and the pages their bookmarks point to come with them.</p>
+      <div class="kitbar"><button data-all>All</button><button data-none>None</button><span>${mem ? 'Last time’s ticks' : 'Shift-tap or long-press to tick a range'}</span></div>
+      <div class="kitlist">${m.takes.map((t, i) => `<label data-i="${i}"><input type="checkbox" ${on[i] ? 'checked' : ''}><span class="kn">${esc(takeName(m, i))}</span><span class="kd">${fmtDur(t.duration)}</span></label>`).join('')}</div>
+      <div class="kitx"><span>Also include pages</span><input class="tinput" id="kitX" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 20 or 20-21" value="${esc((mem && mem.extra) || '')}"></div>
+      <p class="kitsum" id="kitSum"></p>`;
+    const boxes = [...box.querySelectorAll('.kitlist input')], sum = box.querySelector('#kitSum'), xin = box.querySelector('#kitX');
+    let anchor = null, longT = 0, longFired = false;
+    const chosen = () => boxes.map((b, i) => b.checked ? i : -1).filter(i => i >= 0);
+    function refresh() {
+      const c = chosen(), ex = parseRanges(xin.value, m.pages.length);
+      const pages = pagesFor(m, c, ex.pages), secs = c.reduce((a, i) => a + (m.takes[i].duration || 0), 0);
+      const bytes = c.reduce((a, i) => a + ((takeBlobs.get(m.takes[i].id) || {}).size || 0), 0) + pages.length * 0.75 * 1048576;
+      sum.classList.toggle('err', !c.length || ex.bad);
+      sum.textContent = !c.length ? 'Tick at least one recording.' : ex.bad ? `Pages go from 1 to ${m.pages.length}. Write them like 20 or 20-21.`
+        : `${c.length} recording${c.length === 1 ? '' : 's'} · ${fmtDur(secs)} · ${pages.length} page${pages.length === 1 ? '' : 's'} incl. cover · about ${Math.max(1, Math.round(bytes / 1048576))} MB`;
+    }
+    function tickRange(a, b, val) { const [x, y] = a < b ? [a, b] : [b, a]; for (let i = x; i <= y; i++) boxes[i].checked = val; }
+    box.querySelector('.kitlist').addEventListener('click', e => {
+      const lab = e.target.closest('label[data-i]'); if (!lab) return;
+      const i = +lab.dataset.i;
+      if (longFired) { e.preventDefault(); longFired = false; return; }
+      if (e.shiftKey && anchor != null) { e.preventDefault(); tickRange(anchor, i, boxes[anchor].checked); refresh(); return; }
+      if (e.target !== boxes[i]) return;   // the label forwards the click to its box; act once
+      anchor = i; refresh();
+    });
+    // long-press a row: tick everything from the last row you tapped to this one (touch has no shift key)
+    box.querySelector('.kitlist').addEventListener('pointerdown', e => {
+      const lab = e.target.closest('label[data-i]'); if (!lab) return; clearTimeout(longT); longFired = false;
+      const i = +lab.dataset.i, x0 = e.clientX, y0 = e.clientY;
+      const cancel = ev => { if (!ev || ev.type !== 'pointermove' || Math.hypot(ev.clientX - x0, ev.clientY - y0) > 10) { clearTimeout(longT); lab.removeEventListener('pointermove', cancel); } };
+      lab.addEventListener('pointermove', cancel); lab.addEventListener('pointerup', cancel, { once: true }); lab.addEventListener('pointercancel', cancel, { once: true });
+      longT = setTimeout(() => { longFired = true; if (anchor == null || anchor === i) { boxes[i].checked = true; anchor = i; } else tickRange(anchor, i, boxes[anchor].checked); refresh(); navigator.vibrate && navigator.vibrate(12); }, 520);
+    });
+    box.querySelector('.kitlist').addEventListener('contextmenu', e => e.preventDefault());
+    box.querySelector('[data-all]').onclick = () => { boxes.forEach(b => b.checked = true); refresh(); };
+    box.querySelector('[data-none]').onclick = () => { boxes.forEach(b => b.checked = false); refresh(); };
+    xin.addEventListener('input', refresh); xin.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+    refresh();
+    for (;;) {
+      const v = await dialog({ title: 'Export for video', node: box, actions: [{ label: 'Cancel', value: null }, { label: 'Export kit', value: 'go', primary: true }] });
+      if (v !== 'go') return;
+      const c = chosen(), ex = parseRanges(xin.value, m.pages.length);
+      if (c.length && !ex.bad) { LS.set('kit.' + m.id, { takes: c.map(i => m.takes[i].id), extra: xin.value.trim() }); return make(m, c, ex.pages); }
+    }
+  }
+  async function make(m, chosen, extra) {
+    if (rec) { toast('Stop recording first.'); return; }
+    let cancelled = false;
+    const prog = progressDialog('Making the kit', () => cancelled = true);
+    let out;
+    try { out = await build(m, chosen, extra, (msg, f) => { if (cancelled) throw Object.assign(new Error('cancelled'), { cancelled: true }); prog.set(msg, f); }); prog.close(); }
+    catch (e) { prog.close(); if (e.cancelled || cancelled) { toast('Export cancelled.'); return; } dialog({ title: 'Could not make the kit', html: `<p>${esc(e.message || e)}</p>` }); return; }
+    if (cancelled) { toast('Export cancelled.'); return; }
+    const file = new File([out.blob], kitName(m, chosen), { type: 'application/zip' });
+    const canShare = navigator.canShare && navigator.canShare({ files: [file] });
+    const n = out.man.recordings.reduce((a, r) => a + r.bookmarks.length, 0);
+    const v = await dialog({ title: 'Kit ready', html: `<p style="margin-top:0"><b>${esc(file.name)}</b> (${(file.size / 1048576).toFixed(1)} MB): ${out.man.recordings.length} recording${out.man.recordings.length === 1 ? '' : 's'}, ${out.man.pages.length} page${out.man.pages.length === 1 ? '' : 's'} and ${n} bookmark${n === 1 ? '' : 's'}.</p><p style="color:var(--muted);font-size:14px">Upload it to a chat, or open it in video software, to make the video.</p>`,
+      actions: [{ label: 'Close', value: null }, { label: 'Download', value: 'dl', primary: !canShare }].concat(canShare ? [{ label: 'Share…', value: 'share', primary: true }] : []) });
+    if (v === 'share') { try { await navigator.share({ files: [file], title: m.title }); } catch (e) { if (e.name !== 'AbortError') download(file); } }
+    else if (v === 'dl') download(file);
+  }
+  return { open, build, parseRanges, kitName, pagesFor };
+})();
 function download(file) { const u = URL.createObjectURL(file); const a = document.createElement('a'); a.href = u; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
 async function pagesForExport() {
   const idx = new Map(), srcs = [], pages = [];
@@ -5529,7 +5735,7 @@ const Drive = (() => {
   /* Sync record (0.47): the last 400 things sync did to notes, on this device only, so anything that ever
      looks wrong can be traced. Settings → Google Drive → Save sync record. */
   function jlog(act, m, x = {}) {
-    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.58', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
+    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.59', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
   }
   // a copy holding everything this note has is already in Trash (put there by the other device)
   async function alreadyKept(cur) {
@@ -5794,7 +6000,7 @@ const Drive = (() => {
     acts.push(tokenValid() ? { label: 'Sync now', value: 'sync', primary: true } : { label: 'Reconnect', value: 'again', primary: true });
     const v = await dialog({ title: 'Google Drive', node: box, actions: acts });
     if (v === 'sync') sync();
-    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.58', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.59', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     else if (v === 'again') { await flushSave(); signIn('again'); }
     else if (v === 'off') {
       const ok = await dialog({ title: 'Disconnect Google Drive?', html: '<p>Syncing stops. Your notes stay on this device and in your Drive; nothing is deleted.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Disconnect', value: true, danger: true }] });
@@ -5948,7 +6154,7 @@ const Versions = (() => {
    version.json on GitHub names the newest build. When it differs from this one, the
    version chip offers "Update to …". Updating clears only Notation's stored app files
    and reloads; notes, recordings, folders and the Drive connection are untouched. */
-const APP_VERSION = '0.58', APP_BUILD = '51c7d4d5df';
+const APP_VERSION = '0.59', APP_BUILD = '740a49a08a';
 const Updates = (() => {
   let latest = null, last = 0;
   const chip = () => $('#verChip');
