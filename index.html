@@ -618,7 +618,7 @@ body.viewer .viewer-only{display:inline-flex}
     </div>
     <div class="lib-actions">
       <button class="btn abhbtn" id="btnAbh" title="Abhyāsa: your practice, day by day"><svg viewBox="0 0 24 24" fill="none" stroke="none"><rect x="3" y="3" width="5" height="5" rx="1.2" fill="#b4ecc0"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="16" y="3" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="3" y="16" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="16" y="16" width="5" height="5" rx="1.2" fill="#b4ecc0"/></svg>Abhyāsa<small id="abhToday"></small></button>
-      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.59</button>
+      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.60</button>
       <button class="btn drivechip" id="driveChip" title="Google Drive sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg><span>Google Drive</span></button>
       <button class="btn" id="btnLib" title="Notation templates and covers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="12" y="4" width="4" height="16" rx="1"/><path d="M18 5.5l3 .8-3.6 13.4-3-.8"/></svg>Templates</button>
       <button class="btn" id="btnImport" title="Open a shared .html note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Open shared note</button>
@@ -2703,6 +2703,21 @@ function applyAct(a, inverse) {
   }
   if (a.type === 'move') { const f = inverse ? -1 : 1; moveStrokes(a.strokes, a.dx * f, a.dy * f); if (sel) sel.bb = unionBB(sel.strokes); new Set(a.strokes.map(s => s.page)).forEach(redrawInk); computeGroups(); renderAllFx(); scheduleSave(); return; }
   if (a.type === 'reshape') { for (const [st, from, to, sf, sto] of a.items) { st.pts = inverse ? from : to; st.size = inverse ? sf : sto; bbCache.delete(st); } if (sel) sel.bb = unionBB(sel.strokes); new Set(a.items.map(i => i[0].page)).forEach(redrawInk); if (sel) renderFx(sel.page); computeGroups(); scheduleSave(); return; }
+  if (a.type === 'clearAll') {   // 0.60: every page back to its background, as one step
+    if (sel) clearSel();
+    if (inverse) {
+      const have = new Set(note.strokes), haveT = new Set((note.texts || []).map(t => t.id));
+      note.strokes.push(...a.strokes.filter(s => !have.has(s)));
+      (note.texts ||= []).push(...a.texts.filter(t => !haveT.has(t.id)).map(t => JSON.parse(JSON.stringify(t))));
+      note.cut = (note.cut || []).filter(c => c.at !== a.cut.at); if (!note.cut.length) delete note.cut;
+    } else {
+      const goS = new Set(a.strokes), goT = new Set(a.texts.map(t => t.id));
+      note.strokes = note.strokes.filter(s => !goS.has(s)); note.texts = (note.texts || []).filter(t => !goT.has(t.id));
+      note.cut = [...(note.cut || []).filter(c => c.at !== a.cut.at), a.cut].slice(-20);
+    }
+    note.pages.forEach((_, i) => { redrawInk(i); Texts.render(i); });
+    computeGroups(); renderAllFx(); Side.refreshSoon(); scheduleSave(); return;
+  }
   if (a.type === 'recolor') { for (const [s, from, to] of a.items) s.color = inverse ? from : to; new Set(a.items.map(i => i[0].page)).forEach(redrawInk); renderAllFx(); scheduleSave(); return; }
   const add = (a.type === 'add') !== inverse;
   if (!add && sel && a.strokes.some(s => sel.set.has(s))) clearSel();
@@ -4087,6 +4102,27 @@ function clearPage(i) {
   redrawInk(i); Texts.render(i); computeGroups(); renderFx(i); Side.refreshSoon(); scheduleSave();
   toast('Page cleared. Undo brings it back.');
 }
+/* Clear all annotations (0.60, wish list D3): ink, highlighter, typed text, stickers and bookmark marks
+   leave every page; templates, covers and imported PDFs (with their links) stay. Recordings are never
+   touched. One Undo brings it all back while the notebook stays open; no Trash copy (her choice: she
+   duplicates the notebook first when she wants to keep one). `note.cut` tells the other device's sync
+   safety net this was deliberate, so it doesn't set aside a second full copy. */
+function clearAllAnnotations() {
+  Texts.commit();
+  const strokes = note.strokes.slice(), texts = (note.texts || []).map(t => JSON.parse(JSON.stringify(t)));
+  if (!strokes.length && !texts.length) return false;
+  const a = { type: 'clearAll', strokes, texts, cut: { at: Date.now(), p: 0, s: strokes.map(s => s.id), x: texts.map(t => t.id) } };
+  pushUndo(a); applyAct(a, false); Gallery.refresh && Gallery.refresh();
+  return true;
+}
+function annotatedPages(m) { return new Set([...(m.strokes || []), ...(m.texts || [])].map(s => s.page)).size; }
+async function confirmClearAll(m) {
+  const n = annotatedPages(m), takes = (m.takes || []).length;
+  const html = `<p>Everything written, drawn, highlighted or typed on ${n === 1 ? '1 page' : n + ' pages'}, including stickers and bookmark marks, will be removed. The pages themselves stay: templates, covers and PDFs, with their links.</p>`
+    + `<p>${takes ? `Your ${takes === 1 ? 'recording stays' : takes + ' recordings stay'} just as ${takes === 1 ? 'it is' : 'they are'}.` : 'Recordings are never touched.'} The notebook opens so you can see it; Undo brings everything back until you close it.</p>`
+    + `<p style="color:var(--muted);font-size:14px">Want to keep this version? Cancel, then Duplicate the notebook first.</p>`;
+  return dialog({ title: 'Clear all annotations?', html, actions: [{ label: 'Cancel', value: false }, { label: 'Clear all', value: true, danger: true }] });
+}
 async function movePage(from, to) { await movePageTo(from, to); goToPage(to, false); }
 // Move one page to any position (gallery drag, Move up / down). Ink, typed text and bookmarks travel with
 // their page; PDF links point at page ids, so an index keeps reaching the right verse.
@@ -4614,8 +4650,14 @@ function renderLibrary(all) {
     if (shareOpen(m.share)) c.querySelector('.sharedbadge').onclick = e => { e.stopPropagation(); copyLink(m.share.url); };
     c.querySelector('.more').onclick = async e => {
       e.stopPropagation();
-      const v = await dialog({ title: m.title || 'Untitled', html: '<p>What would you like to do with this note?</p>', actions: [{ label: 'Cancel', value: null }, { label: 'Move to folder…', value: 'move' }, { label: 'Duplicate', value: 'dup' }, { label: 'Restore from a file…', value: 'rest' }, { label: 'Delete', value: 'del', danger: true }] });
+      const v = await dialog({ title: m.title || 'Untitled', html: '<p>What would you like to do with this note?</p>', actions: [{ label: 'Cancel', value: null }, { label: 'Move to folder…', value: 'move' }, { label: 'Duplicate', value: 'dup' }, ...(annotatedPages(m) ? [{ label: 'Clear all annotations…', value: 'clr' }] : []), { label: 'Restore from a file…', value: 'rest' }, { label: 'Delete', value: 'del', danger: true }] });
       if (v === 'rest') return restoreFromFile(m);
+      if (v === 'clr') {
+        if (!await confirmClearAll(m)) return;
+        await openNote(m.id);
+        if (note && note.id === m.id && clearAllAnnotations()) toast('All annotations cleared. Undo brings them back.', 4500);
+        return;
+      }
       if (v === 'move') { const f = await pickFolder(`Move “${m.title || 'Untitled'}”`, m.folder || null); if (f !== undefined) { const cur = await DB.get('notes', m.id); await DB.put('notes', m.id, { ...cur, folder: f, updated: Date.now() }); Drive.schedule(3000); toast(f ? `Moved to ${folderPath(f)}.` : 'Moved out of folders.'); showLibrary(); } return; }
       if (v === 'del') {
         const ok = await dialog({ title: 'Move to Trash?', html: `<p>You can restore it from Trash for ${TRASH_DAYS} days.${shareOpen(m.share) ? ' Its public link keeps working until you stop sharing.' : ''}</p>`, actions: [{ label: 'Cancel', value: false }, { label: 'Move to Trash', value: true, danger: true }] });
@@ -5735,7 +5777,7 @@ const Drive = (() => {
   /* Sync record (0.47): the last 400 things sync did to notes, on this device only, so anything that ever
      looks wrong can be traced. Settings → Google Drive → Save sync record. */
   function jlog(act, m, x = {}) {
-    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.59', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
+    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.60', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
   }
   // a copy holding everything this note has is already in Trash (put there by the other device)
   async function alreadyKept(cur) {
@@ -6000,7 +6042,7 @@ const Drive = (() => {
     acts.push(tokenValid() ? { label: 'Sync now', value: 'sync', primary: true } : { label: 'Reconnect', value: 'again', primary: true });
     const v = await dialog({ title: 'Google Drive', node: box, actions: acts });
     if (v === 'sync') sync();
-    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.59', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.60', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     else if (v === 'again') { await flushSave(); signIn('again'); }
     else if (v === 'off') {
       const ok = await dialog({ title: 'Disconnect Google Drive?', html: '<p>Syncing stops. Your notes stay on this device and in your Drive; nothing is deleted.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Disconnect', value: true, danger: true }] });
@@ -6154,7 +6196,7 @@ const Versions = (() => {
    version.json on GitHub names the newest build. When it differs from this one, the
    version chip offers "Update to …". Updating clears only Notation's stored app files
    and reloads; notes, recordings, folders and the Drive connection are untouched. */
-const APP_VERSION = '0.59', APP_BUILD = '740a49a08a';
+const APP_VERSION = '0.60', APP_BUILD = '740fa66e25';
 const Updates = (() => {
   let latest = null, last = 0;
   const chip = () => $('#verChip');
