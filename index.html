@@ -417,7 +417,7 @@ body.fingers .page canvas.fx{touch-action:none}
 @media (prefers-reduced-motion:reduce){.talbtn svg.tk .hand,.talbtn svg.sam .hand,.talbtn svg.sam .mo{animation:none}}
 .shrpop{width:268px}.shrpop .big{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px}.shrpop .big b{font-size:26px;font-variant-numeric:tabular-nums}.shrpop .big small{color:var(--muted);font-size:13px;display:block}
 .shrpop .row{display:flex;align-items:center;gap:10px;margin:10px 0 2px}.shrpop .row>span:first-child{width:62px;font-size:13px;color:var(--muted)}.shrpop input[type=range]{flex:1;accent-color:#8a5a2b}
-.shrpop .seg button{min-width:58px}.shrpop .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.4}
+.shrpop .seg button{min-width:52px;padding:8px 10px;white-space:nowrap}.shrpop .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.4}
 .adv{margin-top:6px}.adv summary{cursor:pointer;color:var(--muted);font-size:13px;padding:6px 0}.adv input[type=range]{width:180px;accent-color:#8a5a2b}
 @keyframes pulse{50%{opacity:.35}}
 .playbtn{width:48px;height:48px;border-radius:50%;border:none;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
@@ -618,7 +618,7 @@ body.viewer .viewer-only{display:inline-flex}
     </div>
     <div class="lib-actions">
       <button class="btn abhbtn" id="btnAbh" title="Abhyāsa: your practice, day by day"><svg viewBox="0 0 24 24" fill="none" stroke="none"><rect x="3" y="3" width="5" height="5" rx="1.2" fill="#b4ecc0"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="16" y="3" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="3" y="16" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="16" y="16" width="5" height="5" rx="1.2" fill="#b4ecc0"/></svg>Abhyāsa<small id="abhToday"></small></button>
-      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.60</button>
+      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.61</button>
       <button class="btn drivechip" id="driveChip" title="Google Drive sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg><span>Google Drive</span></button>
       <button class="btn" id="btnLib" title="Notation templates and covers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="12" y="4" width="4" height="16" rx="1"/><path d="M18 5.5l3 .8-3.6 13.4-3-.8"/></svg>Templates</button>
       <button class="btn" id="btnImport" title="Open a shared .html note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Open shared note</button>
@@ -684,7 +684,7 @@ body.viewer .viewer-only{display:inline-flex}
   <footer class="player">
     <button class="recbtn edit-only" id="pRec" title="Record"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span class="rd"></span><span id="pRecLbl" class="vh">REC</span></button>
     <button class="shrbtn edit-only" id="pShruti" title="Shruti: tap to play or stop the tambura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v9.2"/><path d="M10.6 2.5h2.8"/><path d="M10.4 5.2h3.2M10.4 7.6h3.2" opacity=".55"/><path d="M10.3 11.7h3.4l.7 1.6"/><ellipse cx="12" cy="17.2" rx="5.6" ry="4.4"/><path d="M10.2 15.4l.2 3.8M12 15.2v4.1M13.8 15.4l-.2 3.8" opacity=".6"/></svg><span id="pShrLbl" class="vh">Śruti</span></button>
-    <button class="shrmore edit-only" id="pShrMore" title="Shruti: Pa or Ma, and volume"><span id="pShrPitch">4</span><span class="shrtun" id="pShrTun">Pa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14l5-5 5 5"/></svg></button>
+    <button class="shrmore edit-only" id="pShrMore" title="Shruti: Pa, Ma or Sa only, and volume"><span id="pShrPitch">4</span><span class="shrtun" id="pShrTun">Pa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14l5-5 5 5"/></svg></button>
     <button class="talbtn edit-only" id="pTalam" aria-pressed="false" title="Tāḷam: tap to play or stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="hand"><path d="M2.5 10.2c3.4-.6 6.6-2 10.6-1.7l6.6.9c1.9.3 2.4 3 .7 4l-5.2 2c-2.6 1-5.6 1.2-8.2.4l-4.5-.5"/><path d="M13.6 11.6l6.6.6M13.2 13.9l5.2.1" opacity=".7"/><path d="M8.6 15.9c.5 1.4 2.1 2 3.7 1.5"/></g><path class="mo" d="M7 5.2L6.2 3.6M11 4.4V2.6M15 5.2l.8-1.6" opacity=".6"/><path d="M2.5 21h19"/></svg><span id="pTalLbl" class="vh">Tāḷam</span></button>
     <button class="talmore edit-only" id="pTalMore" title="Tāḷam: volume" aria-label="Tāḷam volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14l5-5 5 5"/></svg></button>
     <button class="skipbtn" id="pBack" disabled title="Back 10 seconds (Shift + ←)" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5v5h5"/><path d="M4.4 14.5a8.2 8.2 0 1 0 1.9-8.6L2.5 9.5"/><text x="12.6" y="15.4" text-anchor="middle">10</text></svg></button>
@@ -1276,7 +1276,7 @@ const RecQ = {
 /* ---------------- Śruti: a tambura beside the record button ----------------
    The sound is Lakshmi's own Shruti app (lakshmiganesan.github.io/viswiz/shruti), synthesised here
    string by string, so it needs no files and works offline. Tap the tambura to play or stop it, the
-   pill beside it for Pa / Ma and volume. Pitch, recording level and fine tuning live in Settings.
+   pill beside it for Pa / Ma / Sa only and volume. Pitch, recording level and fine tuning live in Settings.
    While recording, the drone is mixed digitally under the microphone, at a soft level, so it is
    captured cleanly instead of through the room. */
 const Shruti = (() => {
@@ -1287,13 +1287,14 @@ const Shruti = (() => {
     { id: '45', k: '4½', note: 'F♯3', midi: 54 }, { id: '5', k: '5', note: 'G3', midi: 55 }, { id: '55', k: '5½', note: 'G♯3', midi: 56 },
     { id: '6', k: '6', note: 'A3', midi: 57 }, { id: '65', k: '6½', note: 'A♯3', midi: 58 }, { id: '7', k: '7', note: 'B3', midi: 59 },
   ];
-  const TUN = { pa: { name: 'Pa', ratio: 3 / 4 }, ma: { name: 'Ma', ratio: 2 / 3 } };
+  // first string: mandra Pa (the default), mandra Ma, or Sa only (madhya Sa, for rāgas without Pa such as Hindōḷam) (0.61)
+  const TUN = { pa: { name: 'Pa', full: 'Panchama', ratio: 3 / 4 }, ma: { name: 'Ma', full: 'Madhyama', ratio: 2 / 3 }, sa: { name: 'Sa only', short: 'Sa', full: 'Shadjam only', ratio: 1 } };
   const DRONE_UNDER = { off: 0, soft: 0.07, medium: 0.13 };  // built-in mics: śruti relative to the voice (−23 / −18 dB; 0.44, beneath the tāḷam)
   const REC_FIXED = { off: 0, soft: 0.35, medium: 0.6 };     // external mics: share of the playing volume, as in 0.31–0.33 (0.37)
   const DEF = { kattai: '4', tuning: 'pa', vol: 0.55, inRec: 'soft', cents: 0, cycle: 4.2, jivari: 0.45 };
   const st = { ...DEF, ...LS.get('shruti', {}) };
   if (!KATTAI.some(x => x.id === st.kattai)) st.kattai = DEF.kattai;
-  if (!TUN[st.tuning]) st.tuning = 'pa';
+  st.tuning = 'pa';   // always opens on Panchama; Madhyama and Shadjam only are chosen by hand each time (0.61)
   const save = () => LS.set('shruti', { kattai: st.kattai, tuning: st.tuning, vol: st.vol, inRec: st.inRec, cents: st.cents, cycle: st.cycle, jivari: st.jivari });
   const cur = () => KATTAI.find(x => x.id === st.kattai);
   const saHz = () => 440 * Math.pow(2, (cur().midi - 69) / 12) * Math.pow(2, st.cents / 1200);
@@ -1639,7 +1640,7 @@ const Shruti = (() => {
     const b = $('#pShruti'); if (!b) return;
     b.classList.toggle('on', playing); $('#pShrLbl').textContent = playing ? 'Stop' : 'Śruti';
     b.title = playing ? 'Stop the tambura' : 'Play the tambura';
-    $('#pShrPitch').textContent = cur().k; $('#pShrTun').textContent = TUN[st.tuning].name;
+    $('#pShrPitch').textContent = cur().k; $('#pShrTun').textContent = TUN[st.tuning].short || TUN[st.tuning].name;
     const pp = $('#popover .shrpop'); if (pp) { pp.querySelector('b').textContent = cur().k; pp.querySelector('.big small').textContent = `Sa = ${cur().note}`; pp.querySelectorAll('[data-tun]').forEach(x => x.classList.toggle('on', x.dataset.tun === st.tuning)); }
   }
   function openPanel() {
@@ -1656,7 +1657,7 @@ const Shruti = (() => {
   function settingsHtml() {
     return `<h6 class="sgrp">Śruti</h6>
     <div class="field"><span>Pitch<br><small style="color:var(--muted)">Your śruti; the tambura always starts here</small></span><select class="tinput gsel" id="sShrK">${KATTAI.map(x => `<option value="${x.id}"${x.id === st.kattai ? ' selected' : ''}>${x.k} · ${x.note}</option>`).join('')}</select></div>
-    <div class="field"><span>Tuning</span><span class="seg" id="sShrT">${Object.entries(TUN).map(([k, t]) => `<button data-v="${k}" class="${st.tuning === k ? 'on' : ''}">${t.name === 'Pa' ? 'Panchama' : 'Madhyama'}</button>`).join('')}</span></div>
+    <div class="field"><span>Tuning<br><small style="color:var(--muted)">Opens on Panchama each time</small></span><span class="seg" id="sShrT">${Object.entries(TUN).map(([k, t]) => `<button data-v="${k}" class="${st.tuning === k ? 'on' : ''}">${t.full}</button>`).join('')}</span></div>
     <div class="field"><span>In recordings<br><small style="color:var(--muted)">Off: you still hear it, but it isn't recorded</small></span><span class="seg" id="sShrR">${[['off', 'Off'], ['soft', 'Soft'], ['medium', 'Medium']].map(([v, l]) => `<button data-v="${v}" class="${st.inRec === v ? 'on' : ''}">${l}</button>`).join('')}</span></div>
     <details class="adv"><summary>Advanced śruti settings</summary>
       <div class="field"><span>Fine tune<br><small style="color:var(--muted)" id="sShrCo">${st.cents > 0 ? '+' : ''}${st.cents} cents</small></span><input type="range" min="-50" max="50" step="1" value="${st.cents}" id="sShrC"></div>
@@ -5777,7 +5778,7 @@ const Drive = (() => {
   /* Sync record (0.47): the last 400 things sync did to notes, on this device only, so anything that ever
      looks wrong can be traced. Settings → Google Drive → Save sync record. */
   function jlog(act, m, x = {}) {
-    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.60', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
+    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.61', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
   }
   // a copy holding everything this note has is already in Trash (put there by the other device)
   async function alreadyKept(cur) {
@@ -6042,7 +6043,7 @@ const Drive = (() => {
     acts.push(tokenValid() ? { label: 'Sync now', value: 'sync', primary: true } : { label: 'Reconnect', value: 'again', primary: true });
     const v = await dialog({ title: 'Google Drive', node: box, actions: acts });
     if (v === 'sync') sync();
-    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.60', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.61', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     else if (v === 'again') { await flushSave(); signIn('again'); }
     else if (v === 'off') {
       const ok = await dialog({ title: 'Disconnect Google Drive?', html: '<p>Syncing stops. Your notes stay on this device and in your Drive; nothing is deleted.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Disconnect', value: true, danger: true }] });
@@ -6196,7 +6197,7 @@ const Versions = (() => {
    version.json on GitHub names the newest build. When it differs from this one, the
    version chip offers "Update to …". Updating clears only Notation's stored app files
    and reloads; notes, recordings, folders and the Drive connection are untouched. */
-const APP_VERSION = '0.60', APP_BUILD = '740fa66e25';
+const APP_VERSION = '0.61', APP_BUILD = '370c9c4456';
 const Updates = (() => {
   let latest = null, last = 0;
   const chip = () => $('#verChip');
