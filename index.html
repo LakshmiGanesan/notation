@@ -402,6 +402,7 @@ body.fingers .page canvas.fx{touch-action:none}
 @media (max-width:1000px){#pShrLbl{display:none}#pTalLbl{display:none}.tkof{display:none}.talbtn{padding:0 8px 0 10px}.talmore{padding:0 8px 0 6px}.shrbtn{padding:0 8px 0 12px}.recbtn{padding:0 12px 0 10px}#pLoop{font-size:0;gap:0}.player{gap:7px}.skipbtn{width:36px;height:36px;margin:0 -3px}.skipbtn svg{width:24px;height:24px}.player .time{min-width:0}.track{min-width:60px}.player .time{flex:none}.player{gap:6px}.player .track{min-width:64px;margin-left:8px}#pShrMore svg{display:none}#pShrMore{padding:0 10px 0 9px}.talmore{padding:0 7px 0 5px}.recbtn{gap:6px}}
 @media (min-width:1001px) and (max-width:1240px){.player{gap:8px}}
 #sTalB{accent-color:#4f8657}.shrpop.talpop input[type=range]{accent-color:#4f8657}.talpop .big b{font-size:20px}
+.talpop .big{gap:12px}.talpop .bpmrow{gap:6px}.talpop .bpmrow .btn{width:34px;min-width:34px;height:32px;padding:0;display:grid;place-items:center;font-size:18px;line-height:1;flex:none}
 .talmore{height:46px;border-radius:0 23px 23px 0;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;padding:0 10px 0 8px;flex:none;color:inherit;cursor:pointer;margin-left:-10px}.talmore svg{width:14px;height:14px;opacity:.6}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;padding:0;margin:-1px}
 /* 0.44: the strip is icons only (REC, Śruti, Tāḷam, recordings, Loop); the words stay for tooltips and screen readers */
@@ -618,7 +619,7 @@ body.viewer .viewer-only{display:inline-flex}
     </div>
     <div class="lib-actions">
       <button class="btn abhbtn" id="btnAbh" title="Abhyāsa: your practice, day by day"><svg viewBox="0 0 24 24" fill="none" stroke="none"><rect x="3" y="3" width="5" height="5" rx="1.2" fill="#b4ecc0"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="16" y="3" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="3" y="16" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="16" y="16" width="5" height="5" rx="1.2" fill="#b4ecc0"/></svg>Abhyāsa<small id="abhToday"></small></button>
-      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.61</button>
+      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.62</button>
       <button class="btn drivechip" id="driveChip" title="Google Drive sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg><span>Google Drive</span></button>
       <button class="btn" id="btnLib" title="Notation templates and covers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="12" y="4" width="4" height="16" rx="1"/><path d="M18 5.5l3 .8-3.6 13.4-3-.8"/></svg>Templates</button>
       <button class="btn" id="btnImport" title="Open a shared .html note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Open shared note</button>
@@ -1693,8 +1694,9 @@ const Shruti = (() => {
    the finger counts, the wave, the beats of the Chāpu tāḷas, the mridangam "tham" on samam, and the soft
    nadai pulses. The sound functions are copied from samam.html unchanged; only their output goes into
    Notation's own audio context (the Śruti's), so the tāḷam and the śruti together become the bed under
-   a recording. In the player it is one button, on or off; the tāḷa, BPM and the rest live in Settings.
-   Eight tāḷas to begin with, the eight of the template library; more can be added to TALAS. */
+   a recording. In the player it is one button, on or off, with a card for volume and BPM (0.62); the tāḷa
+   and the rest live in Settings. Eight tāḷas to begin with, the eight of the template library; Saṅkīrṇa
+   Chāpu (2 + 2 + 2 + 3, kept by beats as in Samam) joined in 0.62; more can be added to TALAS. */
 const Talam = (() => {
   const TALAS = [
     { id: 'adi', name: 'Ādi Tāḷam', short: 'Ādi', sub: 'Chaturaśra jāti Triputa · 4 + 2 + 2 = 8', angas: 'LDD', jati: 4 },
@@ -1702,6 +1704,7 @@ const Talam = (() => {
     { id: 'misra-chapu', name: 'Miśra Chāpu', short: 'Miśra Chāpu', sub: '3 + 4 (ta-ki-ta · ta-ka-di-mi) = 7', beats: [3, 2, 2] },
     { id: 'khanda-chapu', name: 'Khaṇḍa Chāpu', short: 'Khaṇḍa Chāpu', sub: '2 + 3 (ta-ka · ta-ki-ta) = 5', beats: [2, 3] },
     { id: 'viloma-chapu', name: 'Viloma Chāpu', short: 'Viloma Chāpu', sub: '4 + 3 (ta-ka-di-mi · ta-ki-ta) = 7', beats: [2, 2, 3] },
+    { id: 'sankirna-chapu', name: 'Saṅkīrṇa Chāpu', short: 'Saṅkīrṇa Chāpu', sub: '2 + 2 + 2 + 3 (ta-ka · di-mi · ta-ka · ta-ki-ta) = 9', beats: [2, 2, 2, 3] },
     { id: 'tisra-triputa', name: 'Tisra Triputa', short: 'Tisra Triputa', sub: 'Tisra jāti Triputa · 3 + 2 + 2 = 7', angas: 'LDD', jati: 3 },
     { id: 'khanda-triputa', name: 'Khaṇḍa Triputa', short: 'Khaṇḍa Triputa', sub: 'Khaṇḍa jāti Triputa · 5 + 2 + 2 = 9', angas: 'LDD', jati: 5 },
     { id: 'misra-jhampa', name: 'Miśra Jhampa', short: 'Miśra Jhampa', sub: 'Miśra jāti Jhampa · 7 + 1 + 2 = 10', angas: 'LUD', jati: 7 },
@@ -1808,9 +1811,11 @@ const Talam = (() => {
     ui(); Shruti.session();
   }
   // a new tāḷa (or nadai) starts again from samam, as in Samam
-  function restart() { cycle = cycleOf(cur()); gen++; if (playing) { queue = []; pIdx = 0; nextT = ac.currentTime + .06; } ui(); }
+  function restart() { cycle = cycleOf(cur()); gen++; if (playing) { queue = []; pIdx = 0; nextT = ac.currentTime + .06; } follow(); ui(); }
   function setVol(v) { st.vol = v; if (bus) bus.gain.setTargetAtTime(v, ac.currentTime, 0.05); save(); }
-  function setBpm(v) { st.bpm = Math.max(30, Math.min(140, +v)); gen++; save(); ui(); }
+  function setBpm(v) { st.bpm = Math.max(30, Math.min(140, Math.round(+v / 2) * 2 || DEF.bpm)); gen++; save(); follow(); ui(); }
+  // a recording under way names the tāḷa and BPM it ended on (0.62: BPM can now change from the player card)
+  function follow() { if (tap && playing) { tap.tala = cur().short; tap.bpm = st.bpm; } }
 
   // ---- in recordings: the tāḷam joins the recording beside the śruti ----
   // Called by the recording chain. Built-in mics: the tāḷam follows the voice (a fixed step below its
@@ -1872,6 +1877,8 @@ const Talam = (() => {
     b.title = `${playing ? 'Stop the tāḷam' : 'Play the tāḷam'}: ${cur().name}, ${st.bpm} BPM (change in Settings)`;
     if (!playing) { const ic = b.querySelector('svg'); if (ic) ic.classList.remove('tk', 'sam'); }
     const pp = $('#popover .talpop [data-play]'); if (pp) pp.textContent = playing ? 'Stop' : 'Play';
+    const pb = $('#popover .talpop [data-bpmtxt]'); if (pb) pb.textContent = `${st.bpm} BPM`;
+    const pr = $('#popover .talpop [data-bpm]'); if (pr && +pr.value !== st.bpm && document.activeElement !== pr) pr.value = st.bpm;
   }
   const layaTxt = () => `${st.bpm} BPM, one beat per count · ${(cycle.length * 60 / st.bpm).toFixed(1)} s a cycle`;
   function settingsHtml() {
@@ -1894,14 +1901,18 @@ const Talam = (() => {
     seg('#sTalR', v => { st.inRec = v; save(); if (tap) tap.setInRec(v); });
     q('#sTalN').onchange = e => { st.nadai = +e.target.value; save(); restart(); q('#sTalNo').textContent = `${st.nadai} pulses in each count`; };
   }
-  // the pill beside the button: volume, and play / stop (0.44); the tāḷa and BPM are set in Settings
+  // the pill beside the button: play / stop, volume (0.44) and BPM (0.62); the tāḷa and nadai are set in Settings
   function openPanel() {
     showPopover($('#pTalMore'), `<div class="shrpop talpop"><h5>Tāḷam</h5>
-      <div class="big"><div><b>${cur().name}</b><small>${st.bpm} BPM</small></div><button class="btn" data-play>${playing ? 'Stop' : 'Play'}</button></div>
-      <div class="row"><span>Volume</span><input type="range" min="0" max="1" step="0.01" value="${st.vol}" data-vol></div>
-      <div class="note">${st.inRec === 'off' ? 'Not included in recordings.' : 'Recordings include it under your voice, above the śruti.'} Tāḷam and BPM in Settings.</div></div>`, pop => {
+      <div class="big"><div><b>${cur().name}</b><small data-bpmtxt>${st.bpm} BPM</small></div><button class="btn" data-play>${playing ? 'Stop' : 'Play'}</button></div>
+      <div class="row"><span>Volume</span><input type="range" min="0" max="1" step="0.01" value="${st.vol}" data-vol aria-label="Tāḷam volume"></div>
+      <div class="row bpmrow"><span>BPM</span><button class="btn" data-bstep="-2" aria-label="2 BPM slower">−</button><input type="range" min="30" max="140" step="2" value="${st.bpm}" data-bpm aria-label="Beats per minute"><button class="btn" data-bstep="2" aria-label="2 BPM faster">+</button></div>
+      <div class="note">${st.inRec === 'off' ? 'Not included in recordings.' : 'Recordings include it under your voice, above the śruti.'} Tāḷam and nadai in Settings.</div></div>`, pop => {
       pop.querySelector('[data-play]').onclick = e => { playing ? stop() : start(); e.currentTarget.textContent = playing ? 'Stop' : 'Play'; };
       pop.querySelector('[data-vol]').oninput = e => setVol(+e.target.value);
+      const r = pop.querySelector('[data-bpm]');
+      r.oninput = e => setBpm(e.target.value);
+      pop.querySelectorAll('[data-bstep]').forEach(b => b.onclick = () => { setBpm(st.bpm + +b.dataset.bstep); r.value = st.bpm; });
     });
   }
   $('#pTalMore').onclick = e => { e.stopPropagation(); if (!$('#popover').classList.contains('hidden') && $('#popover .talpop')) { closePopover(); return; } openPanel(); };
@@ -5778,7 +5789,7 @@ const Drive = (() => {
   /* Sync record (0.47): the last 400 things sync did to notes, on this device only, so anything that ever
      looks wrong can be traced. Settings → Google Drive → Save sync record. */
   function jlog(act, m, x = {}) {
-    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.61', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
+    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.62', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
   }
   // a copy holding everything this note has is already in Trash (put there by the other device)
   async function alreadyKept(cur) {
@@ -6043,7 +6054,7 @@ const Drive = (() => {
     acts.push(tokenValid() ? { label: 'Sync now', value: 'sync', primary: true } : { label: 'Reconnect', value: 'again', primary: true });
     const v = await dialog({ title: 'Google Drive', node: box, actions: acts });
     if (v === 'sync') sync();
-    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.61', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.62', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     else if (v === 'again') { await flushSave(); signIn('again'); }
     else if (v === 'off') {
       const ok = await dialog({ title: 'Disconnect Google Drive?', html: '<p>Syncing stops. Your notes stay on this device and in your Drive; nothing is deleted.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Disconnect', value: true, danger: true }] });
@@ -6197,7 +6208,7 @@ const Versions = (() => {
    version.json on GitHub names the newest build. When it differs from this one, the
    version chip offers "Update to …". Updating clears only Notation's stored app files
    and reloads; notes, recordings, folders and the Drive connection are untouched. */
-const APP_VERSION = '0.61', APP_BUILD = '370c9c4456';
+const APP_VERSION = '0.62', APP_BUILD = '0b8ba1ae33';
 const Updates = (() => {
   let latest = null, last = 0;
   const chip = () => $('#verChip');
