@@ -619,7 +619,7 @@ body.viewer .viewer-only{display:inline-flex}
     </div>
     <div class="lib-actions">
       <button class="btn abhbtn" id="btnAbh" title="Abhyāsa: your practice, day by day"><svg viewBox="0 0 24 24" fill="none" stroke="none"><rect x="3" y="3" width="5" height="5" rx="1.2" fill="#b4ecc0"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="16" y="3" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="3" y="16" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="16" y="16" width="5" height="5" rx="1.2" fill="#b4ecc0"/></svg>Abhyāsa<small id="abhToday"></small></button>
-      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.62</button>
+      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.63</button>
       <button class="btn drivechip" id="driveChip" title="Google Drive sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg><span>Google Drive</span></button>
       <button class="btn" id="btnLib" title="Notation templates and covers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="12" y="4" width="4" height="16" rx="1"/><path d="M18 5.5l3 .8-3.6 13.4-3-.8"/></svg>Templates</button>
       <button class="btn" id="btnImport" title="Open a shared .html note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Open shared note</button>
@@ -1813,7 +1813,7 @@ const Talam = (() => {
   // a new tāḷa (or nadai) starts again from samam, as in Samam
   function restart() { cycle = cycleOf(cur()); gen++; if (playing) { queue = []; pIdx = 0; nextT = ac.currentTime + .06; } follow(); ui(); }
   function setVol(v) { st.vol = v; if (bus) bus.gain.setTargetAtTime(v, ac.currentTime, 0.05); save(); }
-  function setBpm(v) { st.bpm = Math.max(30, Math.min(140, Math.round(+v / 2) * 2 || DEF.bpm)); gen++; save(); follow(); ui(); }
+  function setBpm(v) { st.bpm = Math.max(30, Math.min(140, Math.round(+v) || DEF.bpm)); gen++; save(); follow(); ui(); }
   // a recording under way names the tāḷa and BPM it ended on (0.62: BPM can now change from the player card)
   function follow() { if (tap && playing) { tap.tala = cur().short; tap.bpm = st.bpm; } }
 
@@ -1888,7 +1888,7 @@ const Talam = (() => {
     <div class="field"><span>Nadai pulses<br><small ${sm}>Soft ticks inside each count</small></span><span class="seg" id="sTalP"><button data-v="0" class="${!st.pulses ? 'on' : ''}">Off</button><button data-v="1" class="${st.pulses ? 'on' : ''}">On</button></span></div>
     <div class="field"><span>In recordings<br><small ${sm}>Off: you still hear it, but it isn't recorded</small></span><span class="seg" id="sTalR">${[['off', 'Off'], ['soft', 'Soft'], ['medium', 'Medium']].map(([v, l]) => `<button data-v="${v}" class="${st.inRec === v ? 'on' : ''}">${l}</button>`).join('')}</span></div>
     <details class="adv"><summary>Advanced tāḷam settings</summary>
-      <div class="field"><span>Beats per minute (BPM)<br><small ${sm} id="sTalBo">${layaTxt()}</small></span><input type="range" min="30" max="140" step="2" value="${st.bpm}" id="sTalB"></div>
+      <div class="field"><span>Beats per minute (BPM)<br><small ${sm} id="sTalBo">${layaTxt()}</small></span><input type="range" min="30" max="140" step="1" value="${st.bpm}" id="sTalB"></div>
       <div class="field"><span>Nadai<br><small ${sm} id="sTalNo">${st.nadai} pulses in each count</small></span><select class="tinput gsel" id="sTalN">${NADAI.map(x => `<option value="${x.n}"${x.n === st.nadai ? ' selected' : ''}>${x.name} · ${x.n}</option>`).join('')}</select></div>
     </details>`;
   }
@@ -1906,7 +1906,7 @@ const Talam = (() => {
     showPopover($('#pTalMore'), `<div class="shrpop talpop"><h5>Tāḷam</h5>
       <div class="big"><div><b>${cur().name}</b><small data-bpmtxt>${st.bpm} BPM</small></div><button class="btn" data-play>${playing ? 'Stop' : 'Play'}</button></div>
       <div class="row"><span>Volume</span><input type="range" min="0" max="1" step="0.01" value="${st.vol}" data-vol aria-label="Tāḷam volume"></div>
-      <div class="row bpmrow"><span>BPM</span><button class="btn" data-bstep="-2" aria-label="2 BPM slower">−</button><input type="range" min="30" max="140" step="2" value="${st.bpm}" data-bpm aria-label="Beats per minute"><button class="btn" data-bstep="2" aria-label="2 BPM faster">+</button></div>
+      <div class="row bpmrow"><span>BPM</span><button class="btn" data-bstep="-1" aria-label="1 BPM slower">−</button><input type="range" min="30" max="140" step="1" value="${st.bpm}" data-bpm aria-label="Beats per minute"><button class="btn" data-bstep="1" aria-label="1 BPM faster">+</button></div>
       <div class="note">${st.inRec === 'off' ? 'Not included in recordings.' : 'Recordings include it under your voice, above the śruti.'} Tāḷam and nadai in Settings.</div></div>`, pop => {
       pop.querySelector('[data-play]').onclick = e => { playing ? stop() : start(); e.currentTarget.textContent = playing ? 'Stop' : 'Play'; };
       pop.querySelector('[data-vol]').oninput = e => setVol(+e.target.value);
@@ -5789,7 +5789,7 @@ const Drive = (() => {
   /* Sync record (0.47): the last 400 things sync did to notes, on this device only, so anything that ever
      looks wrong can be traced. Settings → Google Drive → Save sync record. */
   function jlog(act, m, x = {}) {
-    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.62', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
+    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.63', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
   }
   // a copy holding everything this note has is already in Trash (put there by the other device)
   async function alreadyKept(cur) {
@@ -6054,7 +6054,7 @@ const Drive = (() => {
     acts.push(tokenValid() ? { label: 'Sync now', value: 'sync', primary: true } : { label: 'Reconnect', value: 'again', primary: true });
     const v = await dialog({ title: 'Google Drive', node: box, actions: acts });
     if (v === 'sync') sync();
-    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.62', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.63', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     else if (v === 'again') { await flushSave(); signIn('again'); }
     else if (v === 'off') {
       const ok = await dialog({ title: 'Disconnect Google Drive?', html: '<p>Syncing stops. Your notes stay on this device and in your Drive; nothing is deleted.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Disconnect', value: true, danger: true }] });
@@ -6208,7 +6208,7 @@ const Versions = (() => {
    version.json on GitHub names the newest build. When it differs from this one, the
    version chip offers "Update to …". Updating clears only Notation's stored app files
    and reloads; notes, recordings, folders and the Drive connection are untouched. */
-const APP_VERSION = '0.62', APP_BUILD = '0b8ba1ae33';
+const APP_VERSION = '0.63', APP_BUILD = 'af85b22e59';
 const Updates = (() => {
   let latest = null, last = 0;
   const chip = () => $('#verChip');
