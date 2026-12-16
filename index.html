@@ -125,7 +125,7 @@ input[type=text]{font:inherit;color:inherit;-webkit-user-select:text;user-select
 .zrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
 .zb{width:52px;height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;font-weight:500;font-size:24px;line-height:1;font-family:inherit;color:inherit;cursor:pointer}
 #zPct{font-size:18px;font-weight:600;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
-.zgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:236px}.zgrid button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 8px;font:inherit;font-size:14px;color:inherit;cursor:pointer}
+.zgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.zgrid button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 8px;font:inherit;font-size:14px;color:inherit;cursor:pointer}
 .zgrid button.on{background:#14182e;color:#fff;border-color:#14182e}
 .page{container-type:inline-size}
 .tl{position:absolute;inset:0;pointer-events:none;z-index:3}
@@ -139,10 +139,9 @@ body.tool-text .tbox,body.tool-lasso .tbox{pointer-events:auto;cursor:move;touch
 .tgrip{position:absolute;left:-6px;top:-34px;width:56px;height:26px;border-radius:7px;background:#c8641e;cursor:move;touch-action:none;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .tgrip::after{content:'';position:absolute;left:16px;right:16px;top:8px;height:8px;border-top:2px solid #fff;border-bottom:2px solid #fff;opacity:.9}
 .twidth{position:absolute;right:-17px;top:50%;width:14px;height:40px;margin-top:-20px;border-radius:7px;background:#c8641e;cursor:ew-resize;touch-action:none;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.tsel{height:34px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;padding:0 4px;color:inherit;width:100px}.tsz{width:50px}
+.tsel{height:34px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;padding:0 4px;color:inherit;width:92px}.tsz{width:50px}
 .tfb{width:26px;height:34px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;font-size:15px;color:inherit;display:inline-grid;place-items:center;cursor:pointer}
 .tfb:hover{background:rgba(0,0,0,.05)}.tfb[disabled]{opacity:.35}.tfb .dot{width:16px;height:16px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-#swatches .tsel+.tsel{margin-left:4px}
 .stk-grid{display:grid;grid-template-columns:repeat(3,120px);gap:8px;max-height:330px;overflow:auto;margin:4px 0 8px}
 .stk-tile{position:relative;border:1px solid var(--line);background:#fff;border-radius:12px;padding:4px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;color:inherit}
 .stk-tile canvas{width:110px;height:66px;display:block}.stk-name{font-size:12px;color:var(--muted);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:14px}
@@ -246,7 +245,7 @@ body.gdrag,body.gdrag *{cursor:grabbing!important}
 .ibtn .badge{position:absolute;top:3px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--saffron);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
 .topbar .ibtn{width:40px;min-width:40px}
 .sep{width:1px;height:28px;background:var(--line);margin:0 2px;flex:none}
-.title-input{border:none;background:transparent;font-family:var(--serif);font-weight:500;font-size:19px;padding:6px 8px;border-radius:8px;min-width:92px;width:12ch;outline:none}
+.title-input{border:none;background:transparent;font-family:var(--serif);font-weight:500;font-size:19px;padding:6px 8px;border-radius:8px;min-width:80px;width:12ch;outline:none}
 .palbtn{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:3px;flex:none;display:grid;place-items:center}
 .palbtn i{display:block;width:100%;height:100%;border-radius:50%;background:conic-gradient(#c0392b,#d9731a,#e8c33a,#1e7d4f,#1f5fbf,#7a3fb5,#c0392b);box-shadow:inset 0 0 0 2px #fff}
 .palbtn.on{border-color:var(--ink)}
@@ -323,7 +322,7 @@ body.ended{display:flex;align-items:center;justify-content:center;min-height:100
 .prow{display:flex;gap:8px}
 .prow button{flex:1;min-height:42px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600}
 .prow svg{width:17px;height:17px}
-#selbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(70px + var(--sat));z-index:40;display:flex;gap:4px;background:var(--navy);color:#fff;border-radius:14px;padding:5px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+#selbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--tbh,60px) + 10px);z-index:40;display:flex;gap:4px;background:var(--navy);color:#fff;border-radius:14px;padding:5px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
 #selbar button{border:none;background:transparent;color:#fff;font-size:13px;font-weight:600;height:38px;padding:0 12px;border-radius:10px;display:inline-flex;align-items:center;gap:6px}
 #selbar button:hover{background:rgba(255,255,255,.12)}
 #selbar .dot{width:14px;height:14px;border-radius:50%;background:conic-gradient(#c0392b,#d9731a,#e8c33a,#1e7d4f,#1f5fbf,#7a3fb5,#c0392b)}
@@ -333,8 +332,28 @@ body.picking .page canvas.fx{cursor:crosshair}
 .swatches{display:flex;gap:4px;align-items:center}
 .sw{width:27px;height:27px;border-radius:50%;border:2px solid transparent;padding:3px;background-clip:content-box;flex:none}
 .sw.on{border-color:var(--ink)}
-.sizes{display:flex;gap:2px}
-.sz{width:26px;height:44px;border:none;background:transparent;border-radius:9px;display:grid;place-items:center}
+/* 0.64: the sizes live inside the pen, calligraphy pen and highlighter (tap the tool in use again); the line under the one in use shows its thickness */
+#popover.szpop{width:auto;padding:8px;border-radius:15px}
+.sizes{display:flex;gap:4px}
+.sz{width:46px;height:46px;border:none;background:transparent;border-radius:10px;display:grid;place-items:center}
+.sz:hover{background:#f1ebe0}
+.ibtn .tw{display:none;position:absolute;left:50%;bottom:5px;width:18px;margin-left:-9px;border-radius:2px;background:currentColor;pointer-events:none}
+.ibtn.on .tw{display:block}
+.ibtn.on:has(.tw) svg{transform:translateY(-3px)}
+.ibtn.on:is([data-tool=pen],[data-tool=hl]) svg>path{display:none}
+.viewbtn{height:40px;flex:none;border:none;background:transparent;border-radius:11px;padding:0 7px 0 11px;margin:0 2px;display:inline-flex;align-items:center;gap:3px;font-size:14.5px;font-weight:600;color:inherit;cursor:pointer}
+.viewbtn:hover{background:#f1ebe0}
+.viewbtn svg{width:16px;height:16px}
+.topbar .sep:has(+.swatches[style*=none]){visibility:hidden}
+body.viewer .topbar .spacer{display:none}body.viewer .vby{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body.viewer .viewbtn{margin-left:auto}
+/* narrower screens (iPad in portrait): two rows, the notebook and its actions above, the stationery below, so nothing runs off the edge */
+@media (min-width:600px) and (max-width:1080px){
+  body:not(.viewer) #editor .topbar{flex-wrap:wrap;overflow:hidden;row-gap:2px}
+  body:not(.viewer) #editor .topbar::after{content:'';order:1;flex:0 0 100%;height:0}
+  body:not(.viewer) #editor .topbar>:is([data-tool],#tSticker,#tSticker~.sep,.swatches){order:2}
+  body:not(.viewer) #editor .topbar>:is(.spacer,.tb-s1){display:none}
+  body:not(.viewer) #editor .title-input{flex:1 1 0}
+}
 .sz i{display:block;border-radius:50%;background:var(--ink)}
 .sz.on{background:#ebe3d5}
 #pages{overflow:auto;-webkit-overflow-scrolling:touch;padding:18px calc(16px + var(--sar)) 40px calc(16px + var(--sal));position:relative}
@@ -372,8 +391,8 @@ body.fingers .page canvas.fx{touch-action:none}
 #fsBar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 @media (hover:none){#editor.fs.idle:not(.tools) #fsBar{opacity:.4}}
 #pages.slide{padding-top:12px}#editor.fs #pages.slide{padding-top:8px}
-.fsrow{width:236px;margin:0 0 12px}.fsrow button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 8px;font:inherit;font-size:14px;color:inherit;cursor:pointer}.fsrow button svg{width:18px;height:18px}
-.vseg{display:flex;width:236px;margin:2px 0 12px}.vseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 8px;font-size:14px}
+.fsrow{margin:0 0 12px}.fsrow button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 8px;font:inherit;font-size:14px;color:inherit;cursor:pointer}.fsrow button svg{width:18px;height:18px}
+.vseg{display:flex;width:100%;margin:2px 0 12px}.vseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 8px;font-size:14px}
 .vseg button svg{width:18px;height:18px;flex:none}
 .page .pmenu{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,253,249,.92);display:grid;place-items:center;z-index:2;opacity:.75}
 .page .pmenu:hover{opacity:1}
@@ -619,7 +638,7 @@ body.viewer .viewer-only{display:inline-flex}
     </div>
     <div class="lib-actions">
       <button class="btn abhbtn" id="btnAbh" title="Abhyāsa: your practice, day by day"><svg viewBox="0 0 24 24" fill="none" stroke="none"><rect x="3" y="3" width="5" height="5" rx="1.2" fill="#b4ecc0"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="16" y="3" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="3" y="16" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="16" y="16" width="5" height="5" rx="1.2" fill="#b4ecc0"/></svg>Abhyāsa<small id="abhToday"></small></button>
-      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.63</button>
+      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.64</button>
       <button class="btn drivechip" id="driveChip" title="Google Drive sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg><span>Google Drive</span></button>
       <button class="btn" id="btnLib" title="Notation templates and covers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="12" y="4" width="4" height="16" rx="1"/><path d="M18 5.5l3 .8-3.6 13.4-3-.8"/></svg>Templates</button>
       <button class="btn" id="btnImport" title="Open a shared .html note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Open shared note</button>
@@ -639,10 +658,10 @@ body.viewer .viewer-only{display:inline-flex}
     <button class="ibtn" id="tSide" title="Pages: thumbnails, starred pages and page names"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1.5M5.5 11h1.5M5.5 14h1.5"/></svg></button>
     <input class="title-input edit-only" id="tTitle" type="text" spellcheck="false" aria-label="Note title">
     <span class="viewer-only" style="flex-direction:column;min-width:0"><span class="vtitle" id="vTitle"></span><span class="vby" style="padding:0 8px">Shared with Notation · tap a mark to hear it</span></span>
-    <span class="sep edit-only"></span>
-    <button class="ibtn edit-only" data-tool="pen" title="Pen (even weight)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><g transform="rotate(45 12 12)"><path d="M10.1 14.8V3.6a1.9 1.9 0 0 1 3.8 0v11.2z"/><path d="M10.1 8.6h3.8V3.6a1.9 1.9 0 0 0-3.8 0z" fill="currentColor" opacity=".3" stroke="none"/><path d="M10.1 8.6h3.8"/><path d="M12 2.2h3.6a.6.6 0 0 1 .6.6v5.4"/><path d="M10.1 14.8l.6 2.4h2.6l.6-2.4"/><path d="M10.7 17.2 12 21.1l1.3-3.9"/></g><path d="M3 22.2h6" stroke-width="1.5"/></svg></button>
-    <button class="ibtn edit-only" data-tool="calli" title="Calligraphy pen (pressure-sensitive)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(40 12 12)"><path d="M12 22.2 7.6 13.4c0-3.2 1.3-5.6 1.3-5.6h6.2s1.3 2.4 1.3 5.6z"/><path d="M12 22.2v-7"/><circle cx="12" cy="13.2" r="1.25" fill="currentColor" stroke="none"/><path d="M8.4 7.8V3.8h7.2v4"/></g></svg></button>
-    <button class="ibtn edit-only" data-tool="hl" title="Highlighter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M2.5 21h12.5" stroke-width="4.6" stroke-linecap="butt" opacity=".35"/><g transform="translate(0 1.6) rotate(38 13 9)"><rect x="9.4" y="-1" width="7.2" height="11.6" rx="1.4"/><path d="M9.4 3h7.2"/><path d="M10.2 10.6l.6 3h4.4l.6-3"/><path d="M10.8 13.6v4.2l4.4-2.2v-2z" fill="currentColor"/></g></svg></button>
+    <span class="sep edit-only tb-s1"></span>
+    <button class="ibtn edit-only" data-tool="pen" title="Pen (even weight). Tap again for its sizes." aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><g transform="rotate(45 12 12)"><path d="M10.1 14.8V3.6a1.9 1.9 0 0 1 3.8 0v11.2z"/><path d="M10.1 8.6h3.8V3.6a1.9 1.9 0 0 0-3.8 0z" fill="currentColor" opacity=".3" stroke="none"/><path d="M10.1 8.6h3.8"/><path d="M12 2.2h3.6a.6.6 0 0 1 .6.6v5.4"/><path d="M10.1 14.8l.6 2.4h2.6l.6-2.4"/><path d="M10.7 17.2 12 21.1l1.3-3.9"/></g><path d="M3 22.2h6" stroke-width="1.5"/></svg><i class="tw"></i></button>
+    <button class="ibtn edit-only" data-tool="calli" title="Calligraphy pen (pressure-sensitive). Tap again for its sizes." aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(40 12 12)"><path d="M12 22.2 7.6 13.4c0-3.2 1.3-5.6 1.3-5.6h6.2s1.3 2.4 1.3 5.6z"/><path d="M12 22.2v-7"/><circle cx="12" cy="13.2" r="1.25" fill="currentColor" stroke="none"/><path d="M8.4 7.8V3.8h7.2v4"/></g></svg><i class="tw"></i></button>
+    <button class="ibtn edit-only" data-tool="hl" title="Highlighter. Tap again for its sizes." aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M2.5 21h12.5" stroke-width="4.6" stroke-linecap="butt" opacity=".35"/><g transform="translate(0 1.6) rotate(38 13 9)"><rect x="9.4" y="-1" width="7.2" height="11.6" rx="1.4"/><path d="M9.4 3h7.2"/><path d="M10.2 10.6l.6 3h4.4l.6-3"/><path d="M10.8 13.6v4.2l4.4-2.2v-2z" fill="currentColor"/></g></svg><i class="tw"></i></button>
     <button class="ibtn edit-only" data-tool="eraser" title="Eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><g transform="rotate(-35 12 10)"><rect x="4.2" y="5.8" width="15.6" height="8.4" rx="1.9"/><path d="M11 5.8v8.4"/><path d="M11 6.1h7.2a1.5 1.5 0 0 1 1.5 1.5v4.8a1.5 1.5 0 0 1-1.5 1.5H11z" fill="currentColor" stroke="none" opacity=".3"/></g><path d="M12.5 21.2h9"/><path d="M3 21.2h1M6.4 21.2h.4M9.4 21.2h.4" opacity=".55"/></svg></button>
     <button class="ibtn edit-only" data-tool="lasso" title="Lasso: select, move, copy and paste ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16c-3-1.2-4-3.2-4-5.5C3 6.4 7 3.5 12 3.5s9 2.9 9 7-4 7-9 7c-1.4 0-2.7-.2-3.9-.6" stroke-dasharray="2.6 2.6"/><path d="M8 16.5c0 2.2-1.3 3.6-3 4"/><circle cx="8" cy="16.3" r="1.4"/></svg></button>
     <button class="ibtn edit-only" data-tool="text" title="Text: drag out a box, then type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.2" stroke-dasharray="2.6 2.2"/><path d="M8.3 9h7.4M12 9v7.2"/></svg></button>
@@ -650,13 +669,11 @@ body.viewer .viewer-only{display:inline-flex}
     <button class="ibtn edit-only" id="tSticker" title="Stickers: your saved marks and headings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.5V6.2a2.7 2.7 0 0 0-2.7-2.7H6.2a2.7 2.7 0 0 0-2.7 2.7v11.6a2.7 2.7 0 0 0 2.7 2.7h7.3z"/><path d="M20.5 13.5h-4.3a2.7 2.7 0 0 0-2.7 2.7v4.3"/><path d="M8.2 10.2h.01M15.8 10.2h.01" stroke-width="2.4"/><path d="M8.6 14.3c.9.9 2 1.3 3.4 1.3"/></svg></button>
     <span class="sep edit-only"></span>
     <span class="swatches edit-only" id="swatches"></span>
-    <span class="sizes edit-only" id="sizes"></span>
-    <span class="sep edit-only hide-sm"></span>
+    <span class="spacer"></span>
     <button class="ibtn edit-only" id="tUndo" title="Undo (or tap with two fingers)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="ibtn edit-only" id="tRedo" title="Redo (or tap with three fingers)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
-    <span class="spacer"></span>
+    <button class="viewbtn" id="tZoom" title="View and zoom" aria-haspopup="true"><span>View</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></button>
     <button class="ibtn edit-only hidden" id="tFingers" title="Draw with fingers too (off: only the stylus draws, fingers scroll and tap marks)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5"/><path d="M12 10V4a1.5 1.5 0 0 1 3 0v6"/><path d="M15 10V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.6-2.2L3.5 15.5a1.6 1.6 0 0 1 2.4-2.1L9 16V8.5a1.5 1.5 0 0 1 3 0"/></svg></button>
-    <button class="ibtn" id="tZoom" title="Zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></button>
     <button class="ibtn" id="tMarks" title="Audio bookmarks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="badge hidden" id="bmCount">0</span></button>
     <button class="ibtn edit-only" id="tShare" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
     <button class="ibtn" id="tMore" title="Settings and help"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
@@ -2803,9 +2820,9 @@ function setTool(t) {
 const curColor = () => tool === 'calli' ? calliColor : tool === 'hl' ? hlColor : penColor;
 function setColor(c) { if (tool === 'calli') calliColor = c; else if (tool === 'hl') hlColor = c; else penColor = c; saveTools(); renderSwatches(); }
 function renderSwatches() {
-  const sw = $('#swatches'), sz = $('#sizes'); sw.innerHTML = ''; sz.innerHTML = '';
+  const sw = $('#swatches'); sw.innerHTML = ''; markSizes();
   const inkTool = tool === 'pen' || tool === 'calli' || tool === 'hl';
-  sw.style.display = (inkTool || tool === 'lasso') ? '' : 'none'; sz.style.display = inkTool ? '' : 'none';
+  sw.style.display = (inkTool || tool === 'lasso') ? '' : 'none';
   if (tool === 'text') { sw.style.display = ''; Texts.toolbar(sw); return; }
   if (tool === 'lasso') {
     sw.innerHTML = `<span class="ctxseg"><button data-m="free" class="${lassoMode === 'free' ? 'on' : ''}">Freehand</button><button data-m="rect" class="${lassoMode === 'rect' ? 'on' : ''}">Rectangle</button></span><button class="ctxbtn" id="ctxPaste" ${clip ? '' : 'disabled'}>Paste</button>`;
@@ -2825,23 +2842,32 @@ function renderSwatches() {
     p.innerHTML = '<i></i>'; if (custom) p.style.setProperty('--cur', cur);
     p.onclick = e => { e.stopPropagation(); openPalette(p); }; sw.appendChild(p);
   }
-  const sizes = hl ? HL_SIZES : tool === 'calli' ? CALLI_SIZES : PEN_SIZES, curSize = hl ? hlSize : tool === 'calli' ? calliSize : penSize;
-  const dots = sizes.length === 5 ? [3, 5, 7, 9.5, 12.5] : [6, 10, 15];
-  sizes.forEach((s, i) => {
-    const b = document.createElement('button'); b.className = 'sz' + (curSize === s ? ' on' : ''); const d = dots[i];
-    b.innerHTML = tool === 'calli' ? `<i style="width:${d * 0.45}px;height:${d * 1.3}px;border-radius:2px;transform:rotate(50deg);background:${cur}"></i>`
-      : `<i style="width:${d}px;height:${d}px;${hl ? 'border-radius:3px;background:' + hlColor.replace(/[\d.]+\)$/, '0.9)') : 'background:' + cur}"></i>`;
-    b.title = sizes.length === 5 ? `Size ${i + 1}` : ['Fine', 'Medium', 'Bold'][i];
-    if (sizes.length === 5) b.style.width = '26px';
-    b.onclick = () => { if (hl) hlSize = s; else if (tool === 'calli') calliSize = s; else penSize = s; saveTools(); renderSwatches(); }; sz.appendChild(b);
-  });
+}
+/* ---- sizes, inside the tools (0.64) ----
+   The first tap on a pen picks it up with the size it last had; a tap on the one already in use opens its sizes.
+   They close on choosing one, or as soon as you write (that stroke is kept). */
+const SIZED = {
+  pen: { all: PEN_SIZES, names: ['Size 1', 'Size 2', 'Size 3', 'Size 4', 'Size 5'], dots: [3, 5, 7.5, 10.5, 14], line: [1, 1.75, 2.5, 3.25, 4], get: () => penSize, set: v => penSize = v, color: () => penColor },
+  calli: { all: CALLI_SIZES, names: ['Fine', 'Medium', 'Bold'], dots: [7, 12, 18], line: [1.25, 2.5, 4], get: () => calliSize, set: v => calliSize = v, color: () => calliColor },
+  hl: { all: HL_SIZES, names: ['Fine', 'Medium', 'Bold'], dots: [8, 14, 21], line: [1.5, 3, 4.5], get: () => hlSize, set: v => hlSize = v, color: () => hlColor.replace(/[\d.]+\)$/, '0.9)') }
+};
+const sizesOpen = () => !$('#popover').classList.contains('hidden') && $('#popover').classList.contains('szpop');
+function markSizes() {   // the line under the pen in use: its present thickness
+  for (const k in SIZED) { const z = SIZED[k], el = $(`[data-tool="${k}"] .tw`), i = z.all.indexOf(z.get()); if (el) el.style.height = z.line[i < 0 ? 1 : i] + 'px'; }
+}
+function openSizes(k) {
+  const z = SIZED[k], btn = $(`[data-tool="${k}"]`), now = z.get(), col = z.color();
+  showPopover(btn, `<div class="sizes" role="group" aria-label="Sizes">${z.all.map((v, i) => { const d = z.dots[i];
+    const look = k === 'calli' ? `width:${d * 0.45}px;height:${d * 1.3}px;border-radius:2px;transform:rotate(50deg)` : `width:${d}px;height:${d}px${k === 'hl' ? ';border-radius:3px' : ''}`;
+    return `<button class="sz${v === now ? ' on' : ''}" data-i="${i}" title="${z.names[i]}" aria-label="${z.names[i]}" aria-pressed="${v === now}"><i style="${look};background:${col}"></i></button>`; }).join('')}</div>`,
+    p => p.querySelectorAll('.sz').forEach(b => b.onclick = () => { z.set(z.all[+b.dataset.i]); saveTools(); markSizes(); closePopover(); }), 'szpop');
 }
 
 /* ---- palette, colour picker and eyedropper ---- */
 function closePopover() { $('#popover').classList.add('hidden'); document.removeEventListener('pointerdown', popOutside, true); }
-function popOutside(e) { if (!e.target.closest('#popover') && !e.target.closest('#tSticker') && !e.target.closest('#tZoom') && !e.target.closest('.palbtn') && !e.target.closest('[data-sa="color"]') && !e.target.closest('#pSpeed') && !e.target.closest('#pShrMore')) closePopover(); }
-function showPopover(anchor, html, wire) {
-  const p = $('#popover'); p.innerHTML = html; p.classList.remove('hidden');
+function popOutside(e) { if (!e.target.closest('#popover') && !e.target.closest('#tSticker') && !e.target.closest('#tZoom') && !e.target.closest('.palbtn') && !e.target.closest('[data-sa="color"]') && !e.target.closest('#pSpeed') && !e.target.closest('#pShrMore') && !(sizesOpen() && e.target.closest('[data-tool].on'))) closePopover(); }
+function showPopover(anchor, html, wire, kind = '') {
+  const p = $('#popover'); p.innerHTML = html; p.className = kind;
   const r = anchor.getBoundingClientRect(), w = p.offsetWidth;
   p.style.left = clamp(r.left + r.width / 2 - w / 2, 8, innerWidth - w - 8) + 'px'; p.style.top = (r.bottom + 10 + p.offsetHeight > innerHeight - 8 ? Math.max(8, r.top - 10 - p.offsetHeight) : r.bottom + 10) + 'px';
   wire(p); setTimeout(() => document.addEventListener('pointerdown', popOutside, true), 0);
@@ -3268,11 +3294,17 @@ $('#selbar').addEventListener('click', e => {
     items.forEach(([s]) => s.color = c); pushUndo({ type: 'recolor', items }); redrawInk(sel.page); renderFx(sel.page); scheduleSave();
   });
 });
-$$('[data-tool]').forEach(b => b.onclick = () => setTool(b.dataset.tool));
+$$('[data-tool]').forEach(b => b.onclick = () => {
+  const t = b.dataset.tool, open = sizesOpen(); if (open) closePopover();
+  if (t !== tool) setTool(t); else if (SIZED[t]) { if (!open) openSizes(t); } else setTool(t);
+});
+// the toolbar's height (one row or two), for whatever sits just below it
+const syncTbh = () => { const tb = $('#editor .topbar'), h = tb ? tb.offsetHeight : 0; if (h) document.documentElement.style.setProperty('--tbh', h + 'px'); };
+new ResizeObserver(syncTbh).observe($('#editor .topbar'));
 $('#tUndo').onclick = undo; $('#tRedo').onclick = redo;
 $('#tFingers').onclick = () => { fingers = !fingers; document.body.classList.toggle('fingers', fingers); $('#tFingers').classList.toggle('on', fingers); toast(fingers ? 'Fingers draw too. Use two fingers to scroll.' : 'Only the stylus draws. Fingers scroll and tap marks to hear them.'); };
 /* ---------------- zoom: the notebook, not the whole screen ----------------
-   The magnifier opens − / + and a few steps; "Whole page" fits a full page inside the window.
+   View opens Scroll / Slide, Full screen, − / + and a few steps; "Whole page" fits a full page inside the window.
    Pinching on the iPad and on a Mac trackpad zooms the notebook around your fingers. */
 const Zoom = (() => {
   const STEPS = [0.5, 0.67, 0.75, 0.85, 1, 1.25, 1.5, 1.75, 2, 2.5];
@@ -3308,8 +3340,7 @@ const Zoom = (() => {
     $$('#popover [data-z]').forEach(b => b.classList.toggle('on', String(mode) === b.dataset.z));
   }
   function open() {
-    showPopover($('#tZoom'), `<h5>View</h5>
-      <div class="seg vseg" role="group" aria-label="View"><button data-view="scroll" title="Scroll view: scroll through the pages">${ICON_SCROLLV}Scroll</button><button data-view="slide" title="Slide view: one page at a time; swipe to the next">${ICON_SLIDEV}Slide</button></div>
+    showPopover($('#tZoom'), `<div class="seg vseg" role="group" aria-label="View"><button data-view="scroll" title="Scroll view: scroll through the pages">${ICON_SCROLLV}Scroll</button><button data-view="slide" title="Slide view: one page at a time; swipe to the next">${ICON_SLIDEV}Slide</button></div>
       <div class="fsrow"><button data-fs title="Full screen: just the pages and the player (F)">${ICON_FS_IN}<span>${Full.on() ? 'Exit full screen' : 'Full screen'}</span></button></div>
       <h5>Zoom</h5>
       <div class="zrow"><button class="zb" data-d="-1" title="Zoom out">−</button><span id="zPct">${Math.round(zoom * 100)}%</span><button class="zb" data-d="1" title="Zoom in">+</button></div>
@@ -3678,7 +3709,7 @@ const Full = (() => {
   function enter() {
     if (on || !note) return; const keep = currentPage();
     on = true; pinned = false; hadSide = ed.classList.contains('side-open'); if (hadSide) Side.toggle(false); ed.classList.add('fs'); ed.classList.remove('tools'); $('#fsTools').classList.remove('on');
-    ed.style.setProperty('--tbh', $('#editor .topbar').offsetHeight + 'px');
+    syncTbh();
     const r = document.documentElement, req = r.requestFullscreen || r.webkitRequestFullscreen;
     if (req && !fsEl()) { try { const pr = req.call(r); if (pr && pr.catch) pr.catch(() => { }); } catch (e) { } }
     wake(); relayout(keep);
@@ -3790,7 +3821,7 @@ const Side = (() => {
     const keep = note ? currentPage() : 0;
     $('#editor').classList.toggle('side-open', on); $('#tSide').classList.toggle('on', on);
     if (!overlay()) LS.set('sideOpen', on);
-    if (on) { const tb = $('#editor .topbar'), pl = $('#editor .player'); $('#editor').style.setProperty('--tbh', tb.offsetHeight + 'px'); $('#editor').style.setProperty('--plh', pl.offsetHeight + 'px'); }
+    if (on) { const pl = $('#editor .player'); syncTbh(); $('#editor').style.setProperty('--plh', pl.offsetHeight + 'px'); }
     render(); if (note && !overlay()) requestAnimationFrame(() => goToPage(keep, false));
   }
   function refreshSoon() { if (!open()) return; clearTimeout(refreshT); refreshT = setTimeout(() => thumbs.forEach((t, i) => { if (t) drawThumb(i); }), 900); }
@@ -5789,7 +5820,7 @@ const Drive = (() => {
   /* Sync record (0.47): the last 400 things sync did to notes, on this device only, so anything that ever
      looks wrong can be traced. Settings → Google Drive → Save sync record. */
   function jlog(act, m, x = {}) {
-    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.63', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
+    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.64', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
   }
   // a copy holding everything this note has is already in Trash (put there by the other device)
   async function alreadyKept(cur) {
@@ -6054,7 +6085,7 @@ const Drive = (() => {
     acts.push(tokenValid() ? { label: 'Sync now', value: 'sync', primary: true } : { label: 'Reconnect', value: 'again', primary: true });
     const v = await dialog({ title: 'Google Drive', node: box, actions: acts });
     if (v === 'sync') sync();
-    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.63', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.64', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     else if (v === 'again') { await flushSave(); signIn('again'); }
     else if (v === 'off') {
       const ok = await dialog({ title: 'Disconnect Google Drive?', html: '<p>Syncing stops. Your notes stay on this device and in your Drive; nothing is deleted.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Disconnect', value: true, danger: true }] });
@@ -6208,7 +6239,7 @@ const Versions = (() => {
    version.json on GitHub names the newest build. When it differs from this one, the
    version chip offers "Update to …". Updating clears only Notation's stored app files
    and reloads; notes, recordings, folders and the Drive connection are untouched. */
-const APP_VERSION = '0.63', APP_BUILD = 'af85b22e59';
+const APP_VERSION = '0.64', APP_BUILD = '35894da769';
 const Updates = (() => {
   let latest = null, last = 0;
   const chip = () => $('#verChip');
