@@ -376,6 +376,13 @@ body.fingers .page canvas.fx{touch-action:none}
 #pages.slide .page.in-next{animation:pgInN .22s ease-out}
 #pages.slide .page.in-prev{animation:pgInP .22s ease-out}
 @media (prefers-reduced-motion:reduce){#pages.slide .page.in-next,#pages.slide .page.in-prev{animation:none}}
+/* 0.65: flip view: laid out as slides; while a page turns, the leaf (a canvas) is drawn over the pages */
+#leaf{position:absolute;z-index:3;pointer-events:none}
+#pages.turning .page{opacity:0}
+#pages.flip .pmenu{display:none}
+#pages.flip{cursor:grab;-webkit-user-select:none;user-select:none}#pages.flip:active{cursor:grabbing}
+#pages.flip:not(.wide),#pages.flip:not(.wide) .page canvas.fx{touch-action:pan-y pinch-zoom}
+#pages.flip:not(.wide):not(.tall),#pages.flip:not(.wide):not(.tall) .page canvas.fx{touch-action:none}
 /* 0.52: full screen: only the pages and the player; the toolbar slides in from the top when wanted */
 #editor.fs{--pw:100vw;--capL:100000px;--capP:100000px}
 #editor.fs #pside{display:none!important}
@@ -638,7 +645,7 @@ body.viewer .viewer-only{display:inline-flex}
     </div>
     <div class="lib-actions">
       <button class="btn abhbtn" id="btnAbh" title="Abhyāsa: your practice, day by day"><svg viewBox="0 0 24 24" fill="none" stroke="none"><rect x="3" y="3" width="5" height="5" rx="1.2" fill="#b4ecc0"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="16" y="3" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="3" y="16" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="16" y="16" width="5" height="5" rx="1.2" fill="#b4ecc0"/></svg>Abhyāsa<small id="abhToday"></small></button>
-      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.64</button>
+      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.65</button>
       <button class="btn drivechip" id="driveChip" title="Google Drive sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg><span>Google Drive</span></button>
       <button class="btn" id="btnLib" title="Notation templates and covers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="12" y="4" width="4" height="16" rx="1"/><path d="M18 5.5l3 .8-3.6 13.4-3-.8"/></svg>Templates</button>
       <button class="btn" id="btnImport" title="Open a shared .html note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Open shared note</button>
@@ -713,7 +720,7 @@ body.viewer .viewer-only{display:inline-flex}
     <button class="pill hidden" id="pTakes" title="Recordings: choose, order and name them"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M18 9v9" /><circle cx="16.5" cy="18" r="1.8"/></svg><span id="pTakesLbl" class="tkbadge"></span></button>
     <button class="pill" id="pSpeed" title="Playback speed">1×</button>
     <button class="pill" id="pLoop" title="Loop the current bookmarked passage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg><span class="vh">Loop</span></button>
-    <button class="pill on hide-sm" id="pFollow" title="Scroll to follow the playing passage">Follow</button>
+    <button class="pill on hide-sm" id="pFollow" title="Follow the playing passage: the pages scroll, slide or flip to it. Off: they move only when you move them">Follow</button>
   </footer>
 </section>
 
@@ -1024,12 +1031,12 @@ function paintInk(ctx, strokes) {
 function redrawInk(pi) {
   const v = views[pi]; if (!v || !v.ink) return;
   const c = v.ink.getContext('2d'); c.clearRect(0, 0, v.ink.width, v.ink.height);
-  paintInk(c, note.strokes.filter(s => s.page === pi && !(sel && sel.dragging && sel.set.has(s))));
+  paintInk(c, note.strokes.filter(s => s.page === pi && !(sel && sel.dragging && sel.set.has(s)))); Leaf.touch(v);
 }
 let live = null; // stroke in progress
 function renderFx(pi) {
   if (act && act.textNew && act.pi === pi) { const v = views[pi]; if (v && v.fx) { const c = v.fx.getContext('2d'); c.clearRect(0, 0, v.fx.width, v.fx.height); const k = pageScale(v.pg); c.save(); c.setLineDash([10 * k, 8 * k]); c.lineWidth = 2.5 * k; c.strokeStyle = '#c8641e'; c.strokeRect(Math.min(act.x0, act.x1), Math.min(act.y0, act.y1), Math.abs(act.x1 - act.x0), Math.max(Math.abs(act.y1 - act.y0), 30 * k)); c.restore(); } return; }
-  const v = views[pi]; if (!v || !v.ink) return;
+  const v = views[pi]; if (!v || !v.ink) return; Leaf.touch(v);
   const c = v.fx.getContext('2d'); c.clearRect(0, 0, v.fx.width, v.fx.height);
   if (tool === 'play' || viewer) for (const g of groups) if (g.page === pi && g.i !== activeGroup) {
     const b = g.bb; c.fillStyle = 'rgba(217,115,26,0.10)';
@@ -1124,8 +1131,28 @@ function setActive(k, scroll) {
   const g = groups[k]; if (g) renderFx(g.page);
   $$('#pTicks .tick').forEach(t => t.classList.toggle('on', +t.dataset.i === k));
   $$('#dList .bm').forEach(b => b.classList.toggle('on', +b.dataset.i === k));
-  if (g && scroll && follow) scrollToGroup(g);
+  if (g && scroll && follow && !(ahead === k && g.page !== View.index())) scrollToGroup(g);   // flip: already turned there ahead of time; if you've since turned back, stay
 }
+/* Flip view with Follow (0.65): the turn starts early, so the page has settled as the next passage begins. It looks
+   ahead to the next bookmark, or, as a recording nears its end, to the first one of the recording that plays next.
+   Not while looping: the passage is about to begin again. */
+let ahead = -1;   // the passage already turned to
+function lookAhead(ct) {
+  if (!follow || loop || !View.flips()) { ahead = -1; return; }
+  const r = audioEl.playbackRate || 1; let g = curGroups().find(x => x.t - lead > ct + 0.06), left = 0;
+  if (g) left = (g.t - ct) / r;
+  else {
+    const i = takeIdx(curTake), nt = playOn && i >= 0 && note.takes[i + 1]; if (!nt) return;
+    g = groups.find(x => x.take === nt.id); if (!g) return; left = (audioDur() - ct + g.t) / r;
+  }
+  const ms = left * 1000 - 300;   // down a breath before the passage: the leaf uncovers the start of the lines last
+  if (ms > Leaf.FOLLOW || ahead === g.i) return;
+  ahead = g.i; if (g.page !== View.index()) View.show(g.page, true, clamp(ms, 900, Leaf.FOLLOW));
+}
+audioEl.addEventListener('seeking', () => {   // moved back (or on) after turning ahead: return to the passage now playing
+  if (ahead < 0) return; ahead = -1; if (!note || !follow || !View.flips()) return;
+  const g = groups[groupAtTime(audioEl.currentTime)]; if (g && g.page !== View.index()) View.show(g.page);
+});
 async function jumpToGroup(g, scroll = true) {
   if (g.take && g.take !== curTake) await selectTake(g.take);
   playFrom(g.t); setActive(g.i, false); if (scroll) scrollToGroup(g);
@@ -1203,9 +1230,9 @@ function tickLoop() {
   const step = () => {
     if (rec) { updateTime(); raf = requestAnimationFrame(step); return; }
     if (audioEl.paused) { updateTime(); return; }
-    const ct = audioEl.currentTime;
-    if (loop && loopRange && ct >= loopRange.b - 0.03) { audioEl.currentTime = loopRange.a; }
-    setActive(groupAtTime(ct), true);
+    let ct = audioEl.currentTime;
+    if (loop && loopRange && ct >= loopRange.b - 0.03) { audioEl.currentTime = ct = loopRange.a; }   // 0.65: carry on from the start of the loop, so the next passage (and its page) never shows for a moment
+    setActive(groupAtTime(ct), true); lookAhead(ct);
     updateTime(); raf = requestAnimationFrame(step);
   };
   raf = requestAnimationFrame(step);
@@ -1983,6 +2010,7 @@ async function startRecording() {
   mr.start(1000);
   if (mix) { rec.ct0 = Shruti.ctx().currentTime; rec.head = bedNow(rec); }
   if (mix) recMeter(rec);
+  if (View.flips()) View.toWrite();
   activeGroup = -1; renderAllFx();
   updatePlayer(); tickLoop();
   toast(`Recording ${takeNo(note.takes.length)}. Any mark you draw now becomes an audio bookmark.`, 3600);
@@ -2812,6 +2840,7 @@ function updUndo() { $('#tUndo').disabled = !undoStack.length; $('#tRedo').disab
 
 /* ---------------- toolbar ---------------- */
 function setTool(t) {
+  if (t !== 'play' && !viewer && View.flips()) View.toWrite();   // Flip is for reading and listening: picking up a pen returns to Slide
   if (t !== 'text') Texts.commit();
   tool = t; if (t !== 'lasso') clearSel(); stopPicking(); document.body.classList.toggle('tool-text', t === 'text'); document.body.classList.toggle('tool-lasso', t === 'lasso');
   $$('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
@@ -3104,6 +3133,7 @@ const Texts = (() => {
     Object.assign(el.style, { left: t.x / pg.w * 100 + '%', top: t.y / pg.h * 100 + '%', width: t.w / pg.w * 100 + '%', fontSize: `calc(${textPx(t, pg) / pg.w * 100}cqw)`, fontFamily: (FONTS[t.font] || FONTS['EB Garamond']).stack, color: t.color || '#14182e', textAlign: t.align || 'left', fontWeight: t.font === 'Cormorant Garamond' ? 500 : 400 });
   }
   function render(pi) {
+    if (views[pi]) Leaf.touch(views[pi]);
     const v = views[pi]; if (!v || !v.tl || !note) return;
     v.tl.innerHTML = '';
     for (const t of (note.texts || []).filter(x => x.page === pi)) {
@@ -3312,9 +3342,9 @@ const Zoom = (() => {
   const zkey = () => View.is() ? 'zoom.slide' : 'zoom', zdef = () => View.is() ? 'fit' : 1;
   let mode = LS.get('zoom', 1);
   const el = $('#pages');
-  function fitValue() {
+  function fitValue(at) {
     if (!note || !note.pages.length) return 1;
-    const i = Math.min(currentPage(), note.pages.length - 1), v = views[i]; if (!v) return 1;
+    const i = Math.min(at ?? currentPage(), note.pages.length - 1), v = views[i]; if (!v) return 1;
     const w1 = v.wrap.offsetWidth / (zoom || 1), h1 = w1 * note.pages[i].h / note.pages[i].w;
     const room = View.is() ? el.clientHeight - 12 - 62 - 4 : el.clientHeight - 18 - 26;   // slide view keeps a strip below for ‹ n ›
     return Math.max(0.3, Math.min(1, room / h1));
@@ -3334,13 +3364,13 @@ const Zoom = (() => {
   }
   function label() {
     const t = mode === 'fit' ? 'Whole page' : Math.round(zoom * 100) + '%';
-    $('#tZoom').title = `View and zoom (${View.is() ? 'Slide' : 'Scroll'} view · ${t})`;
-    $$('#popover [data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === (View.is() ? 'slide' : 'scroll')));
+    $('#tZoom').title = `View and zoom (${{ scroll: 'Scroll', slide: 'Slide', flip: 'Flip' }[View.mode()]} view · ${t})`;
+    $$('#popover [data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === View.mode()));
     const z = $('#zPct'); if (z) z.textContent = Math.round(zoom * 100) + '%';
     $$('#popover [data-z]').forEach(b => b.classList.toggle('on', String(mode) === b.dataset.z));
   }
   function open() {
-    showPopover($('#tZoom'), `<div class="seg vseg" role="group" aria-label="View"><button data-view="scroll" title="Scroll view: scroll through the pages">${ICON_SCROLLV}Scroll</button><button data-view="slide" title="Slide view: one page at a time; swipe to the next">${ICON_SLIDEV}Slide</button></div>
+    showPopover($('#tZoom'), `<div class="seg vseg" role="group" aria-label="View"><button data-view="scroll" title="Scroll view: scroll through the pages">${ICON_SCROLLV}Scroll</button><button data-view="slide" title="Slide view: one page at a time; swipe to the next">${ICON_SLIDEV}Slide</button>${Leaf.able() ? `<button data-view="flip" title="Flip view: pages turn like paper, for reading and listening">${ICON_FLIPV}Flip</button>` : ''}</div>
       <div class="fsrow"><button data-fs title="Full screen: just the pages and the player (F)">${ICON_FS_IN}<span>${Full.on() ? 'Exit full screen' : 'Full screen'}</span></button></div>
       <h5>Zoom</h5>
       <div class="zrow"><button class="zb" data-d="-1" title="Zoom out">−</button><span id="zPct">${Math.round(zoom * 100)}%</span><button class="zb" data-d="1" title="Zoom in">+</button></div>
@@ -3378,7 +3408,7 @@ const Zoom = (() => {
   }, { passive: false });
   addEventListener('resize', () => { if (note && mode === 'fit') apply(fitValue()); });
   $('#tZoom').onclick = e => { e.stopPropagation(); if (!$('#popover').classList.contains('hidden') && $('#popover .zrow')) { closePopover(); return; } open(); };
-  return { set, step, restore, reload, refit, label, get: () => zoom, mode: () => mode };
+  return { set, step, restore, reload, refit, label, get: () => zoom, mode: () => mode, fitFor: fitValue };
 })();
 $('#tMarks').onclick = () => { const d = $('#drawer'); d.classList.toggle('open'); if (d.classList.contains('open')) renderDrawer(); };
 $('#dClose').onclick = () => $('#drawer').classList.remove('open');
@@ -3479,6 +3509,7 @@ async function drawCrop(cv, g) {
 let io = null;
 const ICON_SCROLLV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="11" height="8" rx="1.3"/><rect x="4" y="13.5" width="11" height="8" rx="1.3"/><path d="M19.5 6v12M17.5 15.5l2 2.5 2-2.5M17.5 8.5l2-2.5 2 2.5"/></svg>';
 const ICON_SLIDEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="5" width="11" height="14" rx="1.3"/><path d="M3.5 9.5 1.5 12l2 2.5M20.5 9.5l2 2.5-2 2.5"/></svg>';
+const ICON_FLIPV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.5V5.3c0-.7-.6-1.3-1.3-1.3H5.8c-.7 0-1.3.6-1.3 1.3v13.4c0 .7.6 1.3 1.3 1.3H12"/><path d="M12 20c.3-4.2 2.7-7 7.5-7.5-.5 4.5-3.3 7-7.5 7.5z"/></svg>';
 const ICON_FS_IN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 const ICON_DOTS = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
 // 0.48: a page's PDF links glow yellow for a moment as the page comes into view, so they can be seen
@@ -3496,7 +3527,7 @@ function glowLinks(i) {
 }
 function buildPages() {
   const host = $('#pages');
-  if (io) io.disconnect();
+  if (io) io.disconnect(); View.halt();
   views.forEach((_, i) => unmountPage(i, true));
   host.innerHTML = ''; views = [];
   io = new IntersectionObserver(ents => { for (const en of ents) { const i = +en.target.dataset.i; en.isIntersecting ? mountPage(i) : View.keeps(i) || unmountPage(i); } }, { root: host, rootMargin: '100% 0px' });
@@ -3538,7 +3569,7 @@ function mountPage(i) {
 function unmountPage(i, force) {
   const v = views[i]; if (!v || !v.ink) return;
   if (!force && act && act.pi === i) return;
-  v.img.removeAttribute('src');
+  Leaf.drop(v); v.fontsOk = false; v.img.removeAttribute('src');
   for (const c of [v.ink, v.fx]) { c.width = 0; c.height = 0; c.remove(); }
   v.img.remove(); if (v.tl) { if (Texts.editingPage() === i) Texts.commit(); v.tl.remove(); } v.ink = v.fx = v.img = v.tl = null;
 }
@@ -3590,18 +3621,203 @@ function goToPage(i, smooth = true) {
   if (View.is()) { View.show(clamp(i, 0, views.length - 1), smooth); return; }
   $('#pages').scrollTo({ top: v.wrap.offsetTop - 12, behavior: smooth ? 'smooth' : 'auto' });
 }
-/* ---------------- view: scroll through the pages, or slide from one page to the next (0.52) ----------------
+/* ---------------- view: scroll through the pages, slide from one page to the next (0.52), or flip them like paper (0.65) ----------------
    Every notebook remembers its own view on this device (a view, not an edit: nothing to sync, no versions to choose).
    In slide view only the current page shows, centred; its neighbours stay ready so a page turn is instant.
    Turning: a finger swipe (the Pencil keeps writing), a two-finger swipe on a trackpad, ‹ › beside the page number,
    Page Up / Page Down (and page-turner pedals that send them), the sidebar, the gallery, links, and Follow. */
+/* ---------------- Flip: the turning leaf (0.65) ----------------
+   In Flip view a page at rest is the ordinary page (bookmarks, links and zoom all work). Only while it turns is it
+   drawn here: a sheet rolled round a cylinder (WebGL2, no library), so it bends like paper without stretching.
+   Single sheet, silent; from Lakshmi's "Storybook view" trial. Pages near the one on show are painted ahead, so a turn
+   starts at once. Where WebGL2 is missing, Flip isn't offered. */
+const Leaf = (() => {
+  const host = $('#pages'), cv = document.createElement('canvas'); cv.id = 'leaf'; cv.className = 'hidden'; cv.setAttribute('aria-hidden', 'true'); $('#editor').appendChild(cv);
+  const HAND = 1700, FOLLOW = 2200;   // ms: a turn by hand, and one by Follow (her choice: gentle, about 2 seconds)
+  let gl = null, tried = false, gen = 0, count = 0, U, aniso, turn = null, pend = null, raf = 0, warmT = 0, offT = 0, H = {};
+  const VS = `#version 300 es
+in vec2 a;uniform vec2 view,spine,leaf,G,n;uniform vec4 rect;uniform float sG,R,D,kind;
+out vec2 vUV,vP;out float vS;
+void main(){vUV=a;vec3 p;vS=0.;
+ if(kind==1.){vec2 m=a*leaf;float s=dot(n,m-G)+sG;vS=s;float off=0.,z=.4;
+  if(s>0.){float t=min(s/R,3.14159265);off=R*sin(t)-max(0.,s-3.14159265*R)-s;z+=R*(1.-cos(t))+min(s*.01,.6);}
+  vP=m;p=vec3(m+n*off,z);}
+ else{vP=rect.xy+a*rect.zw;p=vec3(vP,0.);}
+ vec2 q=p.xy+spine-view*.5;float w=(D-p.z)/D;
+ gl_Position=vec4(q.x*2./view.x,-q.y*2./view.y,(kind>1.?.02:-p.z/D)*w,w);}`;
+  const FS = `#version 300 es
+precision highp float;in vec2 vUV,vP;in float vS;out vec4 o;
+uniform sampler2D A;uniform vec2 leaf,G,n;uniform vec4 rect,book;uniform float sG,R,kind,ease,alpha;
+const float PI=3.14159265;
+float box(vec2 p,vec2 c,vec2 h){vec2 d=abs(p-c)-h;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+float corner(vec2 p,vec2 sz){return 1.-smoothstep(-.5,.5,box(p,sz*.5,sz*.5-4.)-4.);}
+float flap(vec2 p){float u=dot(n,p-G)+sG;vec2 q=p+n*(PI*R-2.*u);
+ float d=max(box(q,leaf*.5,leaf*.5),0.),b=R*.55+5.;return .42*exp(-d/b)*smoothstep(R*1.02,R*.6,u);}
+void main(){
+ if(kind==3.){float d=box(vP,book.xy+vec2(0.,14.),book.zw-18.);o=vec4(vec3(.08,.094,.18),1.)*.35*alpha*(1.-smoothstep(-24.,24.,d))*step(0.,box(vP,book.xy,book.zw));return;}
+ float lit=1.,cover;vec3 c;
+ if(kind==0.){cover=corner(vUV*rect.zw,rect.zw);c=texture(A,vUV).rgb;float u=dot(n,vP-G)+sG;
+  float thrown=u>0.?.5*exp(-max(u-R*.9,0.)/(R*.55+4.))*step(0.,vP.x):0.;
+  lit=mix(1.,1.-max(thrown,flap(vP))*min(1.,sG/30.),ease);}
+ else{cover=corner(vUV*leaf,leaf);float t=clamp(vS/R,0.,PI);
+  if(t<PI*.5){c=texture(A,vUV).rgb;lit=(1.-.34*pow(sin(t),1.6))*(1.-flap(vP)*min(1.,sG/30.));}
+  else{c=mix(vec3(.965,.915,.80),texture(A,vUV,3.).rgb,.10);float f=-cos(t);lit=.70+.30*f+.10*exp(-pow((t-2.25)/.35,2.));}}
+ lit*=1.-.22*ease*exp(-abs(vP.x)/leaf.x/.014);
+ o=vec4(c*lit,1.)*alpha*cover;}`;
+  function init() {
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(x)); return x; };
+    const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(prog, 0, 'a'); gl.linkProgram(prog); gl.useProgram(prog);
+    const loc = {}; U = k => k in loc ? loc[k] : loc[k] = gl.getUniformLocation(prog, k);
+    const X = 140, Y = 60, v = [], ix = [];
+    for (let y = 0; y <= Y; y++) for (let x = 0; x <= X; x++) v.push(x / X, y / Y);
+    for (let y = 0; y < Y; y++) for (let x = 0; x < X; x++) { const a = y * (X + 1) + x, b = a + X + 1; ix.push(a, b, a + 1, a + 1, b, b + 1); }
+    count = ix.length; gl.bindVertexArray(gl.createVertexArray());
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL);
+    gl.uniform1i(U('A'), 0); aniso = gl.getExtension('EXT_texture_filter_anisotropic'); gen++;
+  }
+  function able() {
+    if (!tried) { tried = true; try { gl = cv.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true }); if (gl) init(); } catch (e) { gl = null; } }
+    return !!gl;
+  }
+  const ok = () => able() && !gl.isContextLost();
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); halt(); });
+  cv.addEventListener('webglcontextrestored', () => { try { init(); soon(); } catch (e) { } });
+
+  /* ---- a page as a picture: its image, ink, bookmark tints, typed text and number, at the size it has on screen ---- */
+  const dpr = () => Math.min(devicePixelRatio || 1, 2);
+  const textsOf = i => (note.texts || []).filter(t => t.page === i);
+  const ready = v => !!(v && v.ink && v.img.complete && v.img.naturalWidth && v.fontsOk);
+  function fonts(i) {
+    const v = views[i]; if (!v || v.fontsOk || v.fontsWait) return; const tx = textsOf(i);
+    if (!tx.length) { v.fontsOk = true; return; }
+    v.fontsWait = true; const done = () => { v.fontsOk = true; v.fontsWait = false; }; loadFonts(tx).then(done, done);
+  }
+  function tex(i, r) {   // painted afresh only when the page has changed since
+    const v = views[i], pg = v.pg, W = Math.round(Math.min(r.w * dpr(), 2800, 2800 * r.w / r.h)), hgt = Math.round(W * pg.h / pg.w);
+    if (v.tx && v.tx.gen === gen && v.tx.rev === (v.rev || 0) && Math.abs(v.tx.W - W) < 2) return v.tx;
+    const c = document.createElement('canvas'); c.width = W; c.height = hgt; const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, hgt); x.imageSmoothingQuality = 'high';
+    x.drawImage(v.img, 0, 0, W, hgt); x.globalCompositeOperation = 'multiply'; x.drawImage(v.ink, 0, 0, W, hgt); x.drawImage(v.fx, 0, 0, W, hgt); x.globalCompositeOperation = 'source-over';
+    x.save(); x.scale(W / pg.w, W / pg.w); textsOf(i).forEach(t => drawTextBox(x, t, pg)); x.restore();
+    const k = W / r.w; x.font = `${11 * k}px ${getComputedStyle(v.wrap).fontFamily}`; x.fillStyle = '#aaa'; x.textAlign = 'right'; x.fillText(`${i + 1} / ${note.pages.length}`, W - 10 * k, hgt - 10 * k);
+    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); c.width = c.height = 0;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    drop(v); return v.tx = { t, W, gen, rev: v.rev || 0 };
+  }
+  function drop(v) {   // let a page's picture go; one that is turning goes when it lands
+    const x = v && v.tx; if (!x) return; v.tx = null;
+    if (turn && (turn.A === x || turn.B === x)) turn.late.push(x); else if (gl && x.gen === gen) gl.deleteTexture(x.t);
+  }
+  function touch(v) { v.rev = (v.rev || 0) + 1; if (View.flips()) soon(); }   // its ink, bookmarks or text were redrawn
+  function soon() { clearTimeout(warmT); warmT = setTimeout(warm, 160); }
+  function warm(n = 0, tries = 0) {   // one page at a time, between other things
+    if (!note || !View.flips() || !ok() || $('#editor').classList.contains('hidden')) return;
+    if (turn || pend) return soon();
+    const c = View.index(), i = [c, c + 1, c - 1][n]; if (n > 2) return;
+    let next = n + 1;
+    if (views[i]) { fonts(i); if (ready(views[i])) { try { tex(i, View.peek(i)); } catch (e) { } } else if (tries < 25) next = n; }
+    warmT = setTimeout(() => warm(next, next === n ? tries + 1 : 0), next === n ? 80 : 30);
+  }
+
+  /* ---- drawing ---- */
+  const prog = t => Math.min(1, Math.max(0, (t.leaf.w - t.P.x) / (2 * t.leaf.w)));   // 0: lying flat on the pile; 1: turned away
+  function fold(t) {   // where the fold lies, given the point taken hold of, G, and where it has been carried, P
+    const w = t.leaf.w, h = t.leaf.h, G = t.G, dx = G.x - t.P.x, dy = G.y - t.P.y, d = Math.min(Math.hypot(dx, dy), 2 * w);
+    const R = Math.max(.05, Math.min(w * .125, d / Math.PI, (2 * w - d) * .42)), sG = Math.min((d + Math.PI * R) / 2, w);
+    let a = Math.max(-.6, Math.min(.6, Math.atan2(dy, Math.max(dx, 1)))), lo = 0, hi = 1;
+    const fits = k => { const p = a * k, c = Math.cos(p), s = Math.sin(p); return Math.max(-G.y * s, (h - G.y) * s) + sG <= w * c + .01; };
+    if (!fits(1)) { for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; fits(m) ? lo = m : hi = m; } a *= lo; }
+    return { n: [Math.cos(a), Math.sin(a)], R, sG };
+  }
+  function draw() {
+    raf = 0; const t = turn; if (!t || !ok()) return;
+    const p = prog(t), f = fold(t), L = t.leaf, B = t.under, ease = Math.min(1, p * 7, (1 - p) * 7), same = Math.abs(L.w - B.w) < 2 && Math.abs(L.h - B.h) < 2;
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform2f(U('view'), H.w, H.h); gl.uniform2f(U('spine'), L.x, L.y); gl.uniform2f(U('leaf'), L.w, L.h);
+    gl.uniform1f(U('D'), Math.max(L.w, L.h) * 1.9); gl.uniform1f(U('ease'), ease);
+    gl.uniform2f(U('G'), t.G.x, t.G.y); gl.uniform2fv(U('n'), f.n); gl.uniform1f(U('sG'), f.sG); gl.uniform1f(U('R'), f.R);
+    const quad = (k, r, al) => { gl.uniform1f(U('kind'), k); gl.uniform1f(U('alpha'), al); gl.uniform4f(U('rect'), r.x, r.y, r.w, r.h); gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0); };
+    gl.activeTexture(gl.TEXTURE0); gl.depthMask(false);
+    const pile = (x, y, r, al) => { if (al <= 0) return; gl.uniform4f(U('book'), x + r.w / 2, y + r.h / 2, r.w / 2, r.h / 2); quad(3, { x: x - 40, y: y - 40, w: r.w + 80, h: r.h + 90 }, al); };   // the shadow round a page
+    pile(B.x - L.x, B.y - L.y, B, same ? 1 : Math.min(1, p / .3)); if (!same) pile(0, 0, L, 1 - p / .3);
+    gl.bindTexture(gl.TEXTURE_2D, t.B.t); quad(0, { x: B.x - L.x, y: B.y - L.y, w: B.w, h: B.h }, same ? 1 : Math.min(1, p / .3));
+    gl.depthMask(true); gl.bindTexture(gl.TEXTURE_2D, t.A.t);
+    quad(1, { x: 0, y: 0, w: L.w, h: L.h }, Math.min(1, Math.max(0, (t.P.x / L.w + 1) / .45)));
+  }
+  const need = () => { if (!raf) raf = requestAnimationFrame(draw); };
+
+  /* ---- turning ---- */
+  function begin(from, to, y) {   // both pages are ready: lay the leaf exactly over the page on show
+    const fwd = to > from, rf = View.peek(from), rt = View.peek(to), up = fwd ? from : to, below = fwd ? to : from, leaf = fwd ? rf : rt, under = fwd ? rt : rf;
+    const hr = host.getBoundingClientRect(), er = $('#editor').getBoundingClientRect(), k = dpr(), W = Math.round(hr.width * k), Ht = Math.round(hr.height * k);
+    H = { w: hr.width, h: hr.height };
+    if (cv.width !== W || cv.height !== Ht) { cv.width = W; cv.height = Ht; }
+    Object.assign(cv.style, { left: hr.left - er.left + 'px', top: hr.top - er.top + 'px', width: hr.width + 'px', height: hr.height + 'px' });
+    const A = tex(up, leaf), B = tex(below, under), gy = y == null ? leaf.h * .86 : clamp(y - leaf.y, 0, leaf.h);
+    turn = { from, to, fwd, A, B, leaf, under, late: [], G: { x: leaf.w, y: gy }, P: { x: fwd ? leaf.w : -leaf.w, y: gy } };
+    clearTimeout(offT); cv.classList.remove('hidden'); host.classList.add('turning'); cancelAnimationFrame(raf); draw(); return turn;
+  }
+  function land(now) {
+    const t = turn; if (!t) return; turn = null; cancelAnimationFrame(raf); raf = 0;
+    for (const x of t.late) if (x.gen === gen) gl.deleteTexture(x.t);
+    host.classList.remove('turning'); clearTimeout(offT);
+    const off = () => cv.classList.add('hidden'); now ? off() : offT = setTimeout(off, 90);   // the page itself is painted beneath before the leaf goes
+    soon();
+  }
+  function glide(t, x, ms, byHand) {
+    const x0 = t.P.x, y0 = t.P.y, t0 = performance.now(), arc = byHand ? 0 : t.leaf.h * .2; t.gliding = true;
+    (function step(now) {
+      if (turn !== t) return;
+      const k = clamp((now - t0) / ms, 0, 1), e = byHand ? 1 - (1 - k) ** 2.6 : k * k * (3 - 2 * k);
+      t.P.x = x0 + (x - x0) * e; t.P.y = y0 + (t.G.y - y0) * e - Math.sin(Math.PI * e) * arc; draw();
+      k < 1 ? requestAnimationFrame(step) : land();
+    })(t0);
+  }
+  const away = t => t.fwd ? -t.leaf.w : t.leaf.w, home = t => -away(t);
+  // a turn asked for by ‹ ›, a key, a link or Follow; `commit` shows the new page (beneath the leaf)
+  function go(from, to, ms, commit) {
+    const me = pend = { }, t0 = performance.now();
+    (function attempt() {
+      if (pend !== me) return; fonts(from); fonts(to);
+      if (ready(views[from]) && ready(views[to])) {
+        let t = null; try { t = begin(from, to); } catch (e) { turn = null; host.classList.remove('turning'); cv.classList.add('hidden'); }
+        pend = null; commit(); if (t) glide(t, away(t), Math.max(700, (ms || HAND) - (performance.now() - t0)), false); return;   // time spent getting ready comes out of the turn, so it still lands on time
+      }
+      if (performance.now() - t0 > 1500) { pend = null; commit(); return; }   // the page is slow to arrive: show it plainly
+      setTimeout(attempt, 40);
+    })();
+  }
+  function grab(from, to, y) { fonts(from); fonts(to); if (!ok() || !ready(views[from]) || !ready(views[to])) return null; try { return begin(from, to, y); } catch (e) { halt(); return null; } }
+  function carry(t, x0, dx, dy) { if (turn !== t) return; const w = t.leaf.w; t.P.x = clamp((t.fwd ? w : -w) + dx * 1.7, -w, w); t.P.y = t.G.y + dy * .7; need(); }
+  function release(t, v, cancelled) {   // past about a sixth of the way, or a flick: it turns; otherwise it falls back. Returns whether it turns.
+    if (turn !== t) return false;
+    const p = prog(t), done = t.fwd ? p : 1 - p, flick = t.fwd ? -v : v, turns = !cancelled && (flick > .35 || (done > .17 && flick > -.35));
+    const x = turns ? away(t) : home(t); glide(t, x, 400 + 900 * Math.abs(x - t.P.x) / (2 * t.leaf.w), true); return turns;
+  }
+  function halt() { pend = null; land(true); }
+  return { able, ok, go, grab, carry, release, halt, touch, drop, soon, busy: () => !!(turn || pend), using: i => !!turn && (turn.from === i || turn.to === i), HAND, FOLLOW };
+})();
 const View = (() => {
   const host = $('#pages');
-  let slide = false, cur = 0, sw = null, wacc = 0, wt = 0, wlock = 0;
+  let slide = false, flip = false, aim = null, before = null, cur = 0,   // flip is laid out as slide, with another turn; aim: the page a turn is waiting to start towards; before: the tool in hand before Flip
+    sw = null, wacc = 0, wt = 0, wlock = 0;
   const key = () => 'view.' + (viewer ? 'shared' + location.pathname : note && note.id);
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function load() { slide = LS.get(key(), note.view || 'scroll') === 'slide';   // a shared player opens the way it was shared; the learner may switch
-    cur = 0; host.classList.toggle('slide', slide); }
+  const mode = () => flip ? 'flip' : slide ? 'slide' : 'scroll';
+  function take(m) { if (m === 'flip' && !Leaf.able()) m = 'slide'; flip = m === 'flip'; slide = flip || m === 'slide'; host.classList.toggle('slide', slide); host.classList.toggle('flip', flip); }
+  function hand() {   // Flip reads: the Point tool, so a tap on a mark plays it. Leaving gives back the tool you had.
+    if (viewer) return;
+    if (flip) { if (tool !== 'play') { before = tool; setTool('play'); } } else if (before) { const t = before; before = null; if (tool === 'play') setTool(t); }
+  }
+  function load() { halt(); take(LS.get(key(), note.view || 'scroll'));   // a shared player opens in Flip; the learner may switch
+    cur = 0; hand(); }
+  function halt() { aim = null; gr = null; Leaf.halt(); }
   function mark() {
     if (!slide) return;
     cur = clamp(cur, 0, Math.max(0, views.length - 1));
@@ -3611,45 +3827,68 @@ const View = (() => {
   function ready() {   // the page on show and its two neighbours are drawn; the rest let go
     for (let k = 0; k < views.length; k++) Math.abs(k - cur) <= 1 ? mountPage(k) : unmountPage(k);
   }
-  function keeps(i) { return slide && Math.abs(i - cur) <= 1; }
-  function show(i, animate = true) {
+  function keeps(i) { return slide && (Math.abs(i - cur) <= 1 || i === aim); }
+  function show(i, animate = true, ms) {
     if (!slide || !views.length) return;
-    i = clamp(i, 0, views.length - 1); const was = cur, w = views[i].wrap;
-    if (i === was && w.classList.contains('on')) return;
+    i = clamp(i, 0, views.length - 1); if (aim === i) return; halt();
+    const was = cur, w = views[i].wrap;
+    if (i === was && w.classList.contains('on')) { updatePagePill(); return; }
+    if (flip && animate && !calm() && i !== was && !Gallery.isOpen() && Leaf.ok()) {
+      aim = i; mountPage(i); Leaf.go(was, i, ms, () => { aim = null; land(i); }); updatePagePill(); return;
+    }
+    land(i);
+    if (animate && !calm() && i !== was) { void w.offsetWidth; w.classList.add(i > was ? 'in-next' : 'in-prev'); setTimeout(() => w.classList.remove('in-next', 'in-prev'), 260); }
+  }
+  function land(i) {
+    const was = cur, w = views[i].wrap;
     if (sel && sel.page !== i) clearSel();
     if (Texts.editingPage && Texts.editingPage() === was) Texts.commit();
     cur = i; mark(); host.scrollTop = 0; host.scrollLeft = 0;
     w.classList.remove('in-next', 'in-prev');
-    if (animate && !calm() && i !== was) { void w.offsetWidth; w.classList.add(i > was ? 'in-next' : 'in-prev'); setTimeout(() => w.classList.remove('in-next', 'in-prev'), 260); }
-    Zoom.refit(); wide(); updatePagePill();
+    Zoom.refit(); wide(); updatePagePill(); if (flip) Leaf.soon();
+  }
+  // where page i lies (or would, once shown), measured from the pages area; nothing is painted in between
+  function peek(i) {
+    const on = views[cur].wrap, w = views[i].wrap, st = host.scrollTop, sl = host.scrollLeft, z = zoom;
+    if (i !== cur) { on.classList.remove('on'); w.classList.add('on'); if (Zoom.mode() === 'fit') host.style.setProperty('--zoom', Zoom.fitFor(i)); host.scrollTop = host.scrollLeft = 0; }
+    const r = w.getBoundingClientRect(), h = host.getBoundingClientRect();
+    if (i !== cur) { w.classList.remove('on'); on.classList.add('on'); host.style.setProperty('--zoom', z); host.scrollTop = st; host.scrollLeft = sl; }
+    return { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height };
   }
   function step(d) {
-    if (slide) { show(cur + d); return; }
+    if (slide) { show((aim ?? cur) + d); return; }
     const c = currentPage(), v = views[c];   // partway down a page, "back" first returns to its top
     if (d < 0 && v && host.scrollTop > v.wrap.offsetTop - 12 + 40) goToPage(c); else goToPage(c + d);
   }
   function set(m) {
-    const want = m === 'slide'; if (!note || want === slide) { Zoom.label(); return; }
-    const at = currentPage();
-    slide = want; LS.set(key(), slide ? 'slide' : 'scroll'); host.classList.toggle('slide', slide);
+    if (!note || m === mode()) { Zoom.label(); return; }
+    if (m === 'flip' && rec) { toast('Flip is for reading and listening. Stop the recording first.'); return; }
+    const at = currentPage(), paged = slide; halt();
+    take(m); LS.set(key(), mode()); hand();
+    if (paged && slide) {   // Slide and Flip share their layout and zoom
+      cur = at; mark(); Zoom.refit(); wide(); updatePagePill(); Zoom.label(); if (flip) Leaf.soon();
+      toast(flip ? FLIPMSG : 'Slide view: swipe with a finger to turn the page.', 2200); return;
+    }
     if (slide) { cur = at; mark(); }
     else { views.forEach(v => v.wrap.classList.remove('on', 'in-next', 'in-prev', 'dragging')); views.forEach(v => io.unobserve(v.wrap)); views.forEach(v => io.observe(v.wrap)); }
     Zoom.reload(0, 0);
-    requestAnimationFrame(() => { if (slide) { host.scrollTop = 0; host.scrollLeft = 0; } else goToPage(at, false); wide(); updatePagePill(); });
-    toast(slide ? 'Slide view: swipe with a finger to turn the page.' : 'Scroll view.', 2200);
+    requestAnimationFrame(() => { if (slide) { host.scrollTop = 0; host.scrollLeft = 0; } else goToPage(at, false); wide(); updatePagePill(); if (flip) Leaf.soon(); });
+    toast(flip ? FLIPMSG : slide ? 'Slide view: swipe with a finger to turn the page.' : 'Scroll view.', 2200);
   }
+  const FLIPMSG = 'Flip view: drag the page, or use the arrows, to turn it.';
+  function toWrite() { if (!flip) return; set('slide'); toast('Slide view, for writing and recording. View › Flip to read again.', 2800); }
   // wider than the window (zoomed in)? then a finger pans the page first, and turns it from the edge
-  function wide() { host.classList.toggle('wide', slide && host.scrollWidth > host.clientWidth + 1); }
+  function wide() { host.classList.toggle('wide', slide && host.scrollWidth > host.clientWidth + 1); host.classList.toggle('tall', flip && host.scrollHeight > host.clientHeight + 1); }
   function canLeave(dx) {
     const max = host.scrollWidth - host.clientWidth; if (max <= 1) return true;
     return dx < 0 ? host.scrollLeft >= max - 1 : host.scrollLeft <= 1;
   }
   function settle(w) { w.classList.remove('dragging'); w.style.transition = w.style.transform = w.style.opacity = ''; }
-  function cancelSwipe() { if (sw && sw.on) settle(sw.w); sw = null; }
+  function cancelSwipe() { if (sw && sw.on) settle(sw.w); sw = null; if (gr) { const g = gr; gr = null; if (g.t) Leaf.release(g.t, 0, true); } }
   // finger swipe
   host.addEventListener('touchstart', e => {
     sw = null;
-    if (!slide || e.touches.length !== 1 || act || sel || Gallery.isOpen()) return;
+    if (!slide || flip || e.touches.length !== 1 || act || sel || Gallery.isOpen()) return;
     const t = e.touches[0];
     if (t.touchType === 'stylus') return;                                   // the Pencil writes
     if (fingers && !viewer && tool !== 'play') return;                      // fingers are drawing: use ‹ › or the keys
@@ -3689,12 +3928,43 @@ const View = (() => {
     if (now < wlock) { wlock = now + 240; return; }
     if (!canLeave(-e.deltaX)) { wacc = 0; return; }
     if (now - wt > 300) wacc = 0; wt = now; wacc += e.deltaX;
-    if (Math.abs(wacc) > 60) { const d = wacc > 0 ? 1 : -1; wacc = 0; wlock = now + 400; show(cur + d); }
+    if (Math.abs(wacc) > 60) { const d = wacc > 0 ? 1 : -1; wacc = 0; wlock = now + 400; show((aim ?? cur) + d); }
   }, { passive: true });
-  addEventListener('resize', () => { if (note && slide) { Zoom.refit(); wide(); } });
+  // Flip: a finger, the Pencil or the mouse takes hold of the page and carries it over
+  let gr = null;
+  host.addEventListener('pointerdown', e => {
+    if (!flip) return;
+    if (!e.isPrimary) { cancelSwipe(); return; }                            // a second finger: pinching, not turning
+    if (e.button > 0 || act || picking || Gallery.isOpen() || e.target.closest('button,input,textarea,select,[contenteditable]')) return;
+    gr = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: e.timeStamp, v: 0, t: null };
+  });
+  host.addEventListener('pointermove', e => {
+    const g = gr; if (!g || g.id !== e.pointerId) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y, dt = e.timeStamp - g.lt;
+    if (dt > 0) { g.v = .6 * (e.clientX - g.lx) / dt + .4 * g.v; g.lx = e.clientX; g.lt = e.timeStamp; }
+    if (!g.t) {
+      if (Math.hypot(dx, dy) < 10) return;
+      if (Math.abs(dx) < Math.abs(dy) * .8 || (e.pointerType !== 'mouse' && !canLeave(dx))) { gr = null; return; }
+      const from = (halt(), cur), to = from + (dx < 0 ? 1 : -1); if (to < 0 || to >= views.length) return;
+      if (calm() || !Leaf.ok()) { if (Math.abs(dx) > 50) { tap = null; show(to, false); } else gr = g; return; }
+      g.t = Leaf.grab(from, to, g.y - host.getBoundingClientRect().top); gr = g.t ? g : null; if (!g.t) { if (Math.abs(dx) > 9) show(to); return; }
+      tap = null; g.x0 = e.clientX; g.to = to; try { host.setPointerCapture(e.pointerId); } catch (_) { }
+    }
+    Leaf.carry(g.t, g.x0, e.clientX - g.x0, dy);
+  });
+  const letGo = e => {
+    const g = gr; if (!g || g.id !== e.pointerId) return; gr = null; if (!g.t) return;
+    if (Leaf.release(g.t, e.timeStamp - g.lt > 120 ? 0 : g.v, e.type === 'pointercancel')) land(g.to);
+  };
+  host.addEventListener('pointerup', letGo); host.addEventListener('pointercancel', letGo);
+  host.addEventListener('touchmove', e => {   // zoomed in and at the page's edge: turn, rather than pan
+    const g = gr; if (!g || !e.cancelable || e.touches.length !== 1) return; const t = e.touches[0], dx = t.clientX - g.x;
+    if (g.t || (Math.abs(dx) > Math.abs(t.clientY - g.y) && canLeave(dx))) e.preventDefault();
+  }, { passive: false });
+  addEventListener('resize', () => { if (note && slide) { if (Leaf.busy()) halt(); Zoom.refit(); wide(); if (flip) Leaf.soon(); } });
   $('#pgPrev').onclick = () => step(-1);
   $('#pgNext').onclick = () => step(1);
-  return { is: () => slide, index: () => cur, load, mark, keeps, show, step, set, wide, cancelSwipe };
+  return { is: () => slide, flips: () => flip, mode, toWrite, peek, halt, index: () => aim ?? cur, load, mark, keeps, show, step, set, wide, cancelSwipe };
 })();
 /* ---------------- full screen (0.52): only the pages and the player, e.g. for teaching over a screen share ----------------
    The sidebar and the toolbar go; the player stays. The toolbar slides in when the pointer reaches the top edge
@@ -4629,7 +4899,7 @@ const Nudge = (() => {
 async function showLibrary(fromSync) {
   if (typeof Full !== "undefined") Full.exit();
   if (!fromSync) arranging = false;
-  Gallery.hide(); Nudge.render();
+  Gallery.hide(); Nudge.render(); View.halt();
   note = null; if (io) io.disconnect(); views.forEach((_, i) => unmountPage(i, true)); views = []; $('#pages').innerHTML = ''; releaseImages();
   $('#editor').classList.add('hidden'); $('#drawer').classList.remove('open'); $('#library').classList.remove('hidden');
   document.title = 'Notation';
@@ -5097,7 +5367,7 @@ const Publish = (() => {
     });
     const big = files.find(f => f.blob.size > 95 * 1048576);
     if (big) throw new Error(`${big.path.split('/').pop()} is ${(big.blob.size / 1048576).toFixed(0)} MB. GitHub accepts files up to 100 MB, so split or compress this recording first.`);
-    const data = { v: 1, title: m.title || 'Untitled', created: m.created, shared: Date.now(), ...(ends ? { until: ends, by: SHARER } : {}), ...(LS.get('view.' + m.id, 'scroll') === 'slide' ? { view: 'slide' } : {}), lead, srcs: [...idx.values()], pages, strokes: m.strokes.map(({ id, page, tool, color, size, pts, t, take, shape }) => ({ id, page, tool, color, size, pts, t, take, ...(shape ? { shape } : {}) })), texts: m.texts || [], takes };
+    const data = { v: 1, title: m.title || 'Untitled', created: m.created, shared: Date.now(), ...(ends ? { until: ends, by: SHARER } : {}), view: 'flip', lead, srcs: [...idx.values()], pages, strokes: m.strokes.map(({ id, page, tool, color, size, pts, t, take, shape }) => ({ id, page, tool, color, size, pts, t, take, ...(shape ? { shape } : {}) })), texts: m.texts || [], takes };
     let html = replaceScript(APP_SRC, 'builtin-templates', '[]');
     html = replaceScript(html, 'shared-note', JSON.stringify(data).replace(/</g, '\\u003c'));
     html = html.replace(/url\(fonts\//g, 'url(../../fonts/').replace('<link rel="manifest" href="manifest.webmanifest">', '<meta name="robots" content="noindex, nofollow">')
@@ -5820,7 +6090,7 @@ const Drive = (() => {
   /* Sync record (0.47): the last 400 things sync did to notes, on this device only, so anything that ever
      looks wrong can be traced. Settings → Google Drive → Save sync record. */
   function jlog(act, m, x = {}) {
-    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.64', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
+    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.65', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
   }
   // a copy holding everything this note has is already in Trash (put there by the other device)
   async function alreadyKept(cur) {
@@ -6085,7 +6355,7 @@ const Drive = (() => {
     acts.push(tokenValid() ? { label: 'Sync now', value: 'sync', primary: true } : { label: 'Reconnect', value: 'again', primary: true });
     const v = await dialog({ title: 'Google Drive', node: box, actions: acts });
     if (v === 'sync') sync();
-    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.64', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.65', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     else if (v === 'again') { await flushSave(); signIn('again'); }
     else if (v === 'off') {
       const ok = await dialog({ title: 'Disconnect Google Drive?', html: '<p>Syncing stops. Your notes stay on this device and in your Drive; nothing is deleted.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Disconnect', value: true, danger: true }] });
@@ -6239,7 +6509,7 @@ const Versions = (() => {
    version.json on GitHub names the newest build. When it differs from this one, the
    version chip offers "Update to …". Updating clears only Notation's stored app files
    and reloads; notes, recordings, folders and the Drive connection are untouched. */
-const APP_VERSION = '0.64', APP_BUILD = '35894da769';
+const APP_VERSION = '0.65', APP_BUILD = 'ddbbe03822';
 const Updates = (() => {
   let latest = null, last = 0;
   const chip = () => $('#verChip');
