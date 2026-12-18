@@ -383,6 +383,9 @@ body.fingers .page canvas.fx{touch-action:none}
 #pages.flip{cursor:grab;-webkit-user-select:none;user-select:none}#pages.flip:active{cursor:grabbing}
 #pages.flip:not(.wide),#pages.flip:not(.wide) .page canvas.fx{touch-action:pan-y pinch-zoom}
 #pages.flip:not(.wide):not(.tall),#pages.flip:not(.wide):not(.tall) .page canvas.fx{touch-action:none}
+#pages.flip.up:not(.tall),#pages.flip.up:not(.tall) .page canvas.fx{touch-action:none}
+#pages.flip.up.tall,#pages.flip.up.tall .page canvas.fx{touch-action:pan-x pan-y pinch-zoom}
+.fdir{align-items:center;gap:6px;margin:-4px 0 12px}.fdir>span{font-size:13px;color:var(--muted,#777);flex:none;padding:0 4px}.fdir[hidden]{display:none}
 /* 0.52: full screen: only the pages and the player; the toolbar slides in from the top when wanted */
 #editor.fs{--pw:100vw;--capL:100000px;--capP:100000px}
 #editor.fs #pside{display:none!important}
@@ -645,7 +648,7 @@ body.viewer .viewer-only{display:inline-flex}
     </div>
     <div class="lib-actions">
       <button class="btn abhbtn" id="btnAbh" title="Abhyāsa: your practice, day by day"><svg viewBox="0 0 24 24" fill="none" stroke="none"><rect x="3" y="3" width="5" height="5" rx="1.2" fill="#b4ecc0"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="16" y="3" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" fill="#5fd17e"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="3" y="16" width="5" height="5" rx="1.2" fill="#22a447"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" fill="#0b6b2b"/><rect x="16" y="16" width="5" height="5" rx="1.2" fill="#b4ecc0"/></svg>Abhyāsa<small id="abhToday"></small></button>
-      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.65</button>
+      <button class="btn verchip" id="verChip" title="Notation version · tap to check for updates">v0.66</button>
       <button class="btn drivechip" id="driveChip" title="Google Drive sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg><span>Google Drive</span></button>
       <button class="btn" id="btnLib" title="Notation templates and covers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="12" y="4" width="4" height="16" rx="1"/><path d="M18 5.5l3 .8-3.6 13.4-3-.8"/></svg>Templates</button>
       <button class="btn" id="btnImport" title="Open a shared .html note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Open shared note</button>
@@ -3366,11 +3369,14 @@ const Zoom = (() => {
     const t = mode === 'fit' ? 'Whole page' : Math.round(zoom * 100) + '%';
     $('#tZoom').title = `View and zoom (${{ scroll: 'Scroll', slide: 'Slide', flip: 'Flip' }[View.mode()]} view · ${t})`;
     $$('#popover [data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === View.mode()));
+    const fd = $('#popover .fdir'); if (fd) fd.hidden = !View.flips();
+    $$('#popover [data-way]').forEach(b => b.classList.toggle('on', b.dataset.way === View.way()));
     const z = $('#zPct'); if (z) z.textContent = Math.round(zoom * 100) + '%';
     $$('#popover [data-z]').forEach(b => b.classList.toggle('on', String(mode) === b.dataset.z));
   }
   function open() {
     showPopover($('#tZoom'), `<div class="seg vseg" role="group" aria-label="View"><button data-view="scroll" title="Scroll view: scroll through the pages">${ICON_SCROLLV}Scroll</button><button data-view="slide" title="Slide view: one page at a time; swipe to the next">${ICON_SLIDEV}Slide</button>${Leaf.able() ? `<button data-view="flip" title="Flip view: pages turn like paper, for reading and listening">${ICON_FLIPV}Flip</button>` : ''}</div>
+      ${Leaf.able() ? `<div class="seg vseg fdir" role="group" aria-label="Flip turns"${View.flips() ? '' : ' hidden'}><span>Turn</span><button data-way="side" title="Pages turn sideways, like a book">${ICON_SIDEW}Sideways</button><button data-way="up" title="Pages turn upward, over the top: for spiral-bound pages">${ICON_UPW}Upward</button></div>` : ''}
       <div class="fsrow"><button data-fs title="Full screen: just the pages and the player (F)">${ICON_FS_IN}<span>${Full.on() ? 'Exit full screen' : 'Full screen'}</span></button></div>
       <h5>Zoom</h5>
       <div class="zrow"><button class="zb" data-d="-1" title="Zoom out">−</button><span id="zPct">${Math.round(zoom * 100)}%</span><button class="zb" data-d="1" title="Zoom in">+</button></div>
@@ -3378,6 +3384,7 @@ const Zoom = (() => {
       pop.querySelectorAll('[data-d]').forEach(b => b.onclick = () => step(+b.dataset.d));
       pop.querySelectorAll('[data-z]').forEach(b => b.onclick = () => set(b.dataset.z === 'fit' ? 'fit' : +b.dataset.z));
       pop.querySelectorAll('[data-view]').forEach(b => b.onclick = () => View.set(b.dataset.view));
+      pop.querySelectorAll('[data-way]').forEach(b => b.onclick = () => View.turnWay(b.dataset.way));
       pop.querySelector('[data-fs]').onclick = () => { closePopover(); Full.toggle(); };
       label();
     });
@@ -3510,6 +3517,8 @@ let io = null;
 const ICON_SCROLLV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="11" height="8" rx="1.3"/><rect x="4" y="13.5" width="11" height="8" rx="1.3"/><path d="M19.5 6v12M17.5 15.5l2 2.5 2-2.5M17.5 8.5l2-2.5 2 2.5"/></svg>';
 const ICON_SLIDEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="5" width="11" height="14" rx="1.3"/><path d="M3.5 9.5 1.5 12l2 2.5M20.5 9.5l2 2.5-2 2.5"/></svg>';
 const ICON_FLIPV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.5V5.3c0-.7-.6-1.3-1.3-1.3H5.8c-.7 0-1.3.6-1.3 1.3v13.4c0 .7.6 1.3 1.3 1.3H12"/><path d="M12 20c.3-4.2 2.7-7 7.5-7.5-.5 4.5-3.3 7-7.5 7.5z"/></svg>';
+const ICON_SIDEW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12"/><path d="M13 8l4 4-4 4"/><path d="M3 5v14"/></svg>';
+const ICON_UPW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V7"/><path d="M8 11l4-4 4 4"/><path d="M5 3h14"/></svg>';
 const ICON_FS_IN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 const ICON_DOTS = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
 // 0.48: a page's PDF links glow yellow for a moment as the page comes into view, so they can be seen
@@ -3636,25 +3645,27 @@ const Leaf = (() => {
   const HAND = 1700, FOLLOW = 2200;   // ms: a turn by hand, and one by Follow (her choice: gentle, about 2 seconds)
   let gl = null, tried = false, gen = 0, count = 0, U, aniso, turn = null, pend = null, raf = 0, warmT = 0, offT = 0, H = {};
   const VS = `#version 300 es
-in vec2 a;uniform vec2 view,spine,leaf,G,n;uniform vec4 rect;uniform float sG,R,D,kind;
+in vec2 a;uniform vec2 view,spine,leaf,G,n;uniform vec4 rect;uniform float sG,R,D,kind,up;
 out vec2 vUV,vP;out float vS;
+vec2 T(vec2 v){return up>.5?v.yx:v;}
 void main(){vUV=a;vec3 p;vS=0.;
- if(kind==1.){vec2 m=a*leaf;float s=dot(n,m-G)+sG;vS=s;float off=0.,z=.4;
+ if(kind==1.){vec2 m=T(a*leaf);float s=dot(n,m-G)+sG;vS=s;float off=0.,z=.4;
   if(s>0.){float t=min(s/R,3.14159265);off=R*sin(t)-max(0.,s-3.14159265*R)-s;z+=R*(1.-cos(t))+min(s*.01,.6);}
-  vP=m;p=vec3(m+n*off,z);}
- else{vP=rect.xy+a*rect.zw;p=vec3(vP,0.);}
+  vP=m;p=vec3(T(m+n*off),z);}
+ else{vec2 q0=rect.xy+a*rect.zw;vP=T(q0);p=vec3(q0,0.);}
  vec2 q=p.xy+spine-view*.5;float w=(D-p.z)/D;
  gl_Position=vec4(q.x*2./view.x,-q.y*2./view.y,(kind>1.?.02:-p.z/D)*w,w);}`;
   const FS = `#version 300 es
 precision highp float;in vec2 vUV,vP;in float vS;out vec4 o;
-uniform sampler2D A;uniform vec2 leaf,G,n;uniform vec4 rect,book;uniform float sG,R,kind,ease,alpha;
+uniform sampler2D A;uniform vec2 leaf,G,n;uniform vec4 rect,book;uniform float sG,R,kind,ease,alpha,up;
 const float PI=3.14159265;
+vec2 T(vec2 v){return up>.5?v.yx:v;}
 float box(vec2 p,vec2 c,vec2 h){vec2 d=abs(p-c)-h;return length(max(d,0.))+min(max(d.x,d.y),0.);}
 float corner(vec2 p,vec2 sz){return 1.-smoothstep(-.5,.5,box(p,sz*.5,sz*.5-4.)-4.);}
 float flap(vec2 p){float u=dot(n,p-G)+sG;vec2 q=p+n*(PI*R-2.*u);
- float d=max(box(q,leaf*.5,leaf*.5),0.),b=R*.55+5.;return .42*exp(-d/b)*smoothstep(R*1.02,R*.6,u);}
+ float d=max(box(q,T(leaf)*.5,T(leaf)*.5),0.),b=R*.55+5.;return .42*exp(-d/b)*smoothstep(R*1.02,R*.6,u);}
 void main(){
- if(kind==3.){float d=box(vP,book.xy+vec2(0.,14.),book.zw-18.);o=vec4(vec3(.08,.094,.18),1.)*.35*alpha*(1.-smoothstep(-24.,24.,d))*step(0.,box(vP,book.xy,book.zw));return;}
+ if(kind==3.){float d=box(vP,T(book.xy+vec2(0.,14.)),T(book.zw-18.));o=vec4(vec3(.08,.094,.18),1.)*.35*alpha*(1.-smoothstep(-24.,24.,d))*step(0.,box(vP,book.xy,book.zw));return;}
  float lit=1.,cover;vec3 c;
  if(kind==0.){cover=corner(vUV*rect.zw,rect.zw);c=texture(A,vUV).rgb;float u=dot(n,vP-G)+sG;
   float thrown=u>0.?.5*exp(-max(u-R*.9,0.)/(R*.55+4.))*step(0.,vP.x):0.;
@@ -3662,7 +3673,7 @@ void main(){
  else{cover=corner(vUV*leaf,leaf);float t=clamp(vS/R,0.,PI);
   if(t<PI*.5){c=texture(A,vUV).rgb;lit=(1.-.34*pow(sin(t),1.6))*(1.-flap(vP)*min(1.,sG/30.));}
   else{c=mix(vec3(.965,.915,.80),texture(A,vUV,3.).rgb,.10);float f=-cos(t);lit=.70+.30*f+.10*exp(-pow((t-2.25)/.35,2.));}}
- lit*=1.-.22*ease*exp(-abs(vP.x)/leaf.x/.014);
+ lit*=1.-.22*ease*exp(-abs(vP.x)/T(leaf).x/.014);
  o=vec4(c*lit,1.)*alpha*cover;}`;
   function init() {
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(x)); return x; };
@@ -3726,9 +3737,9 @@ void main(){
   }
 
   /* ---- drawing ---- */
-  const prog = t => Math.min(1, Math.max(0, (t.leaf.w - t.P.x) / (2 * t.leaf.w)));   // 0: lying flat on the pile; 1: turned away
+  const prog = t => Math.min(1, Math.max(0, (t.lw - t.P.x) / (2 * t.lw)));   // 0: lying flat on the pile; 1: turned away
   function fold(t) {   // where the fold lies, given the point taken hold of, G, and where it has been carried, P
-    const w = t.leaf.w, h = t.leaf.h, G = t.G, dx = G.x - t.P.x, dy = G.y - t.P.y, d = Math.min(Math.hypot(dx, dy), 2 * w);
+    const w = t.lw, h = t.lh, G = t.G, dx = G.x - t.P.x, dy = G.y - t.P.y, d = Math.min(Math.hypot(dx, dy), 2 * w);
     const R = Math.max(.05, Math.min(w * .125, d / Math.PI, (2 * w - d) * .42)), sG = Math.min((d + Math.PI * R) / 2, w);
     let a = Math.max(-.6, Math.min(.6, Math.atan2(dy, Math.max(dx, 1)))), lo = 0, hi = 1;
     const fits = k => { const p = a * k, c = Math.cos(p), s = Math.sin(p); return Math.max(-G.y * s, (h - G.y) * s) + sG <= w * c + .01; };
@@ -3740,7 +3751,7 @@ void main(){
     const p = prog(t), f = fold(t), L = t.leaf, B = t.under, ease = Math.min(1, p * 7, (1 - p) * 7), same = Math.abs(L.w - B.w) < 2 && Math.abs(L.h - B.h) < 2;
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform2f(U('view'), H.w, H.h); gl.uniform2f(U('spine'), L.x, L.y); gl.uniform2f(U('leaf'), L.w, L.h);
-    gl.uniform1f(U('D'), Math.max(L.w, L.h) * 1.9); gl.uniform1f(U('ease'), ease);
+    gl.uniform1f(U('D'), Math.max(L.w, L.h) * 1.9); gl.uniform1f(U('up'), t.up ? 1 : 0); gl.uniform1f(U('ease'), ease);
     gl.uniform2f(U('G'), t.G.x, t.G.y); gl.uniform2fv(U('n'), f.n); gl.uniform1f(U('sG'), f.sG); gl.uniform1f(U('R'), f.R);
     const quad = (k, r, al) => { gl.uniform1f(U('kind'), k); gl.uniform1f(U('alpha'), al); gl.uniform4f(U('rect'), r.x, r.y, r.w, r.h); gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0); };
     gl.activeTexture(gl.TEXTURE0); gl.depthMask(false);
@@ -3748,7 +3759,7 @@ void main(){
     pile(B.x - L.x, B.y - L.y, B, same ? 1 : Math.min(1, p / .3)); if (!same) pile(0, 0, L, 1 - p / .3);
     gl.bindTexture(gl.TEXTURE_2D, t.B.t); quad(0, { x: B.x - L.x, y: B.y - L.y, w: B.w, h: B.h }, same ? 1 : Math.min(1, p / .3));
     gl.depthMask(true); gl.bindTexture(gl.TEXTURE_2D, t.A.t);
-    quad(1, { x: 0, y: 0, w: L.w, h: L.h }, Math.min(1, Math.max(0, (t.P.x / L.w + 1) / .45)));
+    quad(1, { x: 0, y: 0, w: L.w, h: L.h }, Math.min(1, Math.max(0, (t.P.x / t.lw + 1) / .45)));
   }
   const need = () => { if (!raf) raf = requestAnimationFrame(draw); };
 
@@ -3759,8 +3770,10 @@ void main(){
     H = { w: hr.width, h: hr.height };
     if (cv.width !== W || cv.height !== Ht) { cv.width = W; cv.height = Ht; }
     Object.assign(cv.style, { left: hr.left - er.left + 'px', top: hr.top - er.top + 'px', width: hr.width + 'px', height: hr.height + 'px' });
-    const A = tex(up, leaf), B = tex(below, under), gy = y == null ? leaf.h * .86 : clamp(y - leaf.y, 0, leaf.h);
-    turn = { from, to, fwd, A, B, leaf, under, late: [], G: { x: leaf.w, y: gy }, P: { x: fwd ? leaf.w : -leaf.w, y: gy } };
+    // upward (0.66): the same turn in a frame turned a quarter: along = down the page, across = along its width
+    const U8 = View.upward(), lw = U8 ? leaf.h : leaf.w, lh = U8 ? leaf.w : leaf.h;
+    const A = tex(up, leaf), B = tex(below, under), gy = y == null ? lh * .86 : clamp(y - (U8 ? leaf.x : leaf.y), 0, lh);
+    turn = { from, to, fwd, A, B, leaf, under, up: U8, lw, lh, late: [], G: { x: lw, y: gy }, P: { x: fwd ? lw : -lw, y: gy } };
     clearTimeout(offT); cv.classList.remove('hidden'); host.classList.add('turning'); cancelAnimationFrame(raf); draw(); return turn;
   }
   function land(now) {
@@ -3771,7 +3784,7 @@ void main(){
     soon();
   }
   function glide(t, x, ms, byHand) {
-    const x0 = t.P.x, y0 = t.P.y, t0 = performance.now(), arc = byHand ? 0 : t.leaf.h * .2; t.gliding = true;
+    const x0 = t.P.x, y0 = t.P.y, t0 = performance.now(), arc = byHand ? 0 : t.lh * .2; t.gliding = true;
     (function step(now) {
       if (turn !== t) return;
       const k = clamp((now - t0) / ms, 0, 1), e = byHand ? 1 - (1 - k) ** 2.6 : k * k * (3 - 2 * k);
@@ -3779,7 +3792,7 @@ void main(){
       k < 1 ? requestAnimationFrame(step) : land();
     })(t0);
   }
-  const away = t => t.fwd ? -t.leaf.w : t.leaf.w, home = t => -away(t);
+  const away = t => t.fwd ? -t.lw : t.lw, home = t => -away(t);
   // a turn asked for by ‹ ›, a key, a link or Follow; `commit` shows the new page (beneath the leaf)
   function go(from, to, ms, commit) {
     const me = pend = { }, t0 = performance.now();
@@ -3794,11 +3807,11 @@ void main(){
     })();
   }
   function grab(from, to, y) { fonts(from); fonts(to); if (!ok() || !ready(views[from]) || !ready(views[to])) return null; try { return begin(from, to, y); } catch (e) { halt(); return null; } }
-  function carry(t, x0, dx, dy) { if (turn !== t) return; const w = t.leaf.w; t.P.x = clamp((t.fwd ? w : -w) + dx * 1.7, -w, w); t.P.y = t.G.y + dy * .7; need(); }
+  function carry(t, x0, dx, dy) { if (turn !== t) return; const w = t.lw; t.P.x = clamp((t.fwd ? w : -w) + dx * 1.7, -w, w); t.P.y = t.G.y + dy * .7; need(); }
   function release(t, v, cancelled) {   // past about a sixth of the way, or a flick: it turns; otherwise it falls back. Returns whether it turns.
     if (turn !== t) return false;
     const p = prog(t), done = t.fwd ? p : 1 - p, flick = t.fwd ? -v : v, turns = !cancelled && (flick > .35 || (done > .17 && flick > -.35));
-    const x = turns ? away(t) : home(t); glide(t, x, 400 + 900 * Math.abs(x - t.P.x) / (2 * t.leaf.w), true); return turns;
+    const x = turns ? away(t) : home(t); glide(t, x, 400 + 900 * Math.abs(x - t.P.x) / (2 * t.lw), true); return turns;
   }
   function halt() { pend = null; land(true); }
   return { able, ok, go, grab, carry, release, halt, touch, drop, soon, busy: () => !!(turn || pend), using: i => !!turn && (turn.from === i || turn.to === i), HAND, FOLLOW };
@@ -3810,12 +3823,21 @@ const View = (() => {
   const key = () => 'view.' + (viewer ? 'shared' + location.pathname : note && note.id);
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mode = () => flip ? 'flip' : slide ? 'slide' : 'scroll';
+  // Flip turns sideways (like a book) or upward (spiral at the top); chosen per notebook (0.66)
+  const dkey = () => 'flipdir.' + (viewer ? 'shared' + location.pathname : note && note.id);
+  let upw = false;
+  const upward = () => flip && upw;
+  function turnWay(d) {
+    const u = d === 'up'; if (!note || u === upw) { Zoom.label(); return; }
+    halt(); upw = u; LS.set(dkey(), u ? 'up' : 'side'); host.classList.toggle('up', upw); wide(); Zoom.label();
+    toast(u ? 'Pages turn upward, over the top.' : 'Pages turn sideways, like a book.', 2000);
+  }
   function take(m) { if (m === 'flip' && !Leaf.able()) m = 'slide'; flip = m === 'flip'; slide = flip || m === 'slide'; host.classList.toggle('slide', slide); host.classList.toggle('flip', flip); }
   function hand() {   // Flip reads: the Point tool, so a tap on a mark plays it. Leaving gives back the tool you had.
     if (viewer) return;
     if (flip) { if (tool !== 'play') { before = tool; setTool('play'); } } else if (before) { const t = before; before = null; if (tool === 'play') setTool(t); }
   }
-  function load() { halt(); take(LS.get(key(), note.view || 'scroll'));   // a shared player opens in Flip; the learner may switch
+  function load() { halt(); take(LS.get(key(), note.view || 'scroll')); upw = LS.get(dkey(), note.flip === 'up' ? 'up' : 'side') === 'up'; host.classList.toggle('up', upw);   // a shared player opens in Flip; the learner may switch
     cur = 0; hand(); }
   function halt() { aim = null; gr = null; Leaf.halt(); }
   function mark() {
@@ -3883,6 +3905,10 @@ const View = (() => {
     const max = host.scrollWidth - host.clientWidth; if (max <= 1) return true;
     return dx < 0 ? host.scrollLeft >= max - 1 : host.scrollLeft <= 1;
   }
+  function canLeaveUp(dy) {   // upward flip, zoomed in: turn only from the top or bottom edge
+    const max = host.scrollHeight - host.clientHeight; if (max <= 1) return true;
+    return dy < 0 ? host.scrollTop >= max - 1 : host.scrollTop <= 1;
+  }
   function settle(w) { w.classList.remove('dragging'); w.style.transition = w.style.transform = w.style.opacity = ''; }
   function cancelSwipe() { if (sw && sw.on) settle(sw.w); sw = null; if (gr) { const g = gr; gr = null; if (g.t) Leaf.release(g.t, 0, true); } }
   // finger swipe
@@ -3936,21 +3962,21 @@ const View = (() => {
     if (!flip) return;
     if (!e.isPrimary) { cancelSwipe(); return; }                            // a second finger: pinching, not turning
     if (e.button > 0 || act || picking || Gallery.isOpen() || e.target.closest('button,input,textarea,select,[contenteditable]')) return;
-    gr = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: e.timeStamp, v: 0, t: null };
+    const u = upward(); gr = { id: e.pointerId, u, x: e.clientX, y: e.clientY, lx: u ? e.clientY : e.clientX, lt: e.timeStamp, v: 0, t: null };
   });
   host.addEventListener('pointermove', e => {
     const g = gr; if (!g || g.id !== e.pointerId) return;
-    const dx = e.clientX - g.x, dy = e.clientY - g.y, dt = e.timeStamp - g.lt;
-    if (dt > 0) { g.v = .6 * (e.clientX - g.lx) / dt + .4 * g.v; g.lx = e.clientX; g.lt = e.timeStamp; }
+    const pa = g.u ? e.clientY : e.clientX, dx = pa - (g.u ? g.y : g.x), dy = (g.u ? e.clientX - g.x : e.clientY - g.y), dt = e.timeStamp - g.lt;   // dx along the turn, dy across it
+    if (dt > 0) { g.v = .6 * (pa - g.lx) / dt + .4 * g.v; g.lx = pa; g.lt = e.timeStamp; }
     if (!g.t) {
       if (Math.hypot(dx, dy) < 10) return;
-      if (Math.abs(dx) < Math.abs(dy) * .8 || (e.pointerType !== 'mouse' && !canLeave(dx))) { gr = null; return; }
+      if (Math.abs(dx) < Math.abs(dy) * .8 || (e.pointerType !== 'mouse' && !(g.u ? canLeaveUp(dx) : canLeave(dx)))) { gr = null; return; }
       const from = (halt(), cur), to = from + (dx < 0 ? 1 : -1); if (to < 0 || to >= views.length) return;
       if (calm() || !Leaf.ok()) { if (Math.abs(dx) > 50) { tap = null; show(to, false); } else gr = g; return; }
-      g.t = Leaf.grab(from, to, g.y - host.getBoundingClientRect().top); gr = g.t ? g : null; if (!g.t) { if (Math.abs(dx) > 9) show(to); return; }
-      tap = null; g.x0 = e.clientX; g.to = to; try { host.setPointerCapture(e.pointerId); } catch (_) { }
+      const hb = host.getBoundingClientRect(); g.t = Leaf.grab(from, to, g.u ? g.x - hb.left : g.y - hb.top); gr = g.t ? g : null; if (!g.t) { if (Math.abs(dx) > 9) show(to); return; }
+      tap = null; g.x0 = pa; g.to = to; try { host.setPointerCapture(e.pointerId); } catch (_) { }
     }
-    Leaf.carry(g.t, g.x0, e.clientX - g.x0, dy);
+    Leaf.carry(g.t, g.x0, pa - g.x0, dy);
   });
   const letGo = e => {
     const g = gr; if (!g || g.id !== e.pointerId) return; gr = null; if (!g.t) return;
@@ -3958,13 +3984,13 @@ const View = (() => {
   };
   host.addEventListener('pointerup', letGo); host.addEventListener('pointercancel', letGo);
   host.addEventListener('touchmove', e => {   // zoomed in and at the page's edge: turn, rather than pan
-    const g = gr; if (!g || !e.cancelable || e.touches.length !== 1) return; const t = e.touches[0], dx = t.clientX - g.x;
-    if (g.t || (Math.abs(dx) > Math.abs(t.clientY - g.y) && canLeave(dx))) e.preventDefault();
+    const g = gr; if (!g || !e.cancelable || e.touches.length !== 1) return; const t = e.touches[0], dx = g.u ? t.clientY - g.y : t.clientX - g.x, dy = g.u ? t.clientX - g.x : t.clientY - g.y;
+    if (g.t || (Math.abs(dx) > Math.abs(dy) && (g.u ? canLeaveUp(dx) : canLeave(dx)))) e.preventDefault();
   }, { passive: false });
   addEventListener('resize', () => { if (note && slide) { if (Leaf.busy()) halt(); Zoom.refit(); wide(); if (flip) Leaf.soon(); } });
   $('#pgPrev').onclick = () => step(-1);
   $('#pgNext').onclick = () => step(1);
-  return { is: () => slide, flips: () => flip, mode, toWrite, peek, halt, index: () => aim ?? cur, load, mark, keeps, show, step, set, wide, cancelSwipe };
+  return { is: () => slide, flips: () => flip, mode, upward, turnWay, way: () => upw ? 'up' : 'side', toWrite, peek, halt, index: () => aim ?? cur, load, mark, keeps, show, step, set, wide, cancelSwipe };
 })();
 /* ---------------- full screen (0.52): only the pages and the player, e.g. for teaching over a screen share ----------------
    The sidebar and the toolbar go; the player stays. The toolbar slides in when the pointer reaches the top edge
@@ -5367,7 +5393,7 @@ const Publish = (() => {
     });
     const big = files.find(f => f.blob.size > 95 * 1048576);
     if (big) throw new Error(`${big.path.split('/').pop()} is ${(big.blob.size / 1048576).toFixed(0)} MB. GitHub accepts files up to 100 MB, so split or compress this recording first.`);
-    const data = { v: 1, title: m.title || 'Untitled', created: m.created, shared: Date.now(), ...(ends ? { until: ends, by: SHARER } : {}), view: 'flip', lead, srcs: [...idx.values()], pages, strokes: m.strokes.map(({ id, page, tool, color, size, pts, t, take, shape }) => ({ id, page, tool, color, size, pts, t, take, ...(shape ? { shape } : {}) })), texts: m.texts || [], takes };
+    const data = { v: 1, title: m.title || 'Untitled', created: m.created, shared: Date.now(), ...(ends ? { until: ends, by: SHARER } : {}), view: 'flip', ...(LS.get('flipdir.' + m.id, 'side') === 'up' ? { flip: 'up' } : {}), lead, srcs: [...idx.values()], pages, strokes: m.strokes.map(({ id, page, tool, color, size, pts, t, take, shape }) => ({ id, page, tool, color, size, pts, t, take, ...(shape ? { shape } : {}) })), texts: m.texts || [], takes };
     let html = replaceScript(APP_SRC, 'builtin-templates', '[]');
     html = replaceScript(html, 'shared-note', JSON.stringify(data).replace(/</g, '\\u003c'));
     html = html.replace(/url\(fonts\//g, 'url(../../fonts/').replace('<link rel="manifest" href="manifest.webmanifest">', '<meta name="robots" content="noindex, nofollow">')
@@ -6090,7 +6116,7 @@ const Drive = (() => {
   /* Sync record (0.47): the last 400 things sync did to notes, on this device only, so anything that ever
      looks wrong can be traced. Settings → Google Drive → Save sync record. */
   function jlog(act, m, x = {}) {
-    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.65', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
+    try { const log = LS.get('sync.log', []); log.push({ at: Date.now(), v: '0.66', act, id: m.id, title: m.title || '', ...x }); LS.set('sync.log', log.slice(-400)); } catch (e) { }
   }
   // a copy holding everything this note has is already in Trash (put there by the other device)
   async function alreadyKept(cur) {
@@ -6355,7 +6381,7 @@ const Drive = (() => {
     acts.push(tokenValid() ? { label: 'Sync now', value: 'sync', primary: true } : { label: 'Reconnect', value: 'again', primary: true });
     const v = await dialog({ title: 'Google Drive', node: box, actions: acts });
     if (v === 'sync') sync();
-    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.65', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    else if (v === 'log') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ device: Versions.device(), version: '0.66', saved: new Date().toISOString(), log: LS.get('sync.log', []) }, null, 1)], { type: 'application/json' })); a.download = `notation-sync-record-${Versions.device().replace(/\W+/g, '-')}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     else if (v === 'again') { await flushSave(); signIn('again'); }
     else if (v === 'off') {
       const ok = await dialog({ title: 'Disconnect Google Drive?', html: '<p>Syncing stops. Your notes stay on this device and in your Drive; nothing is deleted.</p>', actions: [{ label: 'Cancel', value: false }, { label: 'Disconnect', value: true, danger: true }] });
@@ -6509,7 +6535,7 @@ const Versions = (() => {
    version.json on GitHub names the newest build. When it differs from this one, the
    version chip offers "Update to …". Updating clears only Notation's stored app files
    and reloads; notes, recordings, folders and the Drive connection are untouched. */
-const APP_VERSION = '0.65', APP_BUILD = 'ddbbe03822';
+const APP_VERSION = '0.66', APP_BUILD = '52bf3c6249';
 const Updates = (() => {
   let latest = null, last = 0;
   const chip = () => $('#verChip');
